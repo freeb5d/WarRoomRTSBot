@@ -23,6 +23,9 @@ def sweep(d, f, q=2.):
     c = f(np.clip(t, 0, d))[None, :]
     _, y = signal.istft(Z * np.exp(-(q * np.log2((F[:, None] + 1) / c)) ** 2), SR, nperseg=2048)
     return norm(np.pad(y, (0, SR))[:int(d * SR)])
+def grit(x, g=.8):
+    """Harmonics at 150-900 Hz derived from the low hit, so it survives a phone speaker"""
+    return filt(x, 45) + g * filt(np.tanh(5 * x), 170, 900)
 def debris(d, n, lo=500, hi=4500, start=0.):
     x = np.zeros(int(d * SR))
     for _ in range(n):
@@ -40,8 +43,8 @@ def rifle(v):
 
 
 def _heavy(f=1.):
-    return np.tanh(2. * at(.3, (0, crack(1.6), 1.), (0, filt(noise(.2), 350 * f, 2100 * f) * exp(.2, 34), 1.2),
-                           (0, thump(.25, 260 * f, 85, 45, 20), .9), (.035, filt(noise(.04), 2500, 7000) * exp(.04, 120), .1)))
+    return np.tanh(2. * at(.3, (0, crack(1.6), 1.5), (0, filt(noise(.2), 350 * f, 2100 * f) * exp(.2, 34), 1.7),
+                           (0, thump(.25, 260 * f, 85, 45, 24), .65), (.035, filt(noise(.04), 2500, 7000) * exp(.04, 120), .1)))
 def hmg(v):
     parts, t = [], 0.
     for i in range(5): parts.append((t, _heavy(1 + .05 * rng.standard_normal() - .06 * v), .85 + .15 * rng.random())); t += (.108, .122)[v] + .004 * rng.standard_normal()
@@ -52,13 +55,13 @@ def cannon(v):
     f = [1, .88, 1.12][v]
     x = at(1.7, (0, crack(2.4), .9), (0, filt(noise(.09), 900, 7000) * exp(.09, 50), .6), (0, thump(1.4, 210 * f, 46 * f, 22, 4.6), 1.35),
            (0, boom(1.2, 420 * f, 7), 1.), (.01, boom(1.6, 900, 5., 120), .35))
-    return fade(space(np.tanh(2.3 * x), 1.1, .16, 1800)[:int(2. * SR)], .5)
+    return fade(space(grit(np.tanh(2.3 * x)), 1.1, .16, 1800)[:int(2. * SR)], .5)
 
 
 def artillery():
     x = at(2.6, (0, thump(1.2, 170, 40, 16, 4), 1.4), (0, boom(1.6, 300, 4.5), 1.), (0, crack(3, 5000), .5),
            (.08, sweep(2., lambda t: 1500 * np.exp(-t * 1.1) + 260) * np.minimum(1, T(2.) / .15) * exp(2., 2.2), .22))
-    return fade(space(np.tanh(2. * x), 1.4, .2, 1500)[:int(2.8 * SR)], .7)
+    return fade(space(grit(np.tanh(2. * x)), 1.4, .2, 1500)[:int(2.8 * SR)], .7)
 
 
 def rocket():
@@ -102,28 +105,28 @@ def engine():
     for i in range(d * base): L.add(i / base + .0012 * np.sin(i * 1.7), body, amp[i % 6])
     for i in range(d * 7): L.add(i / 7 + .012 * np.sin(i * 2.3), filt(noise(.06), 900, 3600) * exp(.06, 70) , .16 + .05 * (i % 3))
     whine = np.sin(2 * np.pi * 412 * t + 1.5 * np.sin(2 * np.pi * t / 3 * 2)) * .035
-    return circ_eq(np.tanh(1.3 * L.x) + whine + .05 * circ_eq(noise(d), 100, 700), 38, 4200)
+    return circ_eq(.6 * np.tanh(1.3 * L.x) + .9 * circ_eq(np.tanh(4 * L.x), 180, 900) + whine + .05 * circ_eq(noise(d), 100, 700), 60, 4200)
 
 
 def explosion_small(v):
     f = [1, .85, 1.18][v]
     x = at(1.3, (0, crack(2), .7), (0, thump(.8, 190 * f, 50 * f, 20, 7), 1.1), (0, boom(1.1, 1100 * f, 7.5, 60), 1.2),
            (0, filt(noise(.12), 1500, 8000) * exp(.12, 30), .4), (0, debris(1.2, 26, start=.12), .16))
-    return fade(space(np.tanh(2. * x), .8, .15, 2200)[:int(1.6 * SR)], .45)
+    return fade(space(grit(np.tanh(2. * x), .6), .8, .15, 2200)[:int(1.6 * SR)], .45)
 
 
 def explosion_large(v):
     f = [1, .87][v]
     x = at(3.2, (0, crack(4, 6000), .7), (0, thump(2.4, 150 * f, 34 * f, 11, 2.3), 1.3), (0, boom(2.8, 700 * f, 2.7, 35), 1.2), (.09, boom(2., 380, 3.4), .7),
            (0, filt(noise(.3), 1200, 7000) * exp(.3, 14), .4), (0, debris(3., 80, start=.25), .2))
-    return fade(space(np.tanh(2.2 * x), 2., .2, 1600)[:int(3.8 * SR)], 1.)
+    return fade(space(grit(np.tanh(2.2 * x)), 2., .2, 1600)[:int(3.8 * SR)], 1.)
 
 
 def build():
     x = at(1.4, (0, thump(.4, 150, 62, 30, 11), 1.1), (0, boom(.35, 600, 16, 80), .7), (.03, bell(310, .6, (1, 1.51, 2.37, 3.3), 7), .3), (.03, debris(.5, 12, 1200, 5000), .15),
            (.36, thump(.3, 190, 95, 40, 16), .6), (.36, bell(465, .7, (1, 1.51, 2.37, 3.3), 6), .28), (.36, filt(noise(.08), 1500, 6000) * exp(.08, 60), .3),
            (.42, sweep(.7, lambda t: 3500 - 1500 * t) * exp(.7, 5) * np.minimum(1, T(.7) / .05), .16))
-    return fade(space(np.tanh(1.4 * x), .7, .15, 3000)[:int(1.7 * SR)], .4)
+    return fade(space(grit(np.tanh(1.4 * x), .5), .7, .15, 3000)[:int(1.7 * SR)], .4)
 
 
 def collapse():
@@ -145,7 +148,7 @@ def superweapon():
     d = 5.2; rise = sweep(.55, lambda t: 400 * 2 ** (t * 6)) * (T(.55) / .55) ** 2.5
     x = at(d, (0, rise, .5), (.55, crack(6, 5000), 1.), (.55, thump(4., 130, 28, 7, 1.15), 1.4), (.55, boom(4.4, 520, 1.3, 30), 1.2), (.7, boom(3.6, 1500, 2.4, 150), .5),
            (.55, filt(noise(.6), 900, 8000) * exp(.6, 7), .5), (1., thump(3., 90, 38, 6, 1.6), .7), (.9, debris(4., 130, 300, 3500), .22))
-    return fade(space(np.tanh(2.3 * x), 2.8, .22, 1300)[:int(6. * SR)], 2.)
+    return fade(space(grit(np.tanh(2.3 * x)), 2.8, .22, 1300)[:int(6. * SR)], 2.)
 
 
 def tone(f, d, k, h=(1, .3, .12)): return sum(a * np.sin(2 * np.pi * f * (i + 1) * T(d)) for i, a in enumerate(h)) * exp(d, k) * np.minimum(1, T(d) / .002)
@@ -155,7 +158,7 @@ def tick(): return fade(at(.16, (0, tone(980, .15, 34, (1, .2, .3)), .9), (0, fi
 def start():
     x = at(2.2, (0, thump(1.4, 170, 52, 18, 3.6), 1.1), (0, boom(1.2, 600, 6), .6), (0, filt(noise(1.4), 3000, 10000) * exp(1.4, 4), .16),
            *[(.0, horn(f, 1.5) * np.minimum(1, exp(1.85, .9)), .6) for f in (146.8, 220, 293.7, 440)])
-    return fade(space(np.tanh(1.4 * x), 1.3, .22, 3500)[:int(2.8 * SR)], .8)
+    return fade(space(grit(np.tanh(1.4 * x), .5), 1.3, .22, 3500)[:int(2.8 * SR)], .8)
 def error(): return fade(at(.42, *[(t, np.tanh(2.5 * sum(np.sin(2 * np.pi * f * T(.14)) for f in (208, 311))) * np.minimum(1, np.minimum(T(.14) / .005, (.14 - T(.14)) / .03)), .6) for t in (0, .19)]), .04)
 def cash():
     parts = []

@@ -70,9 +70,9 @@ def usa():
         n = [freq(x) for x in c.split('+')]
         for s, k in enumerate([0, 1, 2, 3, 2, 1, 3, 2]):
             L.add((i * 4 + s / 2) * q + (.012 if s % 2 else 0), gtr(n[k], .7), .17 if s % 4 == 0 else .11)
-        L.add(i * 4 * q, pluck(round(n[0] / 2, 3), 2.2, .3, .3, .9), .35)
+        L.add(i * 4 * q, pluck(round(n[0] / 2, 3), 2.2, .3, .3, .9), .2)
         if i >= 4:
-            L.add(i * 4 * q, drum(62, .7, .4, 7, .05), .26); L.add((i * 4 + 2.5) * q, drum(62, .7, .4, 8, .05), .16)
+            L.add(i * 4 * q, drum(66, .7, .4, 7, .08), .18); L.add((i * 4 + 2.5) * q, drum(62, .7, .4, 8, .05), .16)
             for b in (1, 3): L.add((i * 4 + b) * q, shaker(.35, 1500, 7500, 12), .13)
             for b in range(8): L.add((i * 4 + b / 2) * q, shaker(.1, 5000), .035)
             if i % 8 == 7:
@@ -124,10 +124,10 @@ def russia():
         if p == 2: lead(L, choir, m, p * 20, q, .16, .5)
     for i, c in enumerate(C):
         r = freq(c.split('+')[0])
-        L.add(i * 4 * q, pluck(round(r, 3), 1.4, .25, .4, 1.), .34); L.add((i * 4 + 2) * q, pluck(round(r * 1.5, 3), 1., .25, .4, 1.2), .2)
+        L.add(i * 4 * q, pluck(round(r, 3), 1.4, .25, .5, 1.), .22); L.add((i * 4 + 2) * q, pluck(round(r * 1.5, 3), 1., .25, .4, 1.2), .2)
         for b in (1, 3): 
             for x in c.split('+')[1:]: L.add((i * 4 + b) * q, pluck(round(freq(x), 3), .15, .2, .6, 3.), .09)
-        L.add(i * 4 * q, drum(55, .9, .35, 6, .04, 700), .3); L.add((i * 4 + .5) * q, drum(55, .9, .35, 7, .03, 700), .14)
+        L.add(i * 4 * q, drum(62, .9, .35, 6, .08, 700), .2); L.add((i * 4 + .5) * q, drum(55, .9, .35, 7, .03, 700), .14)
         if i % 5 == 0: L.add(i * 4 * q, bell(freq('B3'), 5, decay=.8), .13)
     return L.reverb(3., .3, 4000)
 

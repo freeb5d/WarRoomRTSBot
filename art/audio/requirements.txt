@@ -4,3 +4,4 @@ matplotlib==3.10.3
 pyloudnorm==0.1.1
 piper-tts==1.9.2
 faster-whisper==1.2.0
+requests==2.32.4

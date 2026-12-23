@@ -67,6 +67,15 @@ def measure(name, integrated):
                 quietest=round(20 * np.log10(r.min() / (np.sqrt((x ** 2).mean()) + 1e-9) + 1e-9), 1))
 
 
+def pitch(name):
+    """Median autocorrelation pitch of a voice line"""
+    x = decode(OUT / f'{name}.mp3'); w, out = int(.05 * SR), []
+    for i in range(0, len(x) - w, w // 2):
+        y = np.abs(x[i:i + w]); y = y - y.mean(); c = np.correlate(y, y, 'full')[w - 1:]; a, b = SR // 330, SR // 70; k = a + c[a:b].argmax()
+        if c[k] > .4 * c[0] and c[0] > 1: out.append(SR / k)
+    return round(float(np.median(out))) if out else 0
+
+
 def chroma(x, bar):
     n = int(bar * SR); f = np.fft.rfftfreq(n, 1 / SR); ok = (f > 60) & (f < 2000); pc = np.round(12 * np.log2(f[ok] / 440)).astype(int) % 12
     out = []
@@ -135,16 +144,16 @@ def main():
             rows[f'music-{a}']['bars_changing'] = round(float((step > .1).mean()), 2); need((step > .1).mean() > .35, f'{a}: static harmony')
     total = sum(p.stat().st_size for p in OUT.glob('*.mp3')) / 1e6
     print('total MB', round(total, 2)); need(total <= 6, 'total size')
+    pictures(rows)
     if texts:
+        print('pitch Hz', {a: [pitch(n) for n in texts if a in n and '-1' in n] for a in voices.CAST})
         from faster_whisper import WhisperModel
         asr = WhisperModel('small.en', compute_type='int8'); wd = lambda s: re.findall(r'[a-z]+', s.lower().replace("'", ''))
         for n, text in texts.items():
             got = ' '.join(s.text for s in asr.transcribe(str(OUT / f'{n}.mp3'), beam_size=5)[0]); a, b = wd(text), wd(got)
             hit = sum(w in b for w in a) / len(a); rows[n]['asr'] = round(hit, 2); print(f'{hit:.2f} {n}: {text} => {got}')
             need(hit >= .6, f'{n}: heard "{got}" for "{text}"')
-            x = decode(OUT / f'{n}.mp3')
     json.dump(rows, open(REP / 'measurements.json', 'w'), indent=0)
-    pictures(rows)
     print('\n'.join(['PROBLEMS'] + bad if bad else ['all checks passed']))
     sys.exit(bool(bad))
 
