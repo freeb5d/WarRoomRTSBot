@@ -12,34 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.11', cache: pip, cache-dependency-path: art/commanders/requirements.txt }
-      - uses: actions/cache@v4
-        id: lib
-        with: { path: lib, key: makehuman-1 }
-      - if: steps.lib.outputs.cache-hit != 'true'
-        run: |
-          mkdir -p lib && cd lib
-          curl -sSfL -o mpfb.zip "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip"
-          echo "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad  mpfb.zip" | sha256sum -c
-          for p in makehuman_system_assets hair01; do curl -sSfL -o $p.zip https://files.makehumancommunity.org/asset_packs/$p/${p}_cc0.zip; done
-          npm pack flag-icons@7.2.3 >/dev/null && tar xzf flag-icons-*.tgz && mv package/flags/4x3 flags && rm -r package flag-icons-*.tgz
       - name: install
         run: |
-          printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\n' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null; 
+          printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\n' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
           sudo timeout 200 apt-get -o Acquire::http::Timeout=15 update -qq; sudo timeout 200 apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 librsvg2-bin >/dev/null
           pip install -q -r art/commanders/requirements.txt
-          mkdir -p flags; for c in ir us cn ru il ua; do rsvg-convert -w 512 lib/flags/$c.svg -o flags/$c.png; done
-          python - <<'P'
-          import bpy, os, sys, zipfile
-          d = os.path.join(bpy.utils.user_resource('EXTENSIONS', path='user_default', create=True)); z = zipfile.ZipFile('lib/mpfb.zip')
-          root = 'mpfb/' if any(n.startswith('mpfb/') for n in z.namelist()) else ''
-          z.extractall(d if root else os.path.join(d, 'mpfb'))
-          bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
-          from bl_ext.user_default.mpfb.services.locationservice import LocationService as L
-          u = L.get_user_data(); print('DATA', u); os.makedirs(u, exist_ok=True)
-          for p in ('makehuman_system_assets', 'hair01'): zipfile.ZipFile(f'lib/{p}.zip').extractall(u)
-          print(os.listdir(u)); bpy.ops.wm.save_userpref(); sys.stdout.flush(); os._exit(0)  # bpy hangs on a normal exit with this add-on
-          P
-      - run: python art/commanders/human.py ${{ matrix.army }} out 40
+          npm pack flag-icons@7.2.3 >/dev/null && tar xzf flag-icons-*.tgz && mkdir -p flags
+          for c in ir us cn ru il ua; do rsvg-convert -w 512 package/flags/4x3/$c.svg -o flags/$c.png; done
+      - run: python art/commanders/render.py ${{ matrix.army }} out
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'general-${{ matrix.army }}', path: out, retention-days: 3 }

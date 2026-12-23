@@ -242,7 +242,7 @@ def skin_color(F, v, seed=0):
 def eyes(F, parent, look=(0, 0)):
     n = 96; th = np.linspace(0, np.pi, n); ph = np.linspace(0, 2 * np.pi, n, endpoint=False)
     T, Q = np.meshgrid(th, ph, indexing='ij'); ang = T.ravel(); Q = Q.ravel()
-    ri = .088 / ER * F['eye'] ** .5; s = np.sin(ang); rr = s * (ang < np.pi / 2) + 9 * (ang >= np.pi / 2)
+    ri = .080 / ER * F['eye'] ** .5; s = np.sin(ang); rr = s * (ang < np.pi / 2) + 9 * (ang >= np.pi / 2)
     bulge = 1 + .045 * smooth(ri * 1.1, ri * .5, rr)
     loc = np.stack([s * np.cos(Q), np.cos(ang), s * np.sin(Q)], -1) * ER * bulge[:, None]
     iris = lin(F['iris']); c = np.tile(lin('#e9e2da'), (len(loc), 1)); c = c * (1 - .25 * smooth(ri, 1, np.minimum(rr, 1)))[:, None]

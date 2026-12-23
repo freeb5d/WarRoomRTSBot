@@ -51,9 +51,9 @@ else:
     m = bpy.data.materials.new('bg'); m.use_nodes = True; n = m.node_tree; n.nodes.clear()
     t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(png); e = n.nodes.new('ShaderNodeEmission'); u = n.nodes.new('ShaderNodeOutputMaterial'); e.inputs[1].default_value = .8
     n.links.new(t.outputs[0], e.inputs[0]); n.links.new(e.outputs[0], u.inputs[0]); o.data.materials.append(m); o.visible_diffuse = o.visible_glossy = False
-    a = lin(accent); rim = tuple(a / a.max() * .85 + .15 * a.max() * 0 + .04)
+    a = lin(accent); rim = tuple(a / a.max() * .45 + .5)
     sx = 1 if yaw >= 0 else -1   # key light on the side the face turns to
     world(tuple(np.array([.05, .055, .06]) + .04 * a), 1)
     light((sx * 3.4, -5, 3.0), (0, 0, -.2), 2.2, 620, (1, .93, .84)); light((-sx * 3.5, -5.5, -.6), (0, 0, -.3), 4, 150, (.82, .9, 1)); light((0, -6, -2.5), (0, 0, 0), 3, 60)
-    light((-sx * 3.4, 2.6, 1.6), (0, 0, -.4), 1.6, 1100, rim); light((sx * 3.6, 3.2, .8), (0, 0, -.6), 1.6, 600, rim); light((0, 2.5, 4.5), (0, 0, .5), 2, 220)
-    camera((0, -16, -1.2), (0, 0, -.66), 86); render(640, 800, army, 96)
+    light((-sx * 3.4, 2.6, 1.6), (0, 0, -.4), 1.6, 800, rim); light((sx * 3.6, 3.2, .8), (0, 0, -.6), 1.6, 380, rim); light((0, 2.5, 4.5), (0, 0, .5), 2, 220)
+    camera((0, -16, -1.2), (0, 0, -.66), 86); render(640, 800, army, 64)

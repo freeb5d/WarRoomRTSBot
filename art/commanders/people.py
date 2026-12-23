@@ -52,25 +52,43 @@ def groom(hair, brow, bhex=None):
     def go(F, f, root): hair(F, f, root); brows(F, f, root, shades(bhex or F['hair'], .5, name='brow'), **brow)
     return go
 
+def beard(hexc, L=.15, n=15000):
+    """full beard and moustache: short strands combed down the jaw"""
+    def go(F, f, root):
+        p = rng.normal(0, 1, (n * 9, 3)); p = (p / np.linalg.norm(p, axis=1, keepdims=True) * np.array([1.0, 1.1, .9]) + np.array([0, .15, -.6])).astype(np.float32)
+        for _ in range(30): p -= grad(f, p) * np.clip(f(p), -.1, .1)[:, None]
+        x, y, z = (mirror(p) / np.array([F['wide'], 1, F['tall']], np.float32)).T; mz = -.63 + F['chinz'] * .3
+        top = np.interp(y, [-.12, .1, .35, .55, .7, .85], [-.02, -.30, -.50, -.54, -.50, -.45]) + rng.normal(0, .02, len(z))
+        lips = (x < .27 * F['mw'] + .01) & (z < mz + .075) & (z > mz - .115)
+        ok = (np.abs(f(p)) < .02) & (z < top) & ~lips & (y > -.12) & (z > np.interp(y, [-.1, .2, .5], [-.75, -1.05, -1.25]))
+        R = p[ok][:n]; print('BEARD', ok.sum())
+        way = lambda q: np.stack([q[:, 0] * .35 * (q[:, 2] > -.6), 0 * q[:, 0] - .05, -np.ones(len(q))], -1)
+        tubes('beard', comb(f, R, way, 6, L / 5, lambda t: .008 + .05 * t, .0062, .3), shades(hexc, .6, name='beard'), root, 1)
+    return go
+def both_(*fs):
+    def go(*a):
+        for f in fs: f(*a)
+    return go
+
 PEOPLE = {
- 'iran': dict(face=dict(wide=.95, tall=1.05, jw=.47, chin=.10, fat=-.28, cheek=1.15, brow=1.15, np=.05, hump=.025, nl=-.02, nr=1.0, nw=1.05, open=.86, fold=.45, bags=.45,
-      lu=.8, ll=.9, mc=-.1, skin='#c08a63', lip='#99584a', iris='#4a2f1a', hair='#17120f', stubble=.42),
-      groom=groom(swept('#1b1512', (.25, -1, .3), lift=.06), dict(thick=1.25, arch=.03, inner=-.035))),
- 'usa': dict(face=dict(wide=.97, tall=.99, skull=.98, jw=.45, chin=.09, cheek=1.25, brow=.75, nw=1.22, nr=1.08, nl=.03, np=-.05, eye=1.08, open=1.0, tilt=.03, lu=1.35, ll=1.3, mw=1.05, mc=.8,
-      fold=.15, bags=.1, neck=.34, ear=.9, skin='#7d4c33', lip='#7c3a38', iris='#33200f', hair='#120d0b', lash=1.5),
-      groom=groom(swept('#15100d', (0, -.62, .98), n=6500, steps=14, step=.1, lift=.012, r=.0065, bun=.34, jitter=.04), dict(thick=.85, arch=.06))),
- 'china': dict(face=dict(wide=1.08, tall=.97, skull=1.0, jw=.51, jz=-.06, chin=.19, fat=.7, cheek=1.2, brow=.95, nw=1.25, nr=1.1, np=-.06, hump=-.02, eye=.98, open=.72, low=.8, tilt=.025, hood=1.,
-      lu=.8, ll=.95, mw=1.1, mc=-.25, fold=.6, bags=.6, neck=.52, skin='#cf9b72', lip='#a1604f', iris='#2c1a10', hair='#3b3836', stubble=.1),
-      groom=groom(crop('#4b4744', n=9000, L=.03, r=.007, lift=.03), dict(thick=1.25, arch=.03, inner=-.045))),
- 'russia': dict(face=dict(wide=1.03, tall=1.06, jw=.49, jz=-.10, chin=.16, chinz=-.05, fat=.45, cheek=.95, brow=1.45, nw=1.15, nr=1.2, np=.03, nl=-.04, open=.70, low=.85, tilt=-.008, hood=.6,
-      lu=.6, ll=.8, mw=1.12, mc=-.2, fold=1., bags=1., neck=.50, ear=1.12, skin='#dba88f', lip='#a86a60', iris='#5d7f96', hair='#c9c6c2', stubble=.12),
-      groom=groom(swept('#c4c1bd', (.12, -1, .35), lift=.12, r=.0085), dict(thick=1.4, arch=.03, inner=-.045, drop=.0))),
- 'israel': dict(face=dict(wide=.96, tall=1.02, jw=.45, chin=.10, chiny=.02, cheek=1.05, brow=.8, nw=.95, nr=.88, nl=0, open=.9, tilt=.005, lu=.85, ll=1.0, mw=1.0, mc=.15, fold=.5, bags=.5,
-      neck=.34, ear=.92, skin='#d3a07c', lip='#a8564e', iris='#5b6a3c', hair='#4a2c1c', lash=1.2),
-      groom=groom(curly('#5a3522'), dict(thick=.85, arch=.045, inner=-.015))),
- 'ukraine': dict(face=dict(wide=.96, tall=.97, skull=1.0, jw=.43, chin=.075, chinz=.05, fat=.25, cheek=1.1, brow=.6, nw=.9, nr=.85, nl=.035, np=-.05, hump=-.03, eye=1.12, open=1.05, tilt=.02,
-      lu=1.0, ll=1.15, mw=.95, mc=.1, fold=0, bags=0, neck=.32, ear=.9, skin='#e6b79c', lip='#c0695f', iris='#4f8a7a', hair='#a9764a', lash=1.3),
-      groom=groom(braided('#a9764a'), dict(thick=.8, arch=.045))),
+ 'iran': dict(face=dict(wide=.96, tall=1.04, jw=.47, chin=.12, fat=0., cheek=1.1, brow=1.1, np=.05, hump=.045, nl=-.045, nr=1.0, nw=1.02, eye=.86, open=.80, low=.85, fold=.3, bags=.35,
+      lu=.75, ll=.9, mw=.98, mc=0., skin='#bd8a64', lip='#8f5548', iris='#3b2413', hair='#17120f', stubble=.75),
+      groom=groom(both_(swept('#1b1512', (.30, -1, .3), n=7000, lift=.09), beard('#1a1411')), dict(thick=1.35, arch=.035, inner=-.03, n=190))),
+ 'usa': dict(face=dict(wide=.96, tall=1.0, skull=.98, jw=.44, chin=.09, cheek=1.2, brow=.75, nw=1.18, nr=1.04, nl=.03, np=-.04, eye=.92, open=.88, tilt=.03, lu=1.25, ll=1.25, mw=1.0, mc=.15,
+      fold=.1, bags=.1, neck=.34, ear=.9, skin='#80503a', lip='#7a3b38', iris='#2c1a0d', hair='#120d0b', lash=1.4),
+      groom=groom(swept('#15100d', (0, -.62, .98), n=7500, steps=14, step=.1, lift=.012, r=.0065, bun=.34, jitter=.04), dict(thick=.85, arch=.055))),
+ 'china': dict(face=dict(wide=1.05, tall=1.0, skull=1.0, jw=.48, jz=-.03, chin=.15, fat=.35, cheek=1.35, brow=.55, nw=1.18, nr=.98, np=-.09, hump=-.045, eye=.90, open=.44, low=.52, tilt=.036, hood=1.,
+      lu=.85, ll=.95, mw=1.0, mc=0., fold=.25, bags=.25, neck=.47, skin='#d6a77c', lip='#a5665a', iris='#22130a', hair='#15110f', stubble=.05, lash=.75),
+      groom=groom(crop('#1a1512', n=11000, L=.03, r=.006, lift=.02), dict(thick=1.05, arch=.02, inner=-.01, n=120))),
+ 'russia': dict(face=dict(wide=1.0, tall=1.05, jw=.49, jz=-.08, chin=.15, chinz=-.04, fat=.15, cheek=1.0, brow=1.35, nw=1.05, nr=1.08, np=.03, nl=-.03, eye=.86, open=.70, low=.8, tilt=-.006, hood=.5,
+      lu=.6, ll=.8, mw=1.05, mc=-.05, fold=.6, bags=.7, neck=.48, ear=1.08, skin='#dcab93', lip='#a86f66', iris='#5f8db3', hair='#b9b5ae', stubble=.15),
+      groom=groom(crop('#b4b0aa', n=11000, L=.03, r=.006, lift=.02), dict(thick=1.35, arch=.025, inner=-.035, n=170))),
+ 'israel': dict(face=dict(wide=.95, tall=1.02, jw=.44, chin=.09, chiny=.02, cheek=1.1, brow=.75, nw=.95, nr=.9, nl=-.01, hump=.02, eye=.94, open=.86, tilt=.018, lu=1.0, ll=1.1, mw=.98, mc=.08, fold=.1, bags=.15,
+      neck=.33, ear=.92, skin='#cf9b76', lip='#a9574f', iris='#6b5a2c', hair='#3a2418', lash=1.35),
+      groom=groom(curly('#4a2c1c', n=1050), dict(thick=.9, arch=.05, inner=-.01))),
+ 'ukraine': dict(face=dict(wide=.95, tall=.99, skull=1.0, jw=.42, chin=.08, chinz=.03, fat=.1, cheek=1.2, brow=.6, nw=.9, nr=.85, nl=.03, np=-.03, hump=-.025, eye=.98, open=.90, tilt=.022,
+      lu=1.0, ll=1.15, mw=.94, mc=.06, fold=0, bags=0, neck=.32, ear=.9, skin='#e8bca2', lip='#c26c64', iris='#2f7fd0', hair='#b98a4e', lash=1.3),
+      groom=groom(braided('#c0924f'), dict(thick=.8, arch=.05))),
 }
 
 # head turn in radians (+ is towards the viewer's right), tilt, and how far the eyes come back to the camera

@@ -129,41 +129,88 @@ def camo(cols, s=0):
         return out
     return f
 
+def patch(name, f, x, z, w, h, mat, lift):
+    """a rectangle of cloth sewn onto surface f; picture right is the viewer's right"""
+    nx, nz = 36, 24; u, v = [a.ravel() for a in np.meshgrid(np.linspace(0, 1, nx), np.linspace(0, 1, nz))]
+    q = front(f, x + (.5 - u) * w, z + (v - .5) * h); Y = q[:, 1].reshape(nz, nx)
+    for _ in range(6): P_ = np.pad(Y, 1, 'edge'); Y = np.maximum(Y, (P_[:-2, 1:-1] + P_[2:, 1:-1] + P_[1:-1, :-2] + P_[1:-1, 2:]) / 4)
+    q[:, 1] = Y.ravel() + lift; a = (np.arange(nz - 1)[:, None] * nx + np.arange(nx - 1)).ravel()
+    o = add_mesh(name, q, np.stack([a, a + 1, a + nx + 1, a + nx], -1), mat); uv = o.data.uv_layers.new(); k = np.empty(len(o.data.loops), np.int32); o.data.loops.foreach_get('vertex_index', k)
+    uv.data.foreach_set('uv', np.stack([u[k], v[k]], -1).astype(np.float32).ravel()); m = o.modifiers.new('t', 'SOLIDIFY'); m.thickness = .02; m.offset = 0
+def picture(name, path):
+    m = cloth(name, '#ffffff', .8, (120, .004)); nt = m.node_tree; t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path); nt.links.new(t.outputs[0], nt.nodes['Principled BSDF'].inputs['Base Color']); return m
+def honours(f, cc, x=.72, z=-2.50):
+    """the country's flag over the heart, medal ribbons on the other side"""
+    import os
+    from PIL import Image, ImageDraw
+    patch('flagback', f, -x, z, .70, .49, cloth('flagback', '#15171a'), .02); patch('flag', f, -x, z, .64, .43, picture('flag', os.path.abspath(f'flags/{cc}.png')), .045)
+    im = Image.new('RGB', (330, 130), '#15171a'); d = ImageDraw.Draw(im)
+    for i, cols in enumerate((('#a5322c', '#e8e4da', '#335a9c'), ('#c79a3c', '#2f6b3c', '#c79a3c'), ('#335a9c', '#c79a3c', '#a5322c'), ('#5b2a6e', '#e8e4da', '#5b2a6e'), ('#22252a', '#b5382f', '#22252a'), ('#2f6b3c', '#e8e4da', '#2f6b3c'))):
+        a, b = 6 + i % 3 * 108, 6 + i // 3 * 62
+        for k, c in enumerate(cols): d.rectangle([a + k * 34, b, a + k * 34 + 33, b + 55], fill=c)
+    p = os.path.abspath(f'ribbons-{cc}.png'); im.save(p); patch('ribbons', f, x, z + .06, .56, .22, picture('ribbons', p), .035)
+def service_cap(root, F, c, A):
+    """a peaked officer's cap sized to the skull"""
+    cl = cloth('capcloth', c); band = cloth('capband', A, .7); black = material('visor', '#0c0d0e', .15, coat=1); gold = material('gold', '#c79a3c', .3, metal=1)
+    cy = -.15; rx = .76 * F['skull'] * F['wide'] + .075; ry = 1.0; z0 = .60 * F['tall']
+    rho = lambda p, k=1.: (np.sqrt((p[:, 0] / (rx * k)) ** 2 + ((p[:, 1] - cy) / (ry * k)) ** 2) - 1) * rx
+    sculpt('capband', lambda p: np.maximum(rho(p), np.abs(p[:, 2] - z0 - .15) - .16), (-1.2, -1.5, .3), (1.2, 1.2, 1.1), .013, band, root)
+    def crown(p):
+        h = np.clip((p[:, 2] - z0 - .28) / .34, 0, 1); lift = .13 * np.clip((p[:, 1] - cy) / ry, -1, 1)
+        return smax(np.maximum(rho(p, 1 + .20 * h ** 1.3), z0 + .27 - p[:, 2]), p[:, 2] - z0 - .56 - lift + .12 * rho(p), .08)
+    sculpt('capcrown', crown, (-1.5, -1.7, .7), (1.5, 1.5, 1.75), .015, cl, root)
+    def visor(p):
+        x, y, z = p[:, 0], p[:, 1] - cy, p[:, 2]; e = (np.sqrt((x / (rx * .90)) ** 2 + ((y - ry * .55) / (ry * .78)) ** 2) - 1) * .8; s = z - (z0 + .02 - .55 * (y - ry * .86) - .28 * x ** 2)
+        return np.maximum(smax(np.abs(s) - .02, e, .02), -rho(p) - .03)
+    sculpt('visor', visor, (-1.2, .1, -.2), (1.2, 1.6, 1.0), .012, black, root)
+    q = np.linspace(-1.2, 1.2, 60); tubes('cord', [(np.stack([(rx + .03) * np.sin(q), cy + (ry + .03) * np.cos(q), np.full(60, z0 + .02 + k)], -1), np.full(60, .02)) for k in (0, .035)], [gold], root)
+    b = np.array([0, cy + ry + .015, z0 + .19]); sculpt('badge', lambda p: ell(p, b, (.12, .04, .14)) - .012 * np.cos(9 * np.arctan2(p[:, 0], p[:, 2] - b[2])), b - .25, b + .25, .009, gold, root)
+def chafiyeh(j):
+    """the black and white checked scarf: wound round the neck, both ends down the chest"""
+    m = cloth('chafiyeh', None, .95, (45, .010), vcol=True)
+    def wound(p):
+        x, y, z = p.T; a = np.arctan2(x, y + .22); d = None
+        for i in range(3):
+            h = -1.50 - .13 * i + .05 * np.sin(2 * a + i * 2.3) - .16 * np.cos(a); R = .56 + .05 * i + .02 * np.sin(3 * a + i * 2)
+            e = np.hypot(np.hypot(x, (y + .22) / 1.05) - R, (z - h) * .85) - .135 * (.85 + .15 * np.sin(5 * a + i * 1.8)); d = e if d is None else su(d, e, .02)
+        return d + .012 * np.sin(17 * (z + .24 * a) + 3 * np.sin(2 * a))
+    def end(p):
+        s = np.sign(p[:, 0]); x = np.abs(p[:, 0]); z = p[:, 2]; c = np.interp(-z, [1.6, 3.1], [.20, .34]); w = np.interp(-z, [1.6, 3.1], [.15, .24])
+        h = .085 + .028 * np.sin(22 * (x - c) + 1.5 * np.sin(3 * z) + s); return smax(np.maximum(j(p) - h, -j(p) - .05), np.maximum(np.maximum(np.abs(x - c) - w, np.where(s > 0, -2.95, -3.2) - z), np.maximum(z + 1.68, -.1 - p[:, 1])), .03)
+    def col(net):
+        def f(v):
+            x, y, z = v.T; u = (np.arctan2(x, y + .22) * .62 if net else x) * 10; w = z * 10; e = lambda q: np.abs((q % 1) - .5)
+            k = np.maximum(smooth(.30, .36, e(u + w)), smooth(.30, .36, e(u - w)))[:, None]; return lin('#e9e5da') * (1 - k) + lin('#15161a') * k
+        return f
+    sculpt('chafiyeh', wound, (-1.0, -1.15, -2.2), (1.0, .85, -1.1), .0105, m, None, col(True)); sculpt('ends', end, (-.75, -.2, -3.1), (.75, 1.0, -1.6), .0105, m, None, col(False))
+def tie(j, shirt, c):
+    """shirt front and tie in the opening of a jacket"""
+    v = lambda p: np.maximum(np.maximum(np.abs(p[:, 0]) - .30 - .34 * (p[:, 2] + 2.35), -2.95 - p[:, 2]), -.1 - p[:, 1])
+    s = on(j, .022, v); sculpt('shirt', s, LO, HI, .013, cloth('shirt', shirt, .8)); sculpt('shirtcollar', collar(.47, z0=-1.95, z1=-1.36, flare=.10, open=.55, zo=-1.78, dip=.2), (-.9, -1.1, -2.0), (.9, .8, -1.1), .012, cloth('shirtcollar', shirt, .8))
+    sculpt('tie', on(j, .06, lambda p: np.maximum(np.maximum(np.abs(p[:, 0]) - np.interp(-p[:, 2], [1.8, 1.95, 2.0, 3.0], [.10, .065, .06, .15]), p[:, 2] + 1.80), -p[:, 1])), (-.3, -.1, -3.1), (.3, 1.0, -1.6), .011, cloth('tie', c, .6))
+    r = lambda p: np.maximum(np.maximum(np.abs(np.abs(p[:, 0]) - .42 - .36 * (p[:, 2] + 2.35)) - .13, -2.8 - p[:, 2]), np.maximum(p[:, 2] + 1.85, -.1 - p[:, 1]))
+    return r
+
 # ---------- one outfit per army ----------
 def iran(F, f, root, A):
-    j = jacket(folds(body(1.04)), cloth('jacket', '#6b6a4a'), None, collar(.56, z1=-1.30, open=.55, flare=.18)); zipper(j, -1.9)
-    straps(j, '#34362a'); scarf('#4a5a3c', .52, -1.50, .11, 2); rank(j, .72, -2.62, 'IIo', A)
-    cap_hat(root, F, '#77754f', A); headset(root, F, 1, accent=A, band=0, cups=(1, -1))
+    j = jacket(folds(body(1.04)), cloth('jacket', '#66683f'), None, collar(.62, z1=-1.42, open=.75, flare=.22)); zipper(j, -1.9)
+    chafiyeh(j); honours(j, 'ir', 1.0, -2.55)
 def usa(F, f, root, A):
-    j = jacket(folds(body(.93)), cloth('jacket', '#4f5f58'), None, collar(.50, z1=-1.32, open=.7, flare=.3, zo=-1.9)); zipper(j, -2.0)
+    j = jacket(folds(body(.93)), cloth('jacket', '#4b5a56'), None, collar(.50, z1=-1.32, open=.7, flare=.3, zo=-1.9)); zipper(j, -2.0)
     sculpt('lining', collar(.45, z1=-1.42, open=.4, flare=.1, zo=-1.8), (-.9, -1.2, -2.0), (.9, .8, -1.1), .013, cloth('lining', '#2b5c9c'))
-    straps(j, '#24292c', .62, .10); rank(j, .66, -2.62, 'vI', A); headset(root, F, -1, '#2a2e33', A, True, .07, top=.97)
-def china(F, f, root, A):
-    j = jacket(folds(body(1.14), 1.1), cloth('jacket', '#454a42'), None, collar(.64, z1=-1.36, open=.15, flare=.05, t=.06))
-    tubes('pipe', [(line(j, [(.08, -1.9), (.30, -2.2), (.34, -3.0)], .03), np.full(40, .024))], [material('pipe2', A, .5, emit=.2)])
-    b = material('brass', '#8d8f92', .3, metal=1)
-    for z in (-2.1, -2.42, -2.74): c = front(j, np.array([.18 if z > -2.2 else .24]), np.array([z]))[0]; sculpt('button', lambda p: ell(p, c, (.05, .035, .05)), c - .08, c + .08, .008, b)
-    m = material('belt', '#3a2a1e', .45, bump=(40, .008)); sculpt('belt', on(j, .06, lambda p: np.abs(p[:, 2] + 2.45 + .75 * p[:, 0]) * .8 - .085), LO, HI, .0145, m)
-    rank(j, .78, -2.28, 'III', A); tank_helmet(root, F, f, '#4a3a2c', A)
-def russia(F, f, root, A):
-    j = jacket(folds(body(1.12), 1.1), cloth('jacket', '#3a3942', .95, (32, .012)), None, None)
-    sculpt('coatcollar', collar(.70, z0=-2.05, z1=-1.02, flare=.26, t=.07, open=.62, zo=-1.95, dip=.42), (-1.25, -1.35, -2.1), (1.25, 1.1, -.7), .0145, cloth('coatcollar', '#2a2930', .95, (32, .012)))
-    scarf('#6d568c', .55, -1.52, .12, 2)
-    b = material('gun', '#75767c', .28, metal=1)
-    for x in (.30, -.30):
-        for z in (-2.25, -2.62): c = front(j, np.array([x]), np.array([z]))[0]; sculpt('button', lambda p: ell(p, c, (.065, .04, .065)), c - .1, c + .1, .009, b)
-    tubes('pipe', [(line(j, [(0.02, -1.9), (.04, -3.0)], .02), np.full(40, .022))], [material('pipe2', A, .5, emit=.2)])
-    rank(j, .86, -2.40, 'oIo', A); headset(root, F, 1, '#26272b', A, True, .07, top=.985)
+    honours(j, 'us'); headset(root, F, -1, '#2a2e33', A, True, .07, top=.97)
+def dress(F, root, A, cc, c, shirt, w):
+    j = jacket(folds(body(w), .7), cloth('jacket', c)); r = tie(j, shirt, '#1d2420'); sculpt('lapel', on(j, .07, r), LO, HI, .013, cloth('lapel', c))
+    b = material('brass', '#c79a3c', .3, metal=1)
+    for z in (-2.72, -2.98): c0 = front(j, np.array([.06]), np.array([z]))[0]; sculpt('button', lambda p: ell(p, c0, (.05, .035, .05)), c0 - .08, c0 + .08, .008, b)
+    honours(j, cc, .84, -2.52); service_cap(root, F, c, A)
+def china(F, f, root, A): dress(F, root, '#a52a22', 'cn', '#4a5638', '#cfcaa6', 1.04)
+def russia(F, f, root, A): dress(F, root, '#8f2f2f', 'ru', '#36453b', '#c9cdb8', 1.08)
 def israel(F, f, root, A):
-    j = jacket(folds(body(.93)), cloth('jacket', '#6f7a72'), None, collar(.49, z1=-1.24, open=.42, flare=.14)); zipper(j, -1.9)
-    sculpt('yoke', on(j, .025, both(lambda p: np.maximum(-2.12 - .15 * p[:, 0] - p[:, 2], .30 - p[:, 0]))), LO, HI, .0145, cloth('yoke', '#3d4a4c'))
-    for s in (1, -1): tubes('pipe', [(line(j, [(s * .30, -2.17), (s * 1.3, -2.32)], .03), np.full(40, .02))], [material('pipe2', A, .4, emit=.5)])
-    rank(j, .70, -2.56, 'Ioo', A); glasses(root, F, '#15181a')
+    j = jacket(folds(body(.93)), cloth('jacket', '#6f7048'), None, collar(.49, z1=-1.30, open=.6, flare=.18)); zipper(j, -1.9)
+    honours(j, 'il'); headset(root, F, 1, '#2a2d2a', A, True, .07, top=1.10)
 def ukraine(F, f, root, A):
     cam = camo(['#5f6b45', '#3c4a30', '#8a8259', '#26301f']); m = cloth('camo', None, vcol=True)
-    j = jacket(folds(body(.92)), m, cam)
-    def hood(p):
-        x, y, z = p.T; a = np.arctan2(x, y + .3); h = -1.62 + .16 * -np.cos(a); return np.hypot(np.hypot(x, (y + .3) / 1.08) - .72 - .02 * np.sin(4 * a), (z - h) * .75) - .17 - .03 * np.sin(3 * a + 1) + .016 * np.sin(16 * a + 6 * z)
-    sculpt('hood', hood, (-1.15, -1.45, -2.2), (1.15, .9, -1.1), .0135, m, None, cam); scarf('#a8842c', .47, -1.50, .10, 2)
-    straps(j, '#2a2d24', .66, .11); rank(j, -.68, -2.60, 'vv', A); goggles(root, F, f, '#2b2e2b', A)
+    j = jacket(folds(body(.92)), m, cam, collar(.50, z1=-1.34, open=.6, flare=.2)); zipper(j, -1.9)
+    honours(j, 'ua', .74); goggles(root, F, f, '#2b2e2b', A)
 OUTFIT = dict(iran=iran, usa=usa, china=china, russia=russia, israel=israel, ukraine=ukraine)
