@@ -1,6 +1,6 @@
 name: audio
 on:
-  push: { branches: [audio], paths: ['art/audio/**'] }
+  push: { branches: [audio], paths: ['art/audio/**', '.github/workflows/audio.yml'] }
 permissions: { contents: read }
 concurrency: { group: audio, cancel-in-progress: true }
 jobs:
