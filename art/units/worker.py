@@ -174,7 +174,7 @@ say('hands')
 
 # ---------- head ----------
 F = {**BASE, 'skin': '#c08a66', 'lip': '#a0665a', 'hair': '#1d1714', 'iris': '#4a2f1c', 'wide': 1.03, 'jw': .54, 'chin': .16, 'nr': 1.16, 'nw': 1.10, 'hump': .035, 'np': .02, 'brow': 1.15, 'stubble': .62, 'fold': .5, 'bags': .35, 'neck': .47, 'open': .86, 'tilt': .01, 'fat': .15}
-root = link('head', None); root.location = flip(HD); root.scale = (HS,) * 3; root.rotation_euler = (math.radians(4), 0, math.radians(-14))
+root = link('head', None); root.location = flip(HD[None])[0]; root.scale = (HS,) * 3; root.rotation_euler = (math.radians(4), 0, math.radians(-14))
 hf_ = head_field(F); hfn = head_field(F, False)
 sculpt('face', hf_, (-1.05, -1.25, -2.1), (1.05, 1.25, 1.3), .011, skin, root, lambda v: skin_color(F, v)); eyes(F, root, (.05, -.02))
 crop(F['hair'], n=2600, L=.045)(F, hfn, root); brows(F, hfn, root, shades(F['hair'], .5, name='brow'), thick=1.5, arch=.05, n=170)
