@@ -44,8 +44,8 @@ for s in (-1, 1):
     box(1.0, 6.0, 1.0, BRICKD, s * 6.5, .3, 5.0, BRICK, ch=.05, top=(.72, .72)); box(.95, .22, .95, CREAM, s * 6.5, 6.25, 5.0, ch=.05)
     for z in (-.4, 2.2): box(.8, 5.6, .9, BRICKD, s * 6.65, .3, z, BRICK, ch=.05, top=(.6, .8))
     # tiled band and a blind niche with a wooden lattice
-    box(2.05, .80, .10, '#ffffff', s * 5.18, 6.32, 5.04, TILE, ch=.01, rx=-.018); 
-    for y in (6.22, 7.12): box(2.15, .10, .16, CREAM, s * 5.18, y, 5.03, ch=.02)
+    box(2.05, .80, .10, '#ffffff', s * 5.18, 6.32, 5.10, TILE, ch=.01); 
+    for y in (6.22, 7.12): box(2.15, .10, .16, CREAM, s * 5.18, y, 5.12, ch=.02)
     archwall(1.75, 3.7, .62, 1.9, .85, .30, CREAM, s * 5.12, 1.75, 5.32, GRAIN, n=14); box(1.3, 2.9, .06, '#241a12', s * 5.12, 1.75, 5.07)
     for i in range(5): box(.05, 2.7, .05, WOOD, s * 5.12 - .44 + i * .22, 1.75, 5.16, ch=.005)
     for i in range(10): box(1.2, .05, .05, WOOD, s * 5.12, 1.9 + i * .26, 5.18, ch=.005)

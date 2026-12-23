@@ -182,7 +182,12 @@ def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
         val[j] = 1 - hit / cs.sum()
     ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(2.2, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * (K != TILE)[:, None]
     C = np.clip(C * (1 + .05 * wob(P, .35, 7))[:, None] * (1 - m) + lin(dust) * m, 0, 1); C = np.clip(C * (.34 + .72 * ao)[:, None], 0, 1)
-    I = I[ao[I].max(1) > .03]; used, I = np.unique(I, return_inverse=True); I = I.reshape(-1, 3); V, N, C, K = V[used], N[used], C[used], K[used]; g = len(V)   # nobody sees what is buried
+    def seen(t): # a face with buried corners may still show its middle
+        for w in ((1, 1, 1), (4, 1, 1), (1, 4, 1), (1, 1, 4), (1, 4, 4), (4, 1, 4), (4, 4, 1)):
+            w = np.array(w) / sum(w); n = N[t].sum(0); n /= np.linalg.norm(n); p = Vector(w @ V[t] + n * .03)
+            if any(tree.ray_cast(p, d, reach)[0] is None for d in (D * np.sign(D @ n)[:, None])[:24].tolist()): return True
+        return False
+    keep = ao[I].max(1) > .03; keep[~keep] = [seen(t) for t in I[~keep]]; I = I[keep]; used, I = np.unique(I, return_inverse=True); I = I.reshape(-1, 3); V, N, C, K = V[used], N[used], C[used], K[used]; g = len(V)   # nobody sees what is buried
     assert g < 65536, g; lo, s = V.min(0), np.ptp(V, axis=0)
     with open(f'{out}/{name}.bin', 'wb') as fh:
         fh.write(np.array([g | 1 << 31, len(I)], np.uint32).tobytes()); fh.write(np.r_[lo, s].astype(F32).tobytes()); fh.write(np.round((V - lo) / s * 65535).astype(np.uint16).tobytes()); fh.write(I.astype(np.uint16).tobytes()); fh.write(np.round(N * 127).astype(np.int8).tobytes()); fh.write(np.round(C ** (1 / 2.2) * 255).astype(np.uint8).tobytes()); fh.write(K.astype(np.uint8).tobytes())
