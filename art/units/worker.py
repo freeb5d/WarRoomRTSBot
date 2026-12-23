@@ -30,17 +30,17 @@ def sleeve(p, a, b):
     t = np.clip(((p - a) @ (b - a)) / ((b - a) @ (b - a)), 0, 1); d = cap(p, a, b, .62, .53)
     return d - .05 * np.sin(t * 17 + 1.5 * np.arctan2(p[:, 1] - a[1], p[:, 0] - a[0])) * t
 def upto(a, b, t): return a + (b - a) * t
-cutR, cutL = upto(SHR, ELR, .88), upto(SHL, ELL_, .88)
+cutR, cutL = upto(SHR, ELR, .70), upto(SHL, ELL_, .70)
 def shirt(p):
     d = torso(p) - .05; d = su(d, sleeve(p, SHR, cutR), .22); d = su(d, sleeve(p, SHL, cutL), .22)
-    return smax(d + .02 - crumple(p, .8, 3), 9.2 - p[:, 2], .05)
+    return smax(d + .03 - crumple(p, 1.35, 3, .95), 9.2 - p[:, 2], .05)
 def cuff(a, b):
-    c = upto(a, b, .86); n = (b - a) / np.linalg.norm(b - a)
+    c = upto(a, b, .70); n = (b - a) / np.linalg.norm(b - a)
     def f(p):
         q = p - c; h = q @ n; r = np.sqrt(np.maximum((q * q).sum(1) - h * h, 0)); return smax(np.abs(r - .57 - .03 * np.sin(4 * h + 9 * r)) - .075, np.abs(h + .10 * wob(p, 1.6)) - .30, .06) - .015 * np.sin(24 * h)
     return f
-def arm(e, w):
-    m = upto(e, w, .28); return lambda p: su(su(cap(p, e, w, .43, .285), ell(p, m, (.50, .50, .72)), .25), ell(p, w, (.30, .30, .34)), .15) + .008 * wob(p, 5)
+def arm(e, w, s):
+    m = upto(e, w, .28); return lambda p: su(su(np.minimum(cap(p, e, w, .40, .285), cap(p, upto(s, e, .55), e, .45, .40)), ell(p, m, (.45, .45, .70)), .16), ell(p, w, (.30, .30, .34)), .15) + .008 * wob(p, 5)
 def leg(i):
     h, k, a = HIP[i], KNEE[i], ANK[i]
     def f(p):
@@ -105,9 +105,9 @@ tape = material('tape', '#dfe3e2', .28, metal=.35, spec=.8, bump=(30, .004)); li
 # ---------- clothes ----------
 put('trousers', trousers, (-2.6, -2.6, 1.0), (2.6, 2.6, 10.0), .038, mden, dusty('#3e4a5c', 5.2, .6, .12, 1))
 put('shirt', shirt, (-3.6, -1.7, 9.0), (3.6, 1.7, 15.6), .036, mshirt, dusty('#8c9aa0', 0, 0, .06, 2))
-for a, b in ((SHR, ELR), (SHL, ELL_)): c = upto(a, b, .86); put('cuff', cuff(a, b), c - 1.0, c + 1.0, .024, mshirt, dusty('#98a5aa', 0, 0, .05, 3))
+for a, b in ((SHR, ELR), (SHL, ELL_)): c = upto(a, b, .70); put('cuff', cuff(a, b), c - 1.0, c + 1.0, .024, mshirt, dusty('#98a5aa', 0, 0, .05, 3))
 def armcol(v): b = lin('#b98260'); return np.clip(b * (1 + .06 * wob(v, 2.5) + .04 * wob(v, 9))[:, None], 0, 1)
-for e, w in ((ELR, WRR), (ELL_, WRL)): put('arm', arm(e, w), np.minimum(e, w) - .8, np.maximum(e, w) + .8, .026, skin, armcol)
+for e, w, s_ in ((ELR, WRR, SHR), (ELL_, WRL, SHL)): put('arm', arm(e, w, s_), np.minimum(np.minimum(e, w), upto(s_, e, .55)) - .8, np.maximum(np.maximum(e, w), upto(s_, e, .55)) + .8, .026, skin, armcol)
 say('body')
 put('vest', vest, (-2.3, -1.7, 9.1), (2.3, 1.7, 15.7), .026, mvest, dusty('#f0621c', 0, 0, .07, 4))
 put('tapeedge', stripe(.028, .24), (-2.3, -1.8, 9.6), (2.3, 1.8, 15.6), .022, lime); put('tape', stripe(.050, .145), (-2.3, -1.8, 9.6), (2.3, 1.8, 15.6), .021, tape)
@@ -116,6 +116,9 @@ def collar(p):
     x, y, z = p.T; rho = np.hypot(x, (y - .1) / 1.08); t = z - 14.75; d = np.abs(rho - (.66 + .13 * t + .02 * np.sin(4 * z + 3 * x))) - .05
     d = smax(d, z - (15.42 - .28 * (y - .1)), .05); d = np.maximum(d, 14.55 - z); return smax(d, np.where(y > .1, .05 + .75 * np.maximum(z - 14.6, 0) - np.abs(x), -1), .04)
 put('collar', collar, (-1.2, -1.2, 14.4), (1.2, 1.4, 15.9), .02, mshirt, dusty('#a3b0b4', 0, 0, .05, 5))
+
+for z in (14.1, 13.45, 12.8): q = front(shirt, [0], [z], 2.2)[0]; put('button', lambda p: ell(p, q, (.085, .05, .085)), q - .15, q + .15, .012, material('pearl', '#e9e4d6', .3, coat=.5))
+put('placket', lambda p: smax(np.maximum(shirt(p) - .022, -shirt(p) - .03), np.maximum(np.abs(p[:, 0]) - .17, np.maximum(12.2 - p[:, 2], .3 - p[:, 1])), .02), (-.3, .2, 12), (.3, 1.7, 14.9), .02, mshirt, dusty('#98a6ac', 0, 0, .05, 3))
 
 # belt with pouches
 TB = lambda p: np.minimum(torso(p) - .16, su(ell(p, (0, -.05, 9.35), (1.56, 1.16, 1.35)), np.minimum(L0(p), L1(p)), .35) - .07)
@@ -173,13 +176,13 @@ tubes('grip', [(np.array([(2.82, -.75, 7.2), (2.82, -.75, 8.05), (2.82, -.60, 8.
 say('hands')
 
 # ---------- head ----------
-F = {**BASE, 'skin': '#c08a66', 'lip': '#a0665a', 'hair': '#1d1714', 'iris': '#4a2f1c', 'wide': 1.03, 'jw': .54, 'chin': .16, 'nr': 1.16, 'nw': 1.10, 'hump': .035, 'np': .02, 'brow': 1.15, 'stubble': .62, 'fold': .5, 'bags': .35, 'neck': .47, 'open': .86, 'tilt': .01, 'fat': .15}
+F = {**BASE, 'skin': '#c08a66', 'lip': '#a0665a', 'hair': '#1d1714', 'iris': '#4a2f1c', 'wide': 1.03, 'jw': .54, 'chin': .16, 'nr': 1.16, 'nw': 1.10, 'hump': .035, 'np': .02, 'brow': 1.15, 'stubble': .42, 'fold': .5, 'bags': .35, 'neck': .47, 'open': .86, 'tilt': .01, 'fat': .15}
 root = link('head', None); root.location = flip(HD[None])[0]; root.scale = (HS,) * 3; root.rotation_euler = (math.radians(4), 0, math.radians(-14))
 hf_ = head_field(F); hfn = head_field(F, False)
 sculpt('face', hf_, (-1.05, -1.25, -2.1), (1.05, 1.25, 1.3), .011, skin, root, lambda v: skin_color(F, v)); eyes(F, root, (.05, -.02))
 crop(F['hair'], n=2600, L=.045)(F, hfn, root); brows(F, hfn, root, shades(F['hair'], .5, name='brow'), thick=1.5, arch=.05, n=170)
 # moustache: strands combed outwards and down
-mz = -.63; st = []; n = 1500; sx = rng.choice([-1, 1], n); t = rng.uniform(0, 1, n) ** .8; v = rng.uniform(0, 1, n); x = .01 + .30 * t; z = mz + .175 - .09 * t ** 1.6 - v * .085 * (1 - .4 * t); L = .13 * (1 - .25 * t) * rng.uniform(.7, 1.1, n); pts = []
+mz = -.63; st = []; n = 1500; sx = rng.choice([-1, 1], n); t = rng.uniform(0, 1, n) ** .8; v = rng.uniform(0, 1, n); x = -.03 + .34 * t; z = mz + .175 - .09 * t ** 1.6 - v * .085 * (1 - .4 * t); L = .13 * (1 - .25 * t) * rng.uniform(.7, 1.1, n); pts = []
 for k in np.linspace(0, 1, 6):
     q = front(hfn, sx * (x + L * k * (.35 + .75 * t)), z - L * k * (1 - .45 * t)); q[:, 1] += .012 + .085 * np.sin(k * 2.7) * (1 - .55 * t); pts.append(q)
 tubes('moustache', [(q, .0115 * np.array([.8, 1, 1, .9, .6, .15])) for q in np.stack(pts, 1)], shades(F['hair'], .5, (.8, 1.1, 1.5, 2.1), 'mous'), root, 1)
@@ -192,10 +195,15 @@ def dome(p):
 def hat(p):
     x, y, z = p.T; s = z - (.47 - .16 * np.maximum(y - .75, 0) - .05 * x * x); e = (np.sqrt((x / 1.13) ** 2 + ((y + .06) / (1.33 + .26 * smooth(0, .9, y))) ** 2) - 1) * 1.15
     shell = smax(np.maximum(dome(p), -(dome(p) + .07)), .46 - z, .03); brim = np.maximum(smax(np.abs(s) - .035, e, .04), -(dome(p) + .07)); return su(shell, brim, .07)
-hr = link('hat', None, root); hr.rotation_euler = (math.radians(3), 0, 0)
+hr = link('hat', None, root); hr.rotation_euler = (math.radians(3), 0, 0); hr.location = (0, 0, .10)
 sculpt('hat', hat, (-1.3, -1.6, .1), (1.3, 1.8, 1.6), .0135, gr, hr, hc); sculpt('sweatband', lambda p: np.maximum(np.abs(dome(p) + .12) - .045, np.abs(p[:, 2] - .42) - .09), (-1.1, -1.4, .2), (1.1, 1.2, .65), .018, dark, hr)
 c0 = front(dome, [0], [.86])[0]; sculpt('badge', lambda p: smax(np.maximum(dome(p) - .035, -dome(p) - .02), np.maximum(np.hypot(p[:, 0], p[:, 2] - .86) - .17, -p[:, 1]), .01), (-.3, .3, .55), (.3, 1.4, 1.15), .011, material('white', '#eceae2', .35, coat=.4), hr)
-for s in (1, -1): q = np.linspace(0, 1, 16)[:, None]; P0, P1, P2 = A(s * .93, .05, .42), A(s * .80, .22, -.55), A(s * .05, .60, -1.20); tubes('strap', [((1 - q) ** 2 * P0 + 2 * q * (1 - q) * P1 + q * q * P2, np.full(16, .032))], [dark], root)
+def onskin(q, off=.035): # push points out of the head until they lie on it
+    q = q.copy()
+    for _ in range(60):
+        f = hfn(q); g = np.stack([hfn(q + e) - f for e in np.eye(3, dtype=np.float32) * .01], -1); g /= np.linalg.norm(g, axis=1, keepdims=True) + 1e-6; q += g * np.maximum(off - f, 0)[:, None] * .8
+    return q
+for s in (1, -1): q = np.linspace(0, 1, 26)[:, None]; P0, P1, P2 = A(s * .95, .05, .50), A(s * .86, .30, -.72), A(0, .52, -1.22); tubes('strap', [(onskin((1 - q) ** 2 * P0 + 2 * q * (1 - q) * P1 + q * q * P2), np.full(26, .034))], [dark], root)
 say('head')
 
 # ---------- flags, painted on: big on the back so that the player sees it from above ----------
@@ -212,7 +220,7 @@ say('flags')
 # ---------- the light model for the game ----------
 def export(target=5200):
     dg = bpy.context.evaluated_depsgraph_get(); parts = []
-    want = dict(face=700, trousers=620, shirt=420, vest=620, hat=420, gloveR=300, gloveL=300, boot=170, sole=70, toolbox=140, tape=420, tapeedge=0, maul=120, handle=40, belt=110, collar=90, arm=90, cuff=70, kneepad=80, cargo=50, pouch=60, G_moustache=60, badge=24, measure=30, clawhandle=20, claw=50, grip=70, buckle=24, eye=50, sweatband=0, boxcore=0, flagfront=60, flagback=260, latch=0, strap=20)
+    want = dict(face=700, trousers=620, shirt=560, vest=620, hat=420, gloveR=300, gloveL=300, boot=170, sole=70, toolbox=140, tape=460, tapeedge=420, maul=120, handle=40, belt=110, collar=90, arm=90, cuff=70, kneepad=170, cargo=50, pouch=60, G_moustache=60, badge=24, measure=30, clawhandle=20, claw=50, grip=70, buckle=24, placket=40, eye=50, sweatband=0, boxcore=0, flagfront=260, flagback=640, latch=0, strap=50)
     for o in list(S.objects):
         name = o.name.split('.')[0]; n = want.get(name, 0)
         if not n or o.type not in ('MESH', 'CURVE'): continue
