@@ -4,7 +4,10 @@ permissions: { contents: read }
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: { part: [shots, lobby-shots] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -12,10 +15,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npm i --no-save playwright && npx playwright install --with-deps --only-shell chromium
-      - run: node dev/shots.mjs
-      - run: node dev/lobby-shots.mjs
-        if: always()
+      - run: npm i --no-save playwright # drives the Chrome already installed on the runner
+      - run: node dev/${{ matrix.part }}.mjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: shots, path: shots, retention-days: 3 }
+        with: { name: "${{ matrix.part }}", path: shots, retention-days: 3 }
