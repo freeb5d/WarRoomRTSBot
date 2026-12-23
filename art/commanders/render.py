@@ -29,7 +29,7 @@ field = head_field(F); root = empty('head')
 skin = material('skin', vcol=True, rough=.48, sss=.25, bump=(38, .006), spec=.4)
 sculpt('head', field, (-1.05, -1.25, -2.3), (1.05, 1.25, 1.3), .0105 if mode != 'final' else .009, skin, root, lambda v: skin_color(F, v))
 eyes(F, root, P.get('look', (0, 0)))
-P['groom'](F, field, root)
+P['groom'](F, head_field(F, False), root)
 print('SCULPT_SECONDS', round(time.time() - T0, 1))
 
 if mode == 'bare':

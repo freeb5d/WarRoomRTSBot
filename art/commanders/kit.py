@@ -139,7 +139,7 @@ def lids(F, u):
 
 def ymouth(x): return .55 + .285 * np.sqrt(np.maximum(1 - (np.asarray(x) / .40) ** 2, .05))
 
-def head_field(F):
+def head_field(F, ears=True):
     e = EC(F); mz = -.63 + F['chinz'] * .3; nz = F['nl']
     def f(p0):
         p = mirror(p0 / np.array([F['wide'], 1, F['tall']], np.float32)); a, y, z = p.T
@@ -165,7 +165,8 @@ def head_field(F):
         d = su(d, np.sqrt(((p - e) ** 2).sum(1)) - er, .055)
         u = a - e[0]; top, bot = lids(F, u)
         crease = np.maximum(np.abs(z - top - .052 - F['hood'] * .02) - .004, np.abs(u) - .15)
-        d = np.where(y > .5, ss(d, su(crease, -(y - .5), .01), .028 * (1 - .6 * F['hood'])), d)
+        crease = np.maximum(crease, er + .002 - np.sqrt(((p - e) ** 2).sum(1)))
+        d = np.where(y > .5, ss(d, crease, .028 * (1 - .6 * F['hood'])), d)
         if F['bags'] > 0:
             d = ss(d, poly(p, [(e[0] - .16, .70, -.09), (e[0] - .02, .72, -.155), (e[0] + .15, .63, -.12)], [.012, .02, .008]) - .01, .05 * F['bags'] + .001)
         # mouth
@@ -185,7 +186,13 @@ def head_field(F):
         d = np.where(y > e[1], ss(d, np.maximum(np.maximum(z - top, bot - z), np.sqrt(((p - e) ** 2).sum(1)) - er - .08), .014), d)
         d = np.maximum(d, -(np.sqrt(((p - e) ** 2).sum(1)) - ER + .012))
         d = ss(d, ell(p, (.062 * F['nw'], .90, -.432 + nz), (.034, .052, .030)), .02)
+        # neck
+        nk = cap(p, (0, -.18, -.55), (0, -.36, -2.4), F['neck'], F['neck'] * 1.12)
+        nk = su(nk, cap(p, (.42, -.25, -.45), (.10, .10, -1.95), .07, .09), .12)
+        if F['neck'] > .4: nk = su(nk, ell(p, (0, .22, -1.42), (.07, .09, .11)), .1)
+        d = su(d, nk, .12)
         # ear
+        if not ears: return d
         q = p - np.array([.765 * F['skull'], -.16, -.09], np.float32); q /= F['ear']
         c, s = np.cos(.22), np.sin(.22); q = np.stack([q[:, 0] - .28 * np.maximum(-q[:, 1], -.1), q[:, 1] * c - q[:, 2] * s, q[:, 1] * s + q[:, 2] * c], -1)
         er_ = ell(q, (0, 0, .02), (.045, .15, .25)); er_ = su(er_, ell(q, (0, .04, -.21), (.045, .08, .09)), .05)
@@ -194,11 +201,7 @@ def head_field(F):
         er_ = ss(er_, ell(q, (.06, .035, -.02), (.05, .07, .11)), .04)
         er_ = su(er_, ell(q, (.03, .115, -.05), (.035, .035, .05)), .03)
         d = su(d, er_ * F['ear'], .05)
-        # neck
-        nk = cap(p, (0, -.18, -.55), (0, -.36, -2.4), F['neck'], F['neck'] * 1.12)
-        nk = su(nk, cap(p, (.42, -.25, -.45), (.10, .10, -1.95), .07, .09), .12)
-        if F['neck'] > .4: nk = su(nk, ell(p, (0, .22, -1.42), (.07, .09, .11)), .1)
-        return su(d, nk, .12)
+        return d
     return f
 
 def skin_color(F, v, seed=0):
@@ -212,6 +215,7 @@ def skin_color(F, v, seed=0):
     tint(blob((.78, -.1, -.05), (.14, .4, .4)), red, .5); tint(blob((0, .75, -1.0 + F['chinz']), (.2, .3, .15)), red, .25)
     tint(blob((F['ex'], .7, -.01), (.24, .4, .15)), dark, .35 + .3 * F['bags'])
     c *= (1 + .05 * wob(p, 7, seed) + .03 * wob(p, 19, seed))[:, None]
+    tint(smooth(-.01, .04, scalp(F, v, F.get('line', HAIRLINE)) + .015 * wob(p, 25)) * (z > -.75), F['hair'], .92 * F.get('scalp', 1))
     # shadow of a shaved beard
     if F['stubble']:
         zb = np.interp(y, [-.2, .1, .35, .6, .8], [-.2, -.35, -.5, -.52, -.46]); m = smooth(0, .12, zb - z) * smooth(-1.45, -1.15, z) * smooth(-.2, -.05, y)
@@ -268,8 +272,8 @@ def scalp(F, p, line=HAIRLINE, shift=0.):
     return q[:, 2] - np.interp(q[:, 1], *line) - shift
 def roots(F, f, n, line=HAIRLINE, shift=0., inset=0.):
     p = rng.normal(0, 1, (n * 5, 3)); p[:, 2] += .25; p = (p / np.linalg.norm(p, axis=1, keepdims=True) * 1.25 + np.array([0, -.1, .1])).astype(np.float32)
-    for _ in range(12): p -= grad(f, p) * f(p)[:, None] * .8
-    ok = (scalp(F, p, line, shift) + rng.normal(0, .015, len(p)) > inset) & (np.abs(f(p)) < .01) & (p[:, 2] > -.75)
+    for _ in range(30): p -= grad(f, p) * np.clip(f(p), -.1, .1)[:, None]
+    ok = (scalp(F, p, line, shift) + rng.normal(0, .015, len(p)) > inset) & (np.abs(f(p)) < .02) & (p[:, 2] > -.75)
     return p[ok][:n]
 def shades(hexc, rough=.42, k=(.7, .9, 1.1, 1.4), name='hair'):
     return [material(f'{name}{i}', tuple(np.clip(lin(hexc) * s, 0, 1) ** (1 / 2.2)), rough, spec=.4) for i, s in enumerate(k)]
