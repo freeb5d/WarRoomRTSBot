@@ -7,7 +7,7 @@ import { BUILDINGS, buildBuilding } from './buildings.js';
 import { MAPS, buildMap } from './maps.js';
 
 const SQUADS = { infantry: 16, rocket: 6, tank: 12, artillery: 3, antiair: 3, harvester: 2, aircraft: 3, drone: 3, special: 2 }; // 50 per army
-const FLYING = { aircraft: 16, drone: 9 };
+const HEIGHT = { aircraft: 16, drone: 9 }, heightOf = (type, u) => u.air ? HEIGHT[type] ?? 12 : 0;
 
 export function createBattle(canvas) {
   const { renderer, scene, camera, look } = makeScene(canvas);
@@ -39,7 +39,7 @@ export function createBattle(canvas) {
 
   function place(type, army, u, spots, face) {
     const body = mesh(u.body, spots.length), turret = u.turret && mesh(u.turret, spots.length);
-    const pivot = new THREE.Vector3(...(u.turretPivot ?? [0, 0, 0])), lift = FLYING[type] ?? 0;
+    const pivot = new THREE.Vector3(...(u.turretPivot ?? [0, 0, 0])), lift = heightOf(type, u);
     const group = { body, turret, pivot, lift, spots: spots.map(([x, z], i) => ({ x, z, y: map.heightAt(x, z) + lift, face, phase: i * 1.7 + army.length })) };
     spots.forEach((_, i) => pose(group, i, 0));
     if (turret || lift) movers.push(group);
@@ -70,11 +70,11 @@ export function createBattle(canvas) {
         if (at) place(type, army, b, [at], 0);
       }
       for (const type of TYPES) {
-        const n = SQUADS[type] ?? 2, foot = type === 'infantry' || type === 'rocket', gap = foot ? 2.6 : 8.5;
-        const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), at = FLYING[type] ? base : free(cols * gap, rows * gap);
+        const u = buildUnit(army, type), n = SQUADS[type] ?? 2, foot = type === 'infantry' || type === 'rocket', gap = foot ? 2.6 : 8.5;
+        const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols), at = u.air ? base : free(cols * gap, rows * gap);
         if (!at) continue;
         units += n;
-        place(type, army, buildUnit(army, type), Array.from({ length: n }, (_, i) => FLYING[type] ? at : [at[0] + (i % cols - (cols - 1) / 2) * gap, at[1] + (Math.floor(i / cols) - (rows - 1) / 2) * gap]), face);
+        place(type, army, u, Array.from({ length: n }, (_, i) => u.air ? at : [at[0] + (i % cols - (cols - 1) / 2) * gap, at[1] + (Math.floor(i / cols) - (rows - 1) / 2) * gap]), face);
       }
     }
     view.limit = def.size / 2;

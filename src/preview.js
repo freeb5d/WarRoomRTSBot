@@ -27,8 +27,9 @@ else {
     units.forEach(({ n, u }, i) => {
       const r = Math.max(2, u.body.boundingSphere.radius);
       if (i % cols === 0 && i) { x = 0; z += rowDepth; rowDepth = 0; }
-      x += r; add(scene, u.body, x, 0, z, .6);
-      if (u.turret) { const p = new THREE.Vector3(...u.turretPivot).applyAxisAngle(new THREE.Vector3(0, 1, 0), .6); add(scene, u.turret, x + p.x, p.y, z + p.z, .3); }
+      const y = u.air ? 3 : 0;
+      x += r; add(scene, u.body, x, y, z, .6);
+      if (u.turret) { const p = new THREE.Vector3(...u.turretPivot).applyAxisAngle(new THREE.Vector3(0, 1, 0), .6); add(scene, u.turret, x + p.x, y + p.y, z + p.z, .3); }
       x += r + 1; rowDepth = Math.max(rowDepth, r * 2 + 1); maxX = Math.max(maxX, x);
       info += `${n}:${tris(u.body) + (u.turret ? tris(u.turret) : 0)} `;
     });
