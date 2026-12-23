@@ -10,9 +10,11 @@ d.exec(`CREATE TABLE rooms (id TEXT PRIMARY KEY, host TEXT NOT NULL, settings TE
 CREATE TABLE peers (id TEXT PRIMARY KEY, room TEXT NOT NULL, name TEXT NOT NULL, photo TEXT, joined INTEGER NOT NULL, seen INTEGER NOT NULL,
   army TEXT, start INTEGER NOT NULL DEFAULT -1, team INTEGER NOT NULL DEFAULT 0, ready INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE signals (id INTEGER PRIMARY KEY AUTOINCREMENT, room TEXT NOT NULL, from_peer TEXT NOT NULL, to_peer TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL)`);
+// The real platform refuses writes sent through db.all / db.get, even with RETURNING.
+const reading = (q) => { if (!/^\s*SELECT/i.test(q.text)) throw new Error('Read query looks like a write one'); return true; };
 globalThis.__sdk = {
   sql: (s, ...v) => ({ text: s.join('?'), v }),
-  db: { all: async (q) => d.prepare(q.text).all(...q.v), get: async (q) => d.prepare(q.text).get(...q.v) ?? null, run: async (q) => d.prepare(q.text).run(...q.v) },
+  db: { all: async (q) => reading(q) && d.prepare(q.text).all(...q.v), get: async (q) => (reading(q) && d.prepare(q.text).get(...q.v)) ?? null, run: async (q) => d.prepare(q.text).run(...q.v) },
   EndpointError: class extends Error { constructor(m, p) { super(m); this.parameters = p; } },
 };
 registerHooks({

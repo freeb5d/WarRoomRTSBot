@@ -35,9 +35,10 @@ export default async function (input, ctx) {
     if (!validSlot(slot) || typeof slot.ready !== 'boolean') refuse('BAD_REQUEST');
     // Claim the spot in one statement, so two players tapping it together can't both win.
     const taken = slot.start >= 0 && s.ai.some((a) => a.start === slot.start);
-    const res = taken ? [] : await db.all(sql`UPDATE peers SET army = ${slot.army}, start = ${slot.start}, team = ${slot.team}, ready = ${slot.ready ? 1 : 0}
-      WHERE id = ${me} AND (${slot.start} < 0 OR NOT EXISTS (SELECT 1 FROM peers p WHERE p.room = ${room} AND p.id <> ${me} AND p.start = ${slot.start} AND p.seen > ${since})) RETURNING id`);
-    if (!res.length) denied = 'SPOT_TAKEN';
+    if (!taken) await db.run(sql`UPDATE peers SET army = ${slot.army}, start = ${slot.start}, team = ${slot.team}, ready = ${slot.ready ? 1 : 0}
+      WHERE id = ${me} AND (${slot.start} < 0 OR NOT EXISTS (SELECT 1 FROM peers p WHERE p.room = ${room} AND p.id <> ${me} AND p.start = ${slot.start} AND p.seen > ${since}))`);
+    const claimed = await db.get(sql`SELECT start FROM peers WHERE id = ${me}`); // did the claim go through?
+    if (taken || claimed.start !== slot.start) denied = 'SPOT_TAKEN';
   }
 
   players = await alive();
