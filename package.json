@@ -1,0 +1,17 @@
+{
+  "name": "WarRoomRTSBot",
+  "private": true,
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@tgcloud/cli": "^0.3.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "scripts": {
+    "deploy": "npm run build && tgcloud push",
+    "status": "tgcloud status",
+    "run": "tgcloud run",
+    "build": "esbuild src/app.js src/preview.js --bundle --minify --outdir=public",
+    "test": "node dev/server.mjs --check"
+  }
+}
