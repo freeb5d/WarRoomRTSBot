@@ -17,16 +17,16 @@ S = bpy.context.scene
 
 both = lambda n, v: [(f'l-{n}', v), (f'r-{n}', v)]
 P = {
- 'iran': dict(race=(.12, .80, .08), g=1, age=.66, w=.52, skin='middleage_caucasian_male', tint=(.80, .66, .54), eyes='brown', brow='eyebrow009', hair='short02', hcol='#17120f', grey=.12,
-   t=[('nose-hump-incr', .45), ('nose-scale-vert-incr', .25), ('nose-point-down', .2), ('head-oval', .4), ('chin-width-incr', .15)] + both('cheek-bones-incr', .3), beard=('#1d1714', .24, 1.0), yaw=-22, cc='ir',
+ 'iran': dict(race=(.12, .80, .08), g=1, age=.66, w=.52, skin='middleage_caucasian_male', tint=(.80, .66, .54), eyes='brown', brow='eyebrow009', hair='short04', hcol='#17120f', grey=.12,
+   t=[('nose-hump-incr', .45), ('nose-scale-vert-incr', .25), ('nose-point-down', .2), ('head-oval', .4), ('chin-width-incr', .15)] + both('cheek-bones-incr', .3), beard=('#1d1714', .15, 1.0), yaw=-22, cc='ir',
    suit='male_casualsuit01', cloth='#6d6a48'),
- 'usa': dict(race=(.02, .16, .82), g=0, age=.56, w=.48, skin='middleage_african_female', tint=(1, .95, .9), eyes='brown', brow='eyebrow006', hair='rehmanpolanski_hair_bun', hcol='#1a1310', grey=.05,
+ 'usa': dict(race=(.02, .16, .82), g=0, age=.56, w=.48, skin='middleage_african_female', tint=(1, .95, .9), eyes='brown', brow='eyebrow006', hair='ponytail01', hcol='#1a1310', grey=.05,
    t=[('head-oval', .4), ('mouth-angles-up', .15)] + both('cheek-bones-incr', .4), yaw=20, cc='us', suit='male_elegantsuit01', cloth='#2c4668', shirt='#dfe4ea'),
  'china': dict(race=(1, 0, 0), g=1, age=.66, w=.58, skin='middleage_asian_male', tint=(.96, .88, .80), eyes='brown', brow='eyebrow012', hair='short04', hcol='#12100f', grey=.08,
    t=[('head-square', .25), ('chin-width-incr', .2)], yaw=-16, cc='cn', suit='male_elegantsuit01', cloth='#4c5a3c', shirt='#c9c8a4', cap='#46543a'),
- 'russia': dict(race=(.06, .94, 0), g=1, age=.78, w=.62, skin='old_caucasian_male', tint=(1, .93, .88), eyes='grey', brow='eyebrow012', hair='short02', hcol='#b9b5ae', grey=.5,
+ 'russia': dict(race=(.06, .94, 0), g=1, age=.78, w=.62, skin='old_caucasian_male', tint=(1, .93, .88), eyes='grey', brow='eyebrow012', hair='short04', hcol='#b9b5ae', grey=.5,
    t=[('head-rectangular', .4), ('chin-width-incr', .4), ('nose-width2-incr', .3), ('mouth-upperlip-height-decr', .3)], yaw=22, cc='ru', suit='male_elegantsuit01', cloth='#33453b', shirt='#cfd3bd', cap='#2f4037'),
- 'israel': dict(race=(.04, .88, .08), g=0, age=.55, w=.48, skin='middleage_caucasian_female', tint=(.88, .77, .66), eyes='brownlight', brow='eyebrow010', hair='rehmanpolanski_hair_bun', hcol='#3a2418', grey=0,
+ 'israel': dict(race=(.04, .88, .08), g=0, age=.55, w=.48, skin='middleage_caucasian_female', tint=(.88, .77, .66), eyes='brownlight', brow='eyebrow010', hair='long01', hcol='#3a2418', grey=0,
    t=[('head-oval', .4), ('nose-scale-vert-incr', .2)] + both('cheek-bones-incr', .3), yaw=-20, cc='il', suit='male_casualsuit01', cloth='#7a7a50'),
  'ukraine': dict(race=(.04, .96, 0), g=0, age=.44, w=.45, skin='young_caucasian_female', tint=(1, .96, .93), eyes='blue', brow='eyebrow010', hair='braid01', hcol='#b98a4e', grey=0,
    t=[('head-oval', .4), ('nose-point-up', .15)] + both('cheek-bones-incr', .4), yaw=18, cc='ua', suit='male_casualsuit05', cloth='#66704a', camo=1),
@@ -92,8 +92,13 @@ def grey_ramp(nt, src, lo, hi, a, b):
     g = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(src, g.inputs[0]); r = nt.nodes.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position = lo; r.color_ramp.elements[1].position = hi
     r.color_ramp.elements[0].color = (*a, 1); r.color_ramp.elements[1].color = (*b, 1); nt.links.new(g.outputs[0], r.inputs[0]); return r.outputs[0]
 def hairy(m, nt, b, src):
-    k = lin(P['hcol']); nt.links.new(grey_ramp(nt, src, .0, .35, tuple(k * .35), tuple(np.clip(k * 1.9 + .01, 0, 1))), b.inputs['Base Color']); b.inputs['Roughness'].default_value = .42; b.inputs['Metallic'].default_value = 0; b.inputs['Specular IOR Level'].default_value = .4
+    k = lin(P['hcol']); nt.links.new(grey_ramp(nt, src, .0, .35, tuple(k * .35), tuple(np.clip(k * 1.9 + .01, 0, 1))), b.inputs['Base Color']); b.inputs['Roughness'].default_value = .7; b.inputs['Metallic'].default_value = 0; b.inputs['Specular IOR Level'].default_value = .18
 recolour(hair_o, hairy)
+from bl_ext.user_default.mpfb.services.locationservice import LocationService as LS
+iris = bpy.data.images.load(os.path.join(LS.get_user_data(), 'eyes', 'materials', P['eyes'] + '_eye.png'))
+for m in eyes_o.data.materials:
+    for n in m.node_tree.nodes:
+        if n.type == 'TEX_IMAGE': print('IRIS', n.image and n.image.name, '->', iris.name); n.image = iris
 def clothy(m, nt, b, src):
     k = lin(P['cloth']); dress = 'elegant' in P['suit']
     if dress: # the dark suit takes the army's colour, the bright shirt stays bright
@@ -131,12 +136,13 @@ def picture(name, path, rough=.8):
 accent = dict(iran='#3f9b4f', usa='#3f78c9', china='#d23b30', russia='#8b5fbf', israel='#2fb3c4', ukraine='#e8b820')[army]
 gold = material('gold', '#c79a3c', .3, metal=1); dark = material('tab', '#1b1e1c', .85)
 side = 1 if P['yaw'] < 0 else -1 # the chest side turned to the camera
-fx, fz = side * .62, -2.62
+at = 1.02 if army == 'iran' else .62  # clear of the scarf
+fx, fz = side * at, -2.62
 patch('flagback', fx, fz, .80, .54, dark, .03); patch('flag', fx, fz, .74, .48, picture('flag', f"flags/{P['cc']}.png"), .05)
 rib = [('#a33', '#eee', '#335a9c'), ('#c79a3c', '#2f6b3c', '#c79a3c'), ('#335a9c', '#c79a3c', '#a33'), ('#5b2a6e', '#eee', '#5b2a6e'), ('#222', '#c33', '#222'), ('#2f6b3c', '#eee', '#2f6b3c')]
 six = lambda h: h if len(h) == 7 else '#' + ''.join(q * 2 for q in h[1:])
 for i, cols in enumerate(rib):
-    for j, col in enumerate(cols): patch('ribbon', -side * .62 + (i % 3 - 1) * .27 + (j - 1) * .085, -2.55 - (i // 3) * .12, .085, .10, material('r', six(col), .8), .03, 2, 2)
+    for j, col in enumerate(cols): patch('ribbon', -side * at + (i % 3 - 1) * .27 + (j - 1) * .085, -2.55 - (i // 3) * .12, .085, .10, material('r', six(col), .8), .03, 2, 2)
 def star(x, z, r):
     a = np.arange(10) * math.pi / 5 + math.pi / 2; q = ray(x, z)
     if not q: return
@@ -152,7 +158,7 @@ if P.get('beard'):
     ctr = ((A + B + C) / 3) @ R.T; near = (ctr[:, 2] > -1.7) & (ctr[:, 2] < .1) & (np.abs(ctr[:, 0]) < .95); idx = np.where(near)[0]; pick = rng.choice(idx, int(90000 * dens), p=ar[idx] / ar[idx].sum()); r1, r2 = rng.random((2, len(pick))); fl = r1 + r2 > 1; r1[fl], r2[fl] = 1 - r1[fl], 1 - r2[fl]
     p = A[pick] + (B - A)[pick] * r1[:, None] + (C - A)[pick] * r2[:, None]; n = N[pick]; h = p @ R.T; x, y, z = np.abs(h[:, 0]), h[:, 1], h[:, 2]
     top = np.interp(x, [0, .22, .34, .50, .66, .8], [-.86, -.84, -.70, -.55, -.32, .0]); keep = (z < top + rng.normal(0, .03, len(z))) & (z > -1.42 + .35 * x) & (y < .55)
-    mouth = (x < .30) & (z > -.90) & (z < -.60); must = (x < .33) & (z > -.60) & (z < -.44); keep = (keep & ~mouth) | (must & (y < .1))
+    mouth = (x < .27) & (z > -.86) & (z < -.60); must = (x < .40) & (z > -.60 - .9 * np.maximum(x - .22, 0)) & (z < -.45 - .35 * x) & (rng.random(len(z)) < .8); keep = (keep & ~mouth) | (must & (y < .1))
     p, n, x, z = p[keep], n[keep], x[keep], z[keep]; print('BEARD', len(p), 'of', len(pick)); K = 6; d = n * .45 + np.array([0, -.12, -1.]) + rng.normal(0, .22, n.shape); d /= np.linalg.norm(d, axis=1, keepdims=True); ln = L * rng.uniform(.4, 1, len(p)) * np.interp(z, [-1.2, -.6, 0], [1., .6, .3])
     pts = np.stack([p + n * .012 * k ** .5 + d * (ln * k / (K - 1))[:, None] for k in range(K)], 1).astype(np.float32)
     cu = bpy.data.hair_curves.new('beard'); cu.add_curves([K] * len(p)); cu.attributes['position'].data.foreach_set('vector', pts.ravel()); ra = cu.attributes.new('radius', 'FLOAT', 'POINT'); ra.data.foreach_set('value', np.tile(np.linspace(.0065, .0015, K), len(p)).astype(np.float32))
@@ -183,7 +189,7 @@ def service_cap(c):
     z0 = .62
     sculpt('capb', lambda p: np.maximum(rho(p), np.abs(p[:, 2] - z0 - .16) - .17), (-1.3, -1.6, .3), (1.3, 1.4, 1.2), .014, band, root)
     def crown(p):
-        h = np.clip((p[:, 2] - z0 - .3) / .42, 0, 1); lift = .16 * np.clip((p[:, 1] - Cy) / ry, -1, 1); return gear.smax(np.maximum(rho(p, 1 + .30 * h ** 1.2), z0 + .28 - p[:, 2]), p[:, 2] - z0 - .74 - lift + .10 * rho(p), .07)
+        h = np.clip((p[:, 2] - z0 - .3) / .42, 0, 1); lift = .16 * np.clip((p[:, 1] - Cy) / ry, -1, 1); return gear.smax(np.maximum(rho(p, 1 + .22 * h ** 1.2), z0 + .28 - p[:, 2]), p[:, 2] - z0 - .56 - lift + .10 * rho(p), .07)
     sculpt('capc', crown, (-1.7, -1.8, .7), (1.7, 1.8, 1.9), .016, cl, root)
     def visor(p):
         x, y, z = p[:, 0] - Cx, p[:, 1] - Cy, p[:, 2]; e = (np.sqrt((x / (rx * .92)) ** 2 + ((y - ry * .55) / (ry * .86)) ** 2) - 1) * .8; s = z - (z0 + .03 - .62 * (y - ry * .86) - .30 * x ** 2); return np.maximum(gear.smax(np.abs(s) - .02, e, .02), .0 - rho(p) - .03)
