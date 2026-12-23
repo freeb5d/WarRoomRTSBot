@@ -87,7 +87,7 @@ function render() {
   const list = state.players.map((p) => p.id === state.me ? { ...p, ...mine() } : p).concat(s.ai.map((a, i) => ({ ...a, ai: i, id: 'ai-' + i, ready: true, name: 'Computer' })));
   const block = startBlocker(s, state.players, state.host), me = mine();
   $('go').disabled = host && !!block;
-  $('go').textContent = host ? 'Start' : me.ready ? 'Not ready' : 'Ready';
+  $('go').textContent = host ? 'Start' : me.ready ? 'Cancel ready' : 'Ready';
   if (!note) $('status').textContent = host ? SAY[block] ?? 'Everyone is ready.' : me.ready ? 'Waiting for the host to start.' : 'Pick an army and a spot, then press Ready.';
 
   const view = list.map((p) => ({ ...p, link: p.ai === undefined && p.id !== state.me ? net.status(p.id) : null }));

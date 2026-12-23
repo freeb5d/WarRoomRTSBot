@@ -26,7 +26,7 @@ try {
   await host.click('.spot[aria-label="Free spot 1"]');
   await host.click('#rows li:first-child .face'); await shot(host, 'armies'); await host.click('.card:nth-child(2)');
   await tall.click('.spot[aria-label="Free spot 3"]'); await wide.click('.spot[aria-label="Free spot 5"]');
-  for (const p of [tall, wide]) { await p.waitForFunction(() => document.querySelector('.spot.me')); await p.click('#go'); await p.waitForFunction(() => document.querySelector('#go').textContent === 'Not ready'); }
+  for (const p of [tall, wide]) { await p.waitForFunction(() => document.querySelector('.spot.me')); await p.click('#go'); await p.waitForFunction(() => document.querySelector('#go').textContent === 'Cancel ready'); }
   await host.waitForFunction(() => !document.querySelector('#go').disabled);
   await shot(host, 'desktop'); await shot(wide, 'phone-wide'); await shot(tall, 'phone-tall');
   await host.click('#go');
