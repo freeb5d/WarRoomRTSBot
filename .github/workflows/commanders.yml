@@ -2,34 +2,43 @@ name: commanders
 on: { push: { branches: [commanders], paths: ['art/commanders/**', '.github/workflows/commanders.yml'] } }
 permissions: { contents: read }
 jobs:
-  look:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { army: [iran, usa, china, russia, israel, ukraine] }
     steps:
-      - name: fetch
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11', cache: pip, cache-dependency-path: art/commanders/requirements.txt }
+      - uses: actions/cache@v4
+        id: lib
+        with: { path: lib, key: makehuman-1 }
+      - if: steps.lib.outputs.cache-hit != 'true'
         run: |
+          mkdir -p lib && cd lib
           curl -sSfL -o mpfb.zip "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip"
           echo "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad  mpfb.zip" | sha256sum -c
-          for p in makehuman_system_assets hair01 skins01 skins02 skins03; do curl -sSfL -o $p.zip https://files.makehumancommunity.org/asset_packs/$p/${p}_cc0.zip & done; wait
-          sha256sum *.zip
-      - name: list
+          for p in makehuman_system_assets hair01; do curl -sSfL -o $p.zip https://files.makehumancommunity.org/asset_packs/$p/${p}_cc0.zip; done
+          npm pack flag-icons@7.2.3 >/dev/null && tar xzf flag-icons-*.tgz && mv package/flags/4x3 flags && rm -r package flag-icons-*.tgz
+      - name: install
         run: |
-          mkdir -p out; for p in makehuman_system_assets hair01 skins01 skins02 skins03; do unzip -l $p.zip > out/$p.txt; done; unzip -l mpfb.zip > out/mpfb.txt
-          mkdir m; unzip -q mpfb.zip -d m; mkdir out/src; find m -name 'humanservice.py' -o -name 'targetservice.py' -o -name 'assetservice.py' -o -name 'locationservice.py' -o -name 'blender_manifest.toml' | xargs -I{} cp {} out/src/
-          find m -name '*.target.gz' | sed 's/.*targets.//' > out/targets.txt
-          mkdir t; for p in makehuman_system_assets hair01 skins01 skins02 skins03; do unzip -qo $p.zip '*.thumb' '*.png' -x '*normal*' -d t/$p 2>/dev/null || true; done
-          pip install -q pillow; python - <<'P'
-          import glob,os
-          from PIL import Image,ImageDraw
-          for pack in os.listdir('t'):
-              fs=sorted(glob.glob(f't/{pack}/**/*.thumb',recursive=True)); 
-              if not fs: continue
-              c=Image.new('RGB',(12*130,(len(fs)//12+1)*150),'white'); d=ImageDraw.Draw(c)
-              for i,f in enumerate(fs):
-                  try: c.paste(Image.open(f).convert('RGB').resize((128,128)),(i%12*130,i//12*150))
-                  except Exception as e: print(f,e)
-                  d.text((i%12*130,i//12*150+130),os.path.basename(f)[:-6][:22],fill='black')
-              c.save(f'out/{pack}.png')
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 librsvg2-bin >/dev/null
+          pip install -q -r art/commanders/requirements.txt
+          mkdir -p flags; for c in ir us cn ru il ua; do rsvg-convert -w 512 lib/flags/$c.svg -o flags/$c.png; done
+          python - <<'P'
+          import bpy, os, zipfile
+          d = os.path.join(bpy.utils.user_resource('EXTENSIONS', path='user_default', create=True)); z = zipfile.ZipFile('lib/mpfb.zip')
+          root = 'mpfb/' if any(n.startswith('mpfb/') for n in z.namelist()) else ''
+          z.extractall(d if root else os.path.join(d, 'mpfb'))
+          bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
+          from bl_ext.user_default.mpfb.services.locationservice import LocationService as L
+          u = L.get_user_data(); print('DATA', u); os.makedirs(u, exist_ok=True)
+          for p in ('makehuman_system_assets', 'hair01'): zipfile.ZipFile(f'lib/{p}.zip').extractall(u)
+          print(os.listdir(u)); bpy.ops.wm.save_userpref()
           P
+      - run: python art/commanders/human.py ${{ matrix.army }} out 40
       - uses: actions/upload-artifact@v4
-        with: { name: look, path: out, retention-days: 3 }
+        if: always()
+        with: { name: 'general-${{ matrix.army }}', path: out, retention-days: 3 }
