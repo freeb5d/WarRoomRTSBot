@@ -50,12 +50,13 @@ export const S = (r, c, x, y, z, ws = 10, hs = 4, squash = 1) => part(new THREE.
 export const ball = (r, c, x, y, z, detail = 1) => part(new THREE.IcosahedronGeometry(r, detail), c, [x, y, z]);
 /** Turn (rx tilts, then ry turns) and move a group. */
 export const G = (parts, x = 0, y = 0, z = 0, ry = 0, rx = 0) => [parts].flat(Infinity).filter(Boolean).map((g) => { g.rotateX(rx).rotateY(ry).translate(x, y, z); return g; });
-/** Dish looking along +z before tilt (up) and yaw; origin at its back. */
-export function dish(r, face, back, x, y, z, tilt = .6, yaw = 0, sides = 14, depth = .3) {
+/** Dish looking along +z before tilt (up) and yaw; origin at its back. rim: ring colour; sx, sy stretch it to an oval. */
+export function dish(r, face, back, x, y, z, tilt = .6, yaw = 0, sides = 14, depth = .3, rim, sx = 1, sy = 1) {
   const curve = (o) => [0, .4, .75, 1].map((t) => new THREE.Vector2(r * t, r * depth * t * t + o));
   const lathe = (pts, c) => part(new THREE.LatheGeometry(pts, sides), c, undefined, [PI / 2, 0, 0]), f = r * .85;
-  return G([lathe(curve(0), back), lathe(curve(.12).reverse(), face),
-    each(3, (i) => { const a = i * PI * 2 / 3 + PI / 2; return R([Math.cos(a) * r * .8, Math.sin(a) * r * .8, r * depth * .6], [0, 0, f], .05 + r * .012, back, 3); }),
+  const stretch = (g) => { g.scale(sx, sy, 1); g.computeVertexNormals(); return g; };
+  return G([[lathe(curve(0), back), lathe(curve(.12).reverse(), face), rim && part(new THREE.TorusGeometry(r, .09 + r * .022, 3, sides), rim, [0, 0, r * depth + .08])].filter(Boolean).map(stretch),
+    each(3, (i) => { const a = i * PI * 2 / 3 + PI / 2; return R([Math.cos(a) * r * .8 * sx, Math.sin(a) * r * .8 * sy, r * depth * .6], [0, 0, f], .05 + r * .012, back, 3); }),
     H(r * .07, r * .18, '#3a3a3a', 0, 0, f, 'z', 6)], x, y, z, yaw, -tilt);
 }
 /** Irregular rock or earth heap: rings of jittered points. */
@@ -66,10 +67,16 @@ export function mound(rx, h, rz, c, x, z, seed = 1, n = 10, prof = [[1, 0], [.86
   return part(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(v.flat(), 3)), c, [x, 0, z]);
 }
 
+const shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
+/** Rain streaks and worn paint: thin darker strips hanging from the top edge (y) of a wall of colour c. */
+export const streaks = (n, w, x, y, z, c, face = 'z', seed = 1) => each(n, (i, o) => { const s = seed * 9 + i, h = .8 + rnd(s) * 2, at = (o + rnd(s + 40) * .7 - .35) * w / n; return Q(.25 + rnd(s + 7) * .55, h, shade(c, .66 + .14 * rnd(s + 3)), face.endsWith('x') ? x : x + at, y - h / 2, face.endsWith('x') ? z + at : z, face, 0, .03); });
+/** Oil and tyre stains on a yard of colour c. */
+export const stains = (n, w, d, x, y, z, c, seed = 1) => each(n, (i) => { const s = seed * 13 + i, r = .5 + rnd(s) * 1.1; return part(new THREE.CircleGeometry(r, 7).scale(1, .6 + rnd(s + 5) * .5, 1), shade(c, .6 + rnd(s + 8) * .15), [x + (rnd(s + 1) - .5) * w, y + .05 + i * .004, z + (rnd(s + 2) - .5) * d], [-PI / 2, 0, 0]); });
+
 // Props
 export const crates = (x, y, z, c = '#7a6340', s = 1) => [B(1.7 * s, 1.4 * s, 1.7 * s, c, x, y, z, .1), B(1.5 * s, 1.2 * s, 1.5 * s, c, x + 1.8 * s, y, z + .2, -.2), B(1.4 * s, 1.1 * s, 1.4 * s, c, x + .7 * s, y + 1.4 * s, z, .35)];
 export const drums = (n, c, x, y, z) => each(n, (i) => C(.5, .5, 1.4, i % 3 ? c : '#5b5148', x + (i % 3) * 1.15, y, z + Math.floor(i / 3) * 1.15, 6));
-export const lamp = (x, z, h = 6, ry = 0, c = '#3f4346') => G([C(.09, .14, h, c, 0, 0, 0, 4), B(.2, .15, 1.6, c, 0, h, .6), B(.55, .2, .8, '#ffe9a8', 0, h - .12, 1.2)], x, 0, z, ry);
+export const lamp = (x, z, h = 6, ry = 0, c = '#3f4346') => G([C(.09, .14, h, c, 0, 0, 0, 4), B(.14, .12, 1, c, 0, h, .35), B(.4, .16, .55, '#ffe9a8', 0, h - .1, .75)], x, 0, z, ry);
 export const ac = (x, y, z, c = '#b4b8b6', s = 1) => [B(1.8 * s, 1.1 * s, 1.8 * s, c, x, y, z), part(new THREE.CircleGeometry(.65 * s, 8), '#2f3335', [x, y + 1.1 * s + .05, z], [-PI / 2, 0, 0])];
 export const vent = (x, y, z, h = 1.4, r = .45, c = '#7b8083') => [C(r, r, h, c, x, y, z, 6), C(.05, r * 1.5, r, c, x, y + h, z, 6)];
 /** Lattice mast with cross arms and a red light. */

@@ -15,6 +15,8 @@ export const BUILDINGS = ['hq', 'factory', 'airfield', 'superweapon', 'barracks'
 export function buildBuilding(faction, type) {
   const { body: parts, turret, ...rest } = ARMIES[faction][type](FACTIONS[faction].color), body = finish(parts);
   body.computeBoundingBox();
-  const { min, max } = body.boundingBox, size = (a, b) => Math.ceil(2 * Math.max(-a, b) - .05);
-  return { body, ...(turret && { turret: finish(turret, false) }), ...rest, footprint: [size(min.x, max.x), size(min.z, max.z)] };
+  // Blocked ground: whatever stands lower than a tall vehicle. Cranes, rotor blades and lamps may reach over the edge.
+  const p = body.attributes.position; let w = 0, d = 0;
+  for (let i = 0; i < p.count; i++) if (p.getY(i) < 3) { w = Math.max(w, Math.abs(p.getX(i))); d = Math.max(d, Math.abs(p.getZ(i))); }
+  return { body, ...(turret && { turret: finish(turret, false) }), ...rest, footprint: [Math.ceil(2 * w - .1), Math.ceil(2 * d - .1)] };
 }
