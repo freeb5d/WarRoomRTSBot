@@ -50,6 +50,7 @@ export default async function (input, ctx) {
       if (!clean) refuse('BAD_REQUEST');
       if (players.length + clean.ai.length > MAX_PLAYERS) denied = 'ROOM_FULL';
       else {
+        if (clean.map !== s.map) await db.run(sql`UPDATE peers SET start = -1 WHERE room = ${room}`);
         s = clean;
         await db.run(sql`UPDATE rooms SET settings = ${JSON.stringify(s)} WHERE id = ${room}`);
         await db.run(sql`UPDATE peers SET ready = 0 WHERE room = ${room}`); // people must agree to the new rules

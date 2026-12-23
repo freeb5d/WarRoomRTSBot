@@ -20,6 +20,7 @@ registerHooks({
   load: (u, c, next) => u.includes('/tgcloud/') ? next(u, { ...c, format: 'module' }) : next(u, c),
 });
 const { default: sync } = await import('../tgcloud/endpoints/sync.js');
+const { MAP_PLAYERS } = await import('../tgcloud/lib/rules.js');
 const as = (id, input) => sync(input, { initData: { user: { id, first_name: 'P' + id } } });
 
 if (process.argv.includes('--check')) {
@@ -66,9 +67,12 @@ createServer(async (req, res) => {
       res.setHeader('content-type', 'application/json');
       return res.end(JSON.stringify(await as(parseInt(input.sess, 36) % 1e6, input)));
     }
-    const file = { '/': 'index.html', '/app.js': 'app.js' }[path];
-    if (!file) return res.writeHead(404).end();
-    res.setHeader('content-type', file.endsWith('js') ? 'text/javascript' : 'text/html');
-    res.end(await readFile(new URL('../public/' + file, import.meta.url)));
-  } catch (e) { console.error(e); res.writeHead(400).end(e.message); }
+    const file = path === '/' ? 'index.html' : path.slice(1);
+    if (!/^([\w-]+\/)?[\w-]+\.\w+$/.test(file)) return res.writeHead(404).end();
+    const type = { html: 'text/html', js: 'text/javascript', css: 'text/css', webp: 'image/webp', woff2: 'font/woff2' }[file.split('.').pop()];
+    const data = await readFile(new URL('../public/' + file, import.meta.url)).catch(() => null);
+    if (!data) return res.writeHead(404).end();
+    res.setHeader('content-type', type ?? 'application/octet-stream');
+    res.end(data);
+  } catch (e) { res.writeHead(400).end(e.message); }
 }).listen(5178, '127.0.0.1', () => console.log('http://localhost:5178'));

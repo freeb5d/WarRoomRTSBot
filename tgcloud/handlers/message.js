@@ -7,9 +7,9 @@ export default async function (message) {
   const room = /^\/start ([A-Z0-9]{8})$/.exec(message.text ?? '')?.[1];
   await api.sendMessage({
     chat_id: message.chat.id,
-    text: room ? `دعوت شدی به اتاق ${room}` : 'War Room: تست اتصال بازیکن‌ها',
+    text: room ? `You're invited to room ${room}.` : 'War Room: six armies, one battlefield. Open a room and invite your friends.',
     reply_markup: { inline_keyboard: [[{
-      text: room ? 'ورود به اتاق' : 'ساختن اتاق',
+      text: room ? 'Join the room' : 'Open a room',
       web_app: { url: room ? `${APP_URL}?room=${room}` : APP_URL },
     }]] },
   });

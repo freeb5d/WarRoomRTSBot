@@ -1,28 +1,38 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>War Room</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-  body{margin:0;background:#14181b;color:#e8ece6;font:16px/1.6 Vazirmatn,Tahoma,system-ui,sans-serif}
-  main{max-width:640px;margin:auto;padding:calc(16px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)) 16px 24px}
-  h1{font-size:20px;margin:0}
-  #room{font:700 28px monospace;letter-spacing:3px;direction:ltr;display:block;color:#f2b84b}
-  button{font:inherit;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f2b84b;color:#14181b;font-weight:700;margin:8px 0 8px 8px}
-  button.alt{background:#2b3338;color:inherit}
-  li{list-style:none;background:#1f262a;border-radius:6px;padding:10px 12px;margin:8px 0}
-  ul{padding:0} b.ok{color:#7bd88f} b.wait{color:#f2b84b} b.bad{color:#ff7b72}
-  small{color:#a9b4ae;display:block}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body><main>
-  <h1>تست اتصال بازیکن‌ها</h1>
-  <span id="room"></span>
-  <button id="invite">دعوت دوست</button><button id="full" class="alt">تمام صفحه</button>
-  <p id="status" role="status">در حال ورود به اتاق…</p>
-  <ul id="list"></ul>
+<body>
+<canvas id="field" aria-label="Battlefield"></canvas>
+<main id="lobby">
+  <header>
+    <h1>War Room</h1>
+    <span class="code">Room <b id="room"></b></span>
+    <button id="invite" class="quiet">Invite</button>
+    <button class="quiet full">Full screen</button>
+  </header>
+  <section id="mapbox" aria-label="Map">
+    <div id="map"><canvas id="mini" width="640" height="640"></canvas><div id="spots"></div></div>
+    <div class="line"><strong id="mapname"></strong><button id="changemap" class="quiet">Change map</button></div>
+    <p id="hint"></p>
+  </section>
+  <section id="players" aria-label="Players"><ul id="rows"></ul><button id="addai" class="quiet">Add computer player</button></section>
+  <section id="rules" aria-label="Match rules">
+    <label>Starting cash <select id="cash"></select></label>
+    <label><input type="checkbox" id="super"> Superweapons</label>
+  </section>
+  <footer><p id="status" role="status">Joining the room…</p><button id="go" disabled>Ready</button></footer>
 </main>
+<div id="hud" hidden>
+  <span id="fps"></span><button class="quiet full">Full screen</button><button id="leave" class="quiet">Leave</button>
+  <div id="rotate">Turn your phone sideways to play</div>
+</div>
+<dialog id="armies" aria-label="Choose your army"><div class="line"><h2>Choose your army</h2><button class="quiet close">Close</button></div><div id="cards"></div></dialog>
+<dialog id="maps" aria-label="Choose a map"><div class="line"><h2>Choose a map</h2><button class="quiet close">Close</button></div><div id="mapcards"></div></dialog>
 <script src="app.js"></script>
 </body></html>
