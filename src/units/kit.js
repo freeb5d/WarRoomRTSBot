@@ -79,9 +79,9 @@ export function limb(p, q, w0, w1, color, n = 4, caps = [1, 1]) {
 export const face = (pts, color, dir) => fromTris(fill(pts, dir), color);
 /** Rectangle lying on y, size w by d. */
 export const pad = (w, d, color, [x, y, z]) => face([[x - w / 2, y, z - d / 2], [x + w / 2, y, z - d / 2], [x + w / 2, y, z + d / 2], [x - w / 2, y, z + d / 2]], color, [0, 1, 0]);
-/** Rectangle on a wall facing +-z or +-x. */
+/** Rectangle on a wall facing +-z or +-x. lean: metres the wall falls back per metre of height. */
 export const pane = (w, h, color, [x, y, z], side = 'z', s = 1, lean = 0) => face(
-  [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => side === 'z' ? [x + a * w / 2, y + b * h / 2, z - s * b * lean] : [x - s * b * lean, y + b * h / 2, z + a * w / 2]),
+  [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => side === 'z' ? [x + a * w / 2, y + b * h / 2, z - s * b * lean * h / 2] : [x - s * b * lean * h / 2, y + b * h / 2, z + a * w / 2]),
   color, side === 'z' ? [0, 0, s] : [s, 0, 0]);
 /** Pane on the slope between two profile points [z, y], for windscreens and glacis plates. */
 export function slope(p, q, w, color, inset = .12, off = .03) {

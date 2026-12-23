@@ -27,14 +27,19 @@ const skirts = (x, y, h, L, z, a, segments = 0) => both((s) => [
 ]);
 
 function trackedHull(a, o) {
-  const { W = 3.7, R = 3.5, N = 3.6, f = 1.5, top = 1.75, nose = 1.15 } = o, prof = [[-R, 1], [-R, top - .15], [f, top], [N, nose], [N - .25, .85]];
+  const { W = 3.7, R = 3.5, N = 3.6, f = 1.5, top = 1.75, nose = 1.15, tiles = [0, 0] } = o, nw = W - 1.6;
+  // the nose narrows between the tracks, so the track fronts stay visible from above
+  const zk = Math.max(f + .1, N - 1.25), yk = top + (nose - top) * (zk - f) / (N - f), prof = [[-R, 1, W], [-R, top - .15, W], [f, top, W], [zk, yk, W], [N, nose, nw], [N - .25, .85, nw], [zk, .95, W]];
+  const [rows, cols] = tiles, at = (t) => [zk + (N - zk) * t, yk + (nose - yk) * t];
   return {
     skin: [prism(prof, W, a.base), prism([[-R + .1, .45], [N - 1, .45], [N - .3, 1], [-R, 1.05]], W - 1.5, a.dark)],
     det: [
-      tracks(W / 2 - .42, .72, R + N, 1.12, o.wheels ?? 6, a),
+      tracks(W / 2 - .4, .76, R + N + .1, 1.14, o.wheels ?? 6, a),
       both((s) => [pad(1.15, 1.1, a.dark, [s * .72, top - .1, -R + .85]), pad(.95, .1, STEEL, [s * .72, top - .07, -R + .65]), pad(.95, .1, STEEL, [s * .72, top - .07, -R + 1.05]),
-        box(.34, .22, .2, a.dark, [s * (W / 2 - .45), nose + .22, N - .32]), pane(.24, .13, LAMP, [s * (W / 2 - .45), nose + .22, N - .2])]),
-      hatch(.55, top - .02, f - .35, a.dark, .32), slope([f, top], [N, nose], W * .5, a.dark, .72),
+        box(.34, .22, .2, a.dark, [s * (nw / 2 - .25), nose + .2, N - .3]), pane(.24, .13, LAMP, [s * (nw / 2 - .25), nose + .2, N - .18]),
+        box(.55, .3, 1.1, a.hub, [s * (W / 2 - .3), top + .02, -R + 2.1]), box(.1, .12, 1.6, STEEL, [s * (W / 2 - .15), top + .02, -.1])]),
+      hatch(.55, top - .02, f - .35, a.dark, .32), box(nw * .95, .12, .08, a.dark, [0, at(.12)[1] + .06, at(.12)[0]]),
+      Array.from({ length: rows * cols }, (_, i) => { const r = Math.floor(i / cols); return slope(at(.2 + r * .8 / rows), at(.2 + (r + 1) * .8 / rows), nw * .8 / cols - .08, a.hub, .06, .05).translate((i % cols - (cols - 1) / 2) * nw * .8 / cols, 0, 0); }),
     ],
   };
 }
@@ -48,8 +53,8 @@ const cage = (w, y, z0, z1, a) => [
 const TANKS = {
   iran: (a) => { // sharp cheeked turret, slatted rear
     const e = [[.45, 2.2], [1.45, .7], [1.45, -1], [1, -1.9]];
-    return { hull: { f: 1.4, nose: 1.1 }, skirt: 4, pivot: 0, skin: [plan(e, 0, .85, a.base, undefined, { s: .74, dz: -.15 }), box(1.1, .4, .7, a.base, [0, .4, -2.1])],
-      det: [cannon(4.6, .45, 1.6, .13), hatch(.45, .83, -.5, a.dark), box(.4, .3, .45, a.dark, [-.5, .95, .2]), pane(.26, .16, GLASS, [-.5, .97, .44]), both((s) => box(.1, .38, 1, a.c, [s * 1.36, .42, -.4]))], tip: 6.25, y: .45 };
+    return { hull: { f: 1.4, nose: 1.1, tiles: [1, 4] }, skirt: 4, pivot: 0, skin: [plan(e, 0, .85, a.base, undefined, { s: .74, dz: -.15 }), box(1.1, .4, .7, a.base, [0, .4, -2.1])],
+      det: [cannon(4.6, .45, 1.6, .13), hatch(.45, .83, -.5, a.dark), box(.4, .3, .45, a.dark, [-.5, .95, .2]), pane(.26, .16, GLASS, [-.5, .97, .44]), both((s) => pane(1.1, .34, a.c, [s * 1.29, .4, -.4], 'x', s, .44))], tip: 6.25, y: .45 };
   },
   usa: (a) => { // broad slab with a long bustle
     const e = [[1.15, 1.75], [1.75, 1], [1.7, -1.9], [1.5, -2.2]];
@@ -59,11 +64,11 @@ const TANKS = {
   },
   china: (a) => { // arrow front, side baskets
     const e = [[.12, 2.45], [1.5, .55], [1.4, -1.5], [.85, -1.9]];
-    return { hull: { f: 1.6, nose: 1.1, N: 3.7 }, skirt: 3, pivot: .1, skin: [plan(e, 0, .8, a.base, undefined, { s: .78, dz: -.2 })],
+    return { hull: { f: 1.6, nose: 1.1, N: 3.7, tiles: [2, 3] }, skirt: 3, pivot: .1, skin: [plan(e, 0, .8, a.base, undefined, { s: .78, dz: -.2 })],
       det: [cannon(4.5, .42, 1.8, .13, { sleeve: .5 }), both((s) => [box(.35, .4, 1.3, a.dark, [s * 1.42, .4, -.85]), limb([s * 1.2, .55, .5], [s * 1.45, .75, .8], .16, .16, GUN, 4)]), box(.75, .34, .5, a.dark, [.5, .95, -.1]), pane(.55, .18, '#7f3440', [.5, .97, .16]), hatch(-.5, .78, -.5, a.dark), pad(.55, .9, a.c, [.05, .83, -1.2])], tip: 6.35, y: .42 };
   },
   russia: (a) => { // low dome with bricks, drums at the back
-    return { hull: { f: 1.7, nose: 1.05, top: 1.6, R: 3.4 }, skirt: 5, pivot: .25, skin: [lathe([[1.75, 0], [1.65, .42], [1, .8]], a.base, undefined, 10)],
+    return { hull: { f: 1.7, nose: 1.05, top: 1.6, R: 3.4, tiles: [2, 4] }, skirt: 5, pivot: .25, skin: [lathe([[1.75, 0], [1.65, .42], [1, .8]], a.base, undefined, 10)],
       det: [[-1.05, -.62, .62, 1.05].map((t) => box(.62, .42, .42, a.hub, [Math.sin(t) * 1.75, .33, Math.cos(t) * 1.7], [0, t, 0])), cannon(4.7, .38, 1.3, .13, { brake: 0, sleeve: .55 }), hatch(.55, .76, -.25, a.dark), limb([.55, 1.08, -.2], [.55, 1.2, .8], .13, .09, GUN, 4), box(.36, .34, .3, STEEL, [-.62, .85, .75]), pane(.26, .22, '#7f3440', [-.62, .86, .91]), box(1.5, .4, .5, a.dark, [0, .35, -1.75]), pane(.8, .26, a.c, [0, .36, -2.01], 'z', -1), both((s) => pane(.6, .2, a.c, [s * 1.71, .24, -.35], 'x', s, .2))], tip: 6.05, y: .38,
       rear: both((s) => limb([s * .25, 1.42, -3.65], [s * 1.35, 1.42, -3.65], .62, .62, a.hub, 7)) };
   },
@@ -75,7 +80,7 @@ const TANKS = {
   },
   ukraine: (a) => { // field modified: roof cage, logs, mixed boxes
     const e = [[.85, 1.55], [1.5, .6], [1.4, -1.3], [.95, -1.8]];
-    return { hull: { f: 1.5, nose: 1.1, top: 1.65, R: 3.4 }, skirt: 4, pivot: .15, skin: [plan(e, 0, .75, a.base, undefined, { s: .76 })],
+    return { hull: { f: 1.5, nose: 1.1, top: 1.65, R: 3.4, tiles: [2, 3] }, skirt: 4, pivot: .15, skin: [plan(e, 0, .75, a.base, undefined, { s: .76 })],
       det: [cannon(4.5, .4, 1.4, .13), cage(3, 1.75, -1.6, 1.2, a), hatch(.45, .73, -.4, a.dark), box(.7, .4, .5, '#7d6a42', [-.9, .3, -1.75]), box(.8, .36, .5, a.dark, [.4, .32, -1.95]), both((s) => pane(1.2, .22, a.c, [s * 1.31, .35, -.4], 'x', s, .45))], tip: 5.95, y: .4,
       rear: limb([-1.5, 1.45, -3.6], [1.5, 1.45, -3.6], .4, .4, '#6b4f33', 6) };
   },
@@ -83,8 +88,9 @@ const TANKS = {
 function tank(f) {
   const a = ARMIES[f], t = TANKS[f](a), h = trackedHull(a, t.hull), W = t.hull.W ?? 3.7, top = (t.hull.top ?? 1.75) - .08;
   return {
-    body: finish([paintjob(h.skin, a), h.det, skirts(W / 2 + .03, 1.02, .55, 5.7, 0, a, t.skirt), t.rear]),
-    turret: finish([paintjob(t.skin, a, { n: 5, max: 70 }), t.det], { ground: 0 }),
+    body: finish([paintjob(h.skin, a), h.det, skirts(W / 2 + .03, 1.12, .42, 5.6, -.3, a, t.skirt), t.rear]),
+    turret: finish([paintjob(t.skin, a, { n: 5, max: 70 }), t.det, lathe([[1.3, -.12], [1.3, .02]], a.dark, undefined, 10, undefined, [0, 0]),
+      both((s) => [0, 1].map((k) => limb([s * (.95 + k * .16), .5, .95 - k * .3], [s * (1.2 + k * .16), .72, 1.25 - k * .3], .17, .17, GUN, 4, [0, 1]))), f !== 'usa' && aerial(1, .7, -1.4, 1.5)], { ground: 0 }),
     turretPivot: [0, top, t.pivot], muzzle: [0, t.y, t.tip],
   };
 }
@@ -107,7 +113,8 @@ function truck(a, { L = 7.6, W = 2.7, axles = [2.5, -1.3, -2.7], r = .62, kind =
     skin: [prism(P, W, a.base)],
     det: [
       box(W * .5, .35, L - .5, '#2b2c2b', [0, y - .1, -.1]), box(W * .98, .32, .35, a.dark, [0, y - .32, front + .02]),
-      slope(g0, g1, W * .86, GLASS, kind === 'slant' ? .38 : .12), box(.09, .12, .1, a.base, [0, (g0[1] + g1[1]) / 2 + .02, (g0[0] + g1[0]) / 2]),
+      slope(g0, g1, W * .86, GLASS, kind === 'slant' ? .38 : .12), slope(g0, g1, .1, a.base, .1, .05),
+      box(W * .5, .14, .7, a.dark, [0, Math.max(...P.map((p) => p[1])) + .05, front - len + .6]), both((s) => box(.12, .4, .22, GUN, [s * (W / 2 + .2), g1[1] - .45, g1[0] + .1])),
       pane(W * .5, .34, '#26282a', [0, y - .2 + c.grille, front + .03 - (c.p[0][0] ? .1 : 0)]),
       both((s) => [pane(.8, .55, GLASS, [s * (W / 2 + .025), P[c.glass + 1][1] - .5, front - c.door - .1], 'x', s), pane(.06, 1.2, a.dark, [s * (W / 2 + .025), y + .55, front - c.door - .62], 'x', s),
         pane(.3, .2, LAMP, [s * (W / 2 - .3), y - .18, front + .21]), axles.map((z) => [wheel(r, .5, s * (W / 2 - .18), r, z, a.hub)])]),
@@ -125,7 +132,7 @@ function pod(w, h, l, nx, ny, a, { hole = '#16181a', color = a.base, r } = {}) {
 const missile = (l, r, x, y, z, color, tip) => [
   hull([[z, y, r * 2, r * 2], [z + l * .78, y, r * 2, r * 2], [z + l, y, r * .2, r * .2]], color, 6).translate(x, 0, 0),
   tip && hull([[z + l * .7, y, r * 2.08, r * 2.08], [z + l * .78, y, r * 2.08, r * 2.08]], tip, 6, undefined, undefined, [0, 0]).translate(x, 0, 0)];
-const dish = (r, y, z, color) => [lathe([[.12, 0], [r * .7, .14], [r, .42]], color, [0, y, z], 8, [Math.PI / 2, 0, 0], [1, 0]), lathe([[r * .97, .4], [.1, .16]], '#c9ccc6', [0, y, z], 8, [Math.PI / 2, 0, 0], [0, 1]), limb([0, y, z + .1], [0, y, z + .75], .07, .07, GUN, 3, [0, 1])];
+const dish = (r, y, z, color) => [lathe([[.12, 0], [r * .7, .14], [r, .42]], color, [0, y, z], 8, [Math.PI / 2, 0, 0], [1, 0]), disc(r * .88, 0, y, z + .43, '#b9bdb6', 8), limb([0, y, z + .3], [0, y, z + .95], .07, .07, GUN, 3, [0, 1])];
 
 // ---- artillery ----------------------------------------------------------------------------
 const spgHull = (a, o = {}) => trackedHull(a, { f: 1.9, top: 1.7, nose: 1.1, R: 3.6, N: 3.6, wheels: 6, ...o });
@@ -137,7 +144,7 @@ const ARTILLERY = {
   },
   usa(a) {
     const h = spgHull(a, { W: 3.8 }), e = .3, at = [0, .85, 1.7];
-    return { body: [paintjob(h.skin, a), h.det, skirts(1.93, 1.05, .5, 5.6, 0, a, 4)],
+    return { body: [paintjob(h.skin, a), h.det, skirts(1.93, 1.12, .42, 5.6, -.3, a, 4)],
       turret: [paintjob([plan([[1.2, 2], [1.75, 1.3], [1.75, -2.1]], 0, 1.55, a.base, undefined, { s: .88, dz: -.1 })], a, { n: 4, max: 60 }), box(2.4, .8, .5, a.dark, [0, .7, -2.35]), hatch(.7, 1.53, -.2, a.dark, .42), box(.5, .35, .5, a.dark, [-.75, 1.7, .5]), pane(.34, .2, GLASS, [-.75, 1.72, .76]), both((s) => pane(1.3, .3, a.c, [s * 1.69, .8, -.8], 'x', s, .13)), tilt([box(.9, .7, .7, a.dark, [0, 0, 0]), cannon(5.4, 0, 0, .18, { sleeve: .3 })], e, at), aerial(1.2, 1.5, -1.6)], pivot: [0, 1.62, -.9], muzzle: aim(e, 5.45, at) };
   },
   china(a) {
@@ -147,12 +154,12 @@ const ARTILLERY = {
   },
   russia(a) {
     const h = spgHull(a, { f: 2, top: 1.6 }), e = .32, at = [0, 1, -1.5];
-    return { body: [paintjob(h.skin, a), h.det, skirts(1.88, 1.02, .5, 5.6, 0, a, 5), both((s) => limb([s * .25, 1.42, -3.8], [s * 1.35, 1.42, -3.8], .55, .55, a.hub, 6))],
+    return { body: [paintjob(h.skin, a), h.det, skirts(1.88, 1.12, .42, 5.6, -.3, a, 5), both((s) => limb([s * .25, 1.42, -3.8], [s * 1.35, 1.42, -3.8], .55, .55, a.hub, 6))],
       turret: [box(2, .5, 2.2, a.dark, [0, .2, 0]), both((s) => prism([[-1.4, .1], [1, .1], [.7, 1.3], [-1.4, 1.1]], .22, a.base, [s * 1.45, 0, 0])), tilt([pod(2.5, 1.35, 3.4, 6, 3, a, { r: .17 }), box(2.66, .16, 3.5, a.hub, [0, .74, 1.7]), box(2.62, 1.5, .3, a.dark, [0, 0, 3]), both((s) => pane(1.3, .3, a.c, [s * 1.28, .15, 1.8], 'x', s))], e, at)], pivot: [0, 1.55, -.8], muzzle: aim(e, 3.5, at) };
   },
   israel(a) {
     const h = spgHull(a, { W: 3.6, f: .2, top: 1.85, N: 3.7 }), e = .28, at = [0, .75, -1.3];
-    return { body: [paintjob(h.skin, a), h.det, skirts(1.83, 1.02, .55, 5.7, 0, a, 5)],
+    return { body: [paintjob(h.skin, a), h.det, skirts(1.83, 1.12, .42, 5.6, -.3, a, 5)],
       turret: [plan([[.35, 1.7], [.8, .5], [.8, -1.6]], 0, 1.15, a.base, undefined, { s: .7, dz: -.2 }), hatch(0, 1.13, -.7, a.dark), box(.5, .4, .4, a.dark, [0, 1.3, .1]), pane(.36, .24, GLASS, [0, 1.32, .32]), tilt(both((s) => merge([...pod(1, 1.15, 3.6, 2, 2, a, { r: .2 }).flat(), pane(1, .4, a.c, [s * .53, 0, 1.6], 'x', s), box(1.08, 1.23, .2, a.dark, [0, 0, 3.3])]).translate(s * 1.38, 0, 0)), e, at)], pivot: [0, 1.75, -1], muzzle: aim(e, 3.7, at) };
   },
   ukraine(a) {
@@ -167,8 +174,8 @@ const ARTILLERY = {
 function carrier(a, { L = 7.2, W = 2.9, nose = 1.6 } = {}) {
   const h = L / 2, P = [[-h, .75], [-h - .05, 1.5], [-h + .3, 2.05], [h - nose - .4, 2.05], [h, 1.25], [h - .5, .7]];
   return { top: 2.05, skin: [prism(P.map(([z, y]) => [z, y, y > 1.6 ? W * .74 : W]), W, a.base)],
-    det: [both((s) => [[2.35, .85, -.75, -2.3].map((z) => wheel(.6, .5, s * (W / 2 - .06), .6, z, a.hub)), box(.3, .2, .2, a.dark, [s * 1, 1.45, h - .22]), pane(.22, .12, LAMP, [s * 1, 1.45, h - .1]), pane(.55, .16, GLASS, [s * .4, 1.88, h - nose - .02], 'z', 1, 1.6)]),
-      slope([h - nose - .4, 2.05], [h, 1.25], W * .4, a.dark, .62), hatch(.6, 2.03, -2.5, a.dark, .4), pad(1.1, .7, a.dark, [-.5, 2.08, -2.6])] };
+    det: [both((s) => [[2.35, .85, -.75, -2.3].map((z) => wheel(.6, .5, s * (W / 2 - .06), .6, z, a.hub)), box(.3, .2, .2, a.dark, [s * 1, 1.45, h - .22]), pane(.22, .12, LAMP, [s * 1, 1.45, h - .1]), slope([h - nose - .4, 2.05], [h - nose * .55, 2.05 - .8 * (nose * .45 + .4) / (nose + .4)], .6, GLASS, .2).translate(s * .5, 0, 0)]),
+      box(W * .6, .1, .08, a.dark, [0, 1.62, h - .8]), hatch(.6, 2.03, -2.5, a.dark, .4), pad(1.1, .7, a.dark, [-.5, 2.08, -2.6])] };
 }
 const AA = {
   iran(a) {
@@ -183,12 +190,12 @@ const AA = {
   },
   china(a) {
     const h = spgHull(a, { W: 3.5 }), e = .35, at = [0, .75, .2];
-    return { body: [paintjob(h.skin, a), h.det, skirts(1.78, 1, .5, 5.6, 0, a, 3)],
+    return { body: [paintjob(h.skin, a), h.det, skirts(1.78, 1.12, .42, 5.6, -.3, a, 3)],
       turret: [paintjob([plan([[.7, 1.2], [1.05, .5], [1.05, -1.5]], 0, 1.2, a.base, undefined, { s: .85 })], a, { n: 3, max: 40 }), dish(.85, 1.95, -.7, a.dark), limb([0, 1.2, -.9], [0, 2, -.8], .3, .2, GUN, 4), pad(1, .5, a.c, [0, 1.23, .45]), tilt(both((s) => [box(.55, .7, 1.7, a.dark, [s * 1.4, 0, -.2]), [-.17, .17].map((y) => limb([s * 1.4, y, .6], [s * 1.4, y, 3.8], .17, .12, GUN, 5, [0, 1])), box(.34, .6, .22, STEEL, [s * 1.4, 0, 3.6])]), e, at)], pivot: [0, 1.62, -.4], muzzle: [1.4, .75 + Math.sin(e) * 3.8, .2 + Math.cos(e) * 3.8] };
   },
   russia(a) {
     const h = spgHull(a, { W: 3.6, top: 1.6 }), e = .42, at = [0, 1, -.4];
-    return { body: [paintjob(h.skin, a), h.det, skirts(1.83, 1, .5, 5.6, 0, a, 5)],
+    return { body: [paintjob(h.skin, a), h.det, skirts(1.83, 1.12, .42, 5.6, -.3, a, 5)],
       turret: [prism([[1.2, 0], [.9, 1.1], [.2, 1.8], [-1.3, 1.8], [-1.5, 0]], 1.5, a.base), slope([1.2, 0], [.9, 1.1], 1.1, '#9aa08e', .12), box(1.7, 1.15, .2, a.dark, [0, 2.45, -.9], [-.2, 0, 0]), pane(1.5, .95, '#9aa08e', [0, 2.45, -.77], 'z', 1, .2), tilt(both((s) => [merge(pod(.8, .85, 2.5, 2, 2, a, { r: .17, color: a.hub }).flat()).translate(s * 1.35, .25, 0), [-.4, -.62].map((y) => limb([s * 1.3, y, 0], [s * 1.3, y, 3], .16, .12, GUN, 4, [0, 1])), pane(1, .3, a.c, [s * 1.78, .3, 1.2], 'x', s)]), e, at)], pivot: [0, 1.52, -.4], muzzle: [1.35, 1.25 + Math.sin(e) * 2.5, -.4 + Math.cos(e) * 2.5] };
   },
   israel(a) {
