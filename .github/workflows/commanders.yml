@@ -24,7 +24,7 @@ jobs:
           npm pack flag-icons@7.2.3 >/dev/null && tar xzf flag-icons-*.tgz && mv package/flags/4x3 flags && rm -r package flag-icons-*.tgz
       - name: install
         run: |
-          echo 'http://archive.ubuntu.com/ubuntu/ priority:1' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null; 
+          printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\n' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null; 
           sudo timeout 200 apt-get -o Acquire::http::Timeout=15 update -qq; sudo timeout 200 apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 librsvg2-bin >/dev/null
           pip install -q -r art/commanders/requirements.txt
           mkdir -p flags; for c in ir us cn ru il ua; do rsvg-convert -w 512 lib/flags/$c.svg -o flags/$c.png; done
