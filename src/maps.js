@@ -58,6 +58,7 @@ function scatter(F, put) {
 
 const built = new Map();
 /** -> { heightAt(x,z), passable(x,z), terrain: geometry, props: [{ geometry, transforms: Matrix4[] }], resources: [[x,z]] }
+ *  The prop with water: true is the water surface.
  *  resources[i] for i < starts.length is the supply spot of starts[i]; the rest are contested. */
 export function buildMap(id) {
   if (built.has(id)) return built.get(id);
@@ -69,8 +70,8 @@ export function buildMap(id) {
     const nx = Math.max(1, Math.floor(f[2] / 7)), nz = Math.max(1, Math.floor(f[3] / 7)), t = f[4] * Math.PI / 180, c = Math.cos(t), s = Math.sin(t);
     if (f[5] < 3) F.rots.forEach((_, k) => { for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) { const u = (a - (nx - 1) / 2) * 7, v = (b - (nz - 1) / 2) * 7, [x, z] = F.rot([f[0] + c * u - s * v, f[1] + s * u + c * v], k); if (F.heightAt(x, z) > F.level + .5) put((f[5] + (k & 1)) % 2 ? 'wheat' : 'greens', m4(x, F.heightAt(x, z), z, f[4] + 360 * k / def.sym)); } });
   }
-  const once = (g) => g.attributes.position.count && props.push({ geometry: g, transforms: [new THREE.Matrix4()] });
-  once(waterMesh(F)); if (F.roads.length) once(roadMesh(F));
+  const once = (geometry, extra) => geometry.attributes.position.count && props.push({ geometry, transforms: [new THREE.Matrix4()], ...extra });
+  once(waterMesh(F), { water: true }); once(roadMesh(F));
   for (const b of def.bridges ?? []) {
     const L = Math.hypot(b.b[0] - b.a[0], b.b[1] - b.a[1]), deg = Math.atan2(b.b[1] - b.a[1], b.b[0] - b.a[0]) * 180 / Math.PI;
     props.push({ geometry: bridgeModel(L, b.w, !def.theme.snowy), transforms: F.rots.map((_, k) => { const [x, z] = F.rot([(b.a[0] + b.b[0]) / 2, (b.a[1] + b.b[1]) / 2], k); return m4(x, DECK + .2, z, deg + 360 * k / def.sym); }) });

@@ -1,0 +1,24 @@
+name: maps
+on:
+  push: { branches: [maps], paths: ['src/maps.js', 'src/maps/**', 'src/geo.js', 'art/maps/**', '.github/workflows/maps.yml'] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  picture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy: { fail-fast: false, matrix: { id: [redgulch, willowfords, dustline, frostgate] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: node dev/check-maps.mjs
+      - run: node art/maps/export.mjs ${{ matrix.id }} bake
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxkbcommon0 libsm6 libgl1 libegl1 libxrender1 libxfixes3 libxxf86vm1
+      - run: pip install -q "bpy==4.5.*" pillow numpy --extra-index-url https://download.blender.org/pypi/
+      - run: python art/maps/render.py bake ${{ matrix.id }}.webp
+      - uses: actions/upload-artifact@v4
+        with: { name: 'map-${{ matrix.id }}', path: '${{ matrix.id }}.webp', retention-days: 3 }
