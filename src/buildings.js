@@ -1,8 +1,20 @@
-// CONTRACT (stub, owned by the buildings agent). Same units and return shape as buildUnit in units.js.
+// Six armies, ten buildings each. Same units and return shape as buildUnit in units.js.
 import { FACTIONS } from './units.js';
-import { box, merge } from './geo.js';
-export const BUILDINGS = ['hq'];
-/** -> { body, turret?, turretPivot?, muzzle? }; optional footprint: [width, depth] in metres */
+import { finish } from './buildings/kit.js';
+import iran from './buildings/iran.js';
+import usa from './buildings/usa.js';
+import china from './buildings/china.js';
+import russia from './buildings/russia.js';
+import israel from './buildings/israel.js';
+import ukraine from './buildings/ukraine.js';
+
+const ARMIES = { iran, usa, china, russia, israel, ukraine };
+export const BUILDINGS = ['hq', 'factory', 'airfield', 'superweapon', 'barracks', 'power', 'supply', 'radar', 'turret', 'aadefence'];
+/** -> { body, turret?, turretPivot?, muzzle?, footprint: [width, depth] in metres }.
+ *  turret is centred on its pivot and aims along +z; muzzle is relative to the pivot. */
 export function buildBuilding(faction, type) {
-  return { body: merge([box(16, 6, 14, '#a5977c', [0, 3, 0]), box(16.2, .6, 14.2, FACTIONS[faction].color, [0, 5, 0])]), footprint: [18, 16] };
+  const { body: parts, turret, ...rest } = ARMIES[faction][type](FACTIONS[faction].color), body = finish(parts);
+  body.computeBoundingBox();
+  const { min, max } = body.boundingBox, size = (a, b) => Math.ceil(2 * Math.max(-a, b) - .05);
+  return { body, ...(turret && { turret: finish(turret, false) }), ...rest, footprint: [size(min.x, max.x), size(min.z, max.z)] };
 }
