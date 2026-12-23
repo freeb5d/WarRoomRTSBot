@@ -12,7 +12,7 @@
 <main id="lobby">
   <header>
     <h1>War Room</h1>
-    <span class="code">Room <b id="room"></b></span>
+    <span class="code">Room <b id="room"></b> <small class="ping"></small></span>
     <button id="invite" class="quiet">Invite</button>
     <button class="quiet full">Full screen</button>
   </header>
@@ -29,7 +29,7 @@
   <footer><p id="status" role="status">Joining the room…</p><button id="go" disabled>Ready</button></footer>
 </main>
 <div id="hud" hidden>
-  <span id="fps"></span><button class="quiet full">Full screen</button><button id="leave" class="quiet">Leave</button>
+  <span class="ping"></span><span id="fps"></span><button class="quiet full">Full screen</button><button id="leave" class="quiet">Leave</button>
   <div id="rotate">Turn your phone sideways to play</div>
 </div>
 <dialog id="armies" aria-label="Choose your army"><div class="line"><h2>Choose your army</h2><button class="quiet close">Close</button></div><div id="cards"></div></dialog>

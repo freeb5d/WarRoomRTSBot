@@ -14,7 +14,7 @@ const wanted = new URLSearchParams(location.search).get('room') || tg?.initDataU
 const room = /^[A-Z0-9]{8}$/.test(wanted) ? wanted : rand(8, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789');
 const sess = rand(8, 'abcdefghijklmnopqrstuvwxyz234567');
 const net = createNet(), battle = createBattle($('field'));
-let state = null, after = 0, pending = {}, flight = {}, timer = 0, busy = false, inMatch = false, note = '', target = null, shownMap = null;
+let state = null, after = 0, pending = {}, flight = {}, timer = 0, busy = false, inMatch = false, note = '', target = null, fails = 0, lag = null, shownMap = null;
 
 const SAY = {
   SPOT_TAKEN: 'That spot was just taken. Pick another one.', ROOM_FULL: 'The room is full.', STARTED: 'This match has already started. Ask for a new invite.',
@@ -29,7 +29,7 @@ function call(input) {
     tg.Serverless.call('sync', input, (err, res) => { clearTimeout(t); err ? no(err) : ok(res); });
   });
   return fetch('/api/sync', { method: 'POST', body: JSON.stringify(input) }) // local dev server only
-    .then(async (r) => r.ok ? r.json() : Promise.reject({ parameters: { code: await r.text() } }));
+    .then(async (r) => r.ok ? r.json() : Promise.reject({ status: r.status, parameters: { code: await r.text() } }));
 }
 async function poll() {
   clearTimeout(timer);
@@ -37,21 +37,32 @@ async function poll() {
   busy = true;
   const change = pending, batch = net.out.slice(0, 60);
   pending = {}; flight = change;
-  try {
-    const res = await call({ room, sess, after, out: batch, ...change });
+  const sent = performance.now();
+  let res;
+  try { res = await call({ room, sess, after, out: batch, ...change }); } catch (e) {
+    flight = {}; fails++;
+    console.warn('sync failed', e?.status, e?.type, e?.message);
+    // Refused changes would be refused again, so only network and server trouble is retried.
+    if (!(e?.status >= 400 && e.status < 429)) pending = { ...change, ...pending };
+    const code = e?.parameters?.code;
+    if (SAY[code]) note = SAY[code]; else if (fails > 2) note = `Connection trouble (${e?.status || e?.message || 'network'}). Trying again.`;
+  }
+  if (res) {
+    const ms = performance.now() - sent;
+    lag = Math.round(lag === null ? ms : lag * .7 + ms * .3);
+    if (fails > 2) note = '';
+    fails = 0;
     net.out.splice(0, batch.length);
     for (const m of res.msgs) after = m.id;
     state = res; flight = {};
     if (res.denied) note = SAY[res.denied] ?? res.denied; else if (Object.keys(change).length) note = '';
-    await net.update(res.me, others(), res.msgs);
+    await net.update(res.me, others(), res.msgs).catch(console.warn);
     if (res.match && !inMatch) beginMatch(res.match);
-  } catch (e) {
-    pending = { ...change, ...pending }; flight = {};
-    note = SAY[e?.parameters?.code] ?? 'Connection lost. Trying again.';
   }
   busy = false;
   render();
-  timer = setTimeout(poll, Object.keys(pending).length ? 50 : state && others().length && net.settled(others()) ? 2500 : 1000);
+  // Back off after failures; poll fast only while someone is still connecting.
+  timer = setTimeout(poll, fails ? Math.min(8000, 1000 * 2 ** (fails - 1)) : Object.keys(pending).length ? 50 : state && net.settled(others()) ? 2500 : 1000);
 }
 const others = () => state.players.map((p) => p.id).filter((id) => id !== state.me);
 const amHost = () => state.host === state.me;
@@ -61,9 +72,10 @@ const rules = () => pending.settings ?? flight.settings ?? state.settings;
 function setSlot(patch) {
   const { army, start, team, ready } = { ...mine(), ready: false, ...patch };
   pending.slot = { army, start, team, ready };
-  render(); poll();
+  render(); kick();
 }
-function setRules(patch) { pending.settings = { ...rules(), ...patch }; render(); poll(); }
+const kick = () => { if (!fails) poll(); };
+function setRules(patch) { pending.settings = { ...rules(), ...patch }; render(); kick(); }
 const setAi = (i, patch) => setRules({ ai: rules().ai.map((a, k) => k === i ? { ...a, ...patch } : a) });
 
 /** Who the next tap on a free spot places: the host first, then each computer player in order. 'me' or a computer's index. */
@@ -178,13 +190,21 @@ $('addai').onclick = () => setRules({ ai: [...rules().ai, { level: 'medium', arm
 $('cash').append(...CASH.map((c) => el('option', { value: c, textContent: '$' + c.toLocaleString('en') })));
 $('cash').onchange = () => setRules({ cash: +$('cash').value });
 $('super').onchange = () => setRules({ superweapons: $('super').checked });
-$('go').onclick = () => { if (amHost()) { pending.start = true; poll(); } else setSlot({ ready: !mine().ready }); };
+$('go').onclick = () => { if (amHost()) { pending.start = true; kick(); } else setSlot({ ready: !mine().ready }); };
 $('invite').onclick = async () => {
   if (tg?.initData) return tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${BOT}?startapp=${room}`)}`);
   await navigator.clipboard.writeText(`${location.origin}/?room=${room}`); note = 'Invite link copied.'; render();
 };
 
 // ---- match view
+function showPing() {
+  const peers = state ? others().map((id) => net.status(id)).filter((l) => l.up && l.ms !== null).map((l) => l.ms) : [];
+  const worst = peers.length ? Math.max(...peers) : null;
+  for (const e of document.querySelectorAll('.ping')) {
+    e.textContent = `Server ${lag ?? '…'} ms` + (worst === null ? '' : `, players ${worst} ms`);
+    e.dataset.level = fails > 2 || (worst ?? lag) > 400 ? 'bad' : (worst ?? lag) > 200 ? 'mid' : 'ok';
+  }
+}
 function beginMatch(match) {
   inMatch = true;
   for (const d of document.querySelectorAll('dialog[open]')) d.close();
@@ -196,7 +216,7 @@ function beginMatch(match) {
 }
 const lockWhenWide = () => { if (inMatch && tg?.initData && tg.isVersionAtLeast('8.0') && innerWidth > innerHeight) tg.lockOrientation(); };
 addEventListener('resize', lockWhenWide);
-setInterval(() => { const s = battle.stats(); $('fps').textContent = `${s.fps} FPS, ${s.units} units`; if (!inMatch && state) render(); }, 1000);
+setInterval(() => { const s = battle.stats(); $('fps').textContent = `${s.fps} FPS, ${s.units} units`; showPing(); if (!inMatch && state) render(); }, 1000);
 $('leave').onclick = () => tg?.initData ? tg.close() : location.assign('/');
 for (const b of document.querySelectorAll('.full')) b.onclick = () => {
   if (tg?.initData && tg.isVersionAtLeast('8.0')) tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen();

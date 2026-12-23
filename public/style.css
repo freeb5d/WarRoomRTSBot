@@ -48,7 +48,8 @@ dialog{color:inherit;width:min(980px,94vw);max-height:90dvh;overflow:auto}dialog
 .card span{padding:6px 10px 0;font-size:20px}.card small{padding:0 10px 10px;font-weight:500;color:var(--dim);font-size:16px}
 #mapcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px}
 #hud{position:fixed;inset:calc(10px + var(--t)) calc(10px + var(--r)) auto auto;display:flex;gap:10px;align-items:center}
-#fps{background:var(--panel);padding:8px 12px;border-radius:3px;font-variant-numeric:tabular-nums}
+#hud .ping,#fps{background:var(--panel);padding:8px 12px;border-radius:3px;font-variant-numeric:tabular-nums}
+.ping{font-size:16px}.ping[data-level=ok]{color:var(--ok)}.ping[data-level=mid]{color:var(--sand)}.ping[data-level=bad]{color:var(--bad)}header .ping{display:inline-block}
 #rotate{display:none;position:fixed;inset:0;background:var(--panel);place-items:center;text-align:center;font-size:28px;font-weight:700;padding:20px;pointer-events:none}
 @media (orientation:portrait) and (pointer:coarse){#rotate{display:grid;inset:auto 0 0 0;height:30%}}
 @media (orientation:portrait){

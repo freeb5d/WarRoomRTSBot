@@ -36,6 +36,7 @@ try {
   for (const p of [host, wide, tall]) await p.waitForSelector('#hud:not([hidden])', { timeout: 60000 });
   await host.waitForTimeout(3000);
   await shot(host, 'match-desktop'); await shot(wide, 'match-phone'); await shot(tall, 'match-tall');
+  assert.match(await host.textContent('#hud .ping'), /^Server \d+ ms, players \d+ ms$/);
   console.log(await host.textContent('#fps'));
   assert.deepEqual(errors, []);
   console.log('lobby ok');
