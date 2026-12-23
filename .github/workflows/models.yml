@@ -1,5 +1,6 @@
 name: models
 on: { push: { branches: [models], paths: ['art/**', '.github/workflows/models.yml'] } }
+# art/units/NOW names the script to run
 permissions: { contents: read }
 concurrency: { group: models, cancel-in-progress: true }
 jobs:
@@ -17,7 +18,7 @@ jobs:
           pip install -q -r art/commanders/requirements.txt
           npm pack flag-icons@7.2.3 >/dev/null && tar xzf flag-icons-*.tgz && mkdir -p flags
           for c in ir us cn ru il ua; do rsvg-convert -w 512 package/flags/4x3/$c.svg -o flags/$c.png; done
-      - run: python art/units/worker.py out draft
+      - run: python art/units/$(cat art/units/NOW) out draft
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: worker, path: out, retention-days: 3 }
