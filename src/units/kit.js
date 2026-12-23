@@ -127,7 +127,7 @@ export function camo(geo, colors, { n = 6, size = 1.2, style = 'blob', seed = 1,
         poly = next; if (poly.length < 3) break;
       }
       if (poly.length < 3) continue;
-      const off = poly.map((p) => p.map((x, m) => x + nn[m] * (.014 + .003 * i)));
+      const off = poly.map((p) => p.map((x, m) => x + nn[m] * (.008 + .002 * i)));
       let area = 0; for (let j = 1; j + 1 < off.length; j++) area += Math.hypot(...cross(sub(off[j], off[0]), sub(off[j + 1], off[0]))) / 2;
       if (area > min) for (let j = 1; j + 1 < off.length; j++) tris.push([off[0], off[j], off[j + 1]]);
     }

@@ -18,7 +18,8 @@ function tracks(x, w, L, h, n, a) {
   return both((s) => [
     prism([[-L / 2 + .8, 0], [L / 2 - 1, 0], [L / 2, h * .6], [L / 2 - .3, h], [-L / 2 + .3, h], [-L / 2, h * .55]], w, RUBBER, [s * x, 0, 0]),
     Array.from({ length: n }, (_, i) => { const z = -L / 2 + 1 + (L - 2.2) * i / (n - 1), X = s * (x + w / 2 + .03); return [roundel(h * .33, X, h * .36, z, a.hub), roundel(h * .12, X + s * .02, h * .36, z, a.dark, 4)]; }),
-    [-.18, .12, .42].map((t) => slope([L / 2 - 1 + .5 + t * .9, h * (.3 + t * .55)], [L / 2 - 1 + .62 + t * .9, h * (.3 + t * .55) + .09], w * .96, '#5d5a50', 0, .04).translate(s * x, 0, 0)),
+    [.05, .4, .75].map((t) => slope([L / 2 - .3 * t, h * (.6 + .4 * t)], [L / 2 - .3 * (t + .18), h * (.6 + .4 * (t + .18))], w * .96, '#6b675b', 0, .03).translate(s * x, 0, 0)),
+    pad(w * .96, .1, '#6b675b', [s * x, h + .02, L / 2 - .5]), pad(w * .96, .1, '#6b675b', [s * x, h + .02, L / 2 - .75]),
   ]);
 }
 const skirts = (x, y, h, L, z, a, segments = 0) => both((s) => [

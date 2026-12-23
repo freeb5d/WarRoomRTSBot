@@ -26,8 +26,8 @@ export function soldier(f, rocket) {
     // mid-stride stance, left foot forward
     both((s) => { const z = s < 0 ? .34 : -.3; return [box(.25, .18, .46, '#2b2723', [s * .25, .09, z + .06]), limb([s * .25, .15, z], [s * .23, .66, z * .75 + .1], .21, .27, leg, 4, [0, 0]), limb([s * .23, .62, z * .75 + .1], [s * .17, 1.16, 0], .29, .36, leg, 4, [0, 0])]; }),
     loft([quad(.3, .21, 1.05), quad(.43, .22, 1.85), quad(.17, .14, 2.02)], a.cloth, undefined, undefined, [0, 0]),
-    loft([quad(.35, .29, 1.22, .01), quad(.39, .31, 1.8, .01)], a.vest),
-    !rocket && pane(.5, .22, a.dark, [0, 1.36, .36], 'z', 1, .05),
+    loft([quad(.38, .35, 1.2, .01), quad(.35, .25, 1.88, .01)], a.vest),
+    !rocket && pane(.5, .22, a.dark, [0, 1.4, .355], 'z', 1, .15),
     box(.3, .34, .3, SKIN, [0, 2.16, .03]), HEAD[f](a), PACK[f](a),
     [1, -1].map((s, i) => { const elbow = [s * .56, rocket ? 1.5 : 1.4, .2], h = hand[i]; return [limb([s * .43, 1.82, 0], elbow, .25, .21, a.cloth, 4, [0, 0]), limb(elbow, h, .21, .19, a.cloth, 4, [0, 1])]; }),
     both((s) => limb([s * .49, 1.7, .02], [s * .43, 1.96, 0], .34, .24, a.c, 4, [0, 1])),
