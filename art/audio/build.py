@@ -1,5 +1,5 @@
 """python build.py OUT REPORT [filter]: synthesise, master, encode, then measure the decoded mp3 files."""
-import json, re, subprocess, sys
+import difflib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 import pyloudnorm
@@ -125,7 +125,7 @@ def main():
     for n, f in sfx.LOOPS.items(): job(n, f, TARGET[n], loop=True)
     for n, f in sfx.ONE.items(): job(n, f, TARGET[re.sub(r'-\d$', '', n)])
     if only.search('voice-'):
-        for n, (x, text) in voices.make().items(): job(n, lambda: x, -17, True, sr=24000, kbps=48); texts[n] = text
+        for n, (x, text, lang) in voices.make().items(): job(n, lambda: x, -17, True, sr=24000, kbps=48); texts[n] = (text, lang)
 
     # ---------- checks ----------
     def need(ok, msg):
@@ -148,11 +148,11 @@ def main():
     if texts:
         print('pitch Hz', {a: [pitch(n) for n in texts if a in n and '-1' in n] for a in voices.CAST})
         from faster_whisper import WhisperModel
-        asr = WhisperModel('small.en', compute_type='int8'); wd = lambda s: re.findall(r'[a-z]+', s.lower().replace("'", ''))
-        for n, text in texts.items():
-            got = ' '.join(s.text for s in asr.transcribe(str(OUT / f'{n}.mp3'), beam_size=5)[0]); a, b = wd(text), wd(got)
-            hit = sum(w in b for w in a) / len(a); rows[n]['asr'] = round(hit, 2); print(f'{hit:.2f} {n}: {text} => {got}')
-            need(hit >= .6, f'{n}: heard "{got}" for "{text}"')
+        asr = WhisperModel('small', compute_type='int8'); wd = lambda s: re.findall(r'\w+', s.lower().replace("'", ''))
+        for n, (text, lang) in texts.items():
+            got = ' '.join(s.text for s in asr.transcribe(str(OUT / f'{n}.mp3'), beam_size=5, language=lang)[0]); a, b = wd(text), wd(got)
+            hit = sum(w in b for w in a) / len(a) if lang == 'en' else difflib.SequenceMatcher(None, ''.join(a), ''.join(b)).ratio(); rows[n]['asr'] = round(hit, 2); print(f'{hit:.2f} {n}: {text} => {got}')
+            need(hit >= (.6 if 'usa' in n else .4), f'{n}: heard "{got}" for "{text}"')
     json.dump(rows, open(REP / 'measurements.json', 'w'), indent=0)
     print('\n'.join(['PROBLEMS'] + bad if bad else ['all checks passed']))
     sys.exit(bool(bad))

@@ -7,16 +7,17 @@ Radio voices were rendered with Piper on GitHub Actions and then pitch shifted a
 | Part | Used for | Licence of the recordings | Training chain | Source |
 |---|---|---|---|---|
 | Piper 1.9.2 (engine) | build tool only | GPL-3.0-or-later | | https://github.com/OHF-Voice/piper1-gpl |
-| norman (medium) | iran | public domain (LibriVox) | from scratch | https://brycebeattie.com/files/tts/ |
+| amir (medium) | iran | CC0 | see model card | https://datacula.com/tts-databases |
 | joe (medium) | usa | CC0 | rdh (CC0) | https://github.com/OHF-Voice/voice-datasets |
-| ljspeech (high) | china | public domain (LibriVox) | from scratch | https://keithito.com/LJ-Speech-Dataset/ |
-| john (medium) | russia | public domain (LibriVox) | kristin | https://brycebeattie.com/files/tts/ |
-| kristin (medium) | israel | public domain (LibriVox) | from scratch | https://brycebeattie.com/files/tts/ |
-| mike (medium) | ukraine | CC0 | rdh (CC0) | https://github.com/OHF-Voice/voice-datasets |
-| rdh (base of joe, mike) | not used directly | CC0 | from scratch | https://github.com/r-dh/dutch-vl-tts |
+| chaowen (medium) | china, Mandarin lines | CC0 | see model card | https://github.com/OHF-Voice/voice-datasets |
+| l2arctic (medium), speaker TXHC | china, English lines | CC BY-NC 4.0, non-commercial only | hifi_tts_92 | L2-ARCTIC, Zhao et al., Interspeech 2018 |
+| dmitri (medium) | russia | CC0 | see model card | https://github.com/OHF-Voice/voice-datasets |
+| saspeech (medium) | israel | see https://www.openslr.org/134, non-commercial only | see model card | SASPEECH, Sharoni et al. |
+| mykyta (high) | ukraine | Apache 2.0 | see model card | https://github.com/egorsmkv/ukrainian-tts-datasets |
 
-Model cards: https://huggingface.co/rhasspy/piper-voices/tree/97f2183611472245675bc257b5849a85ad0e853e/en/en_US (pinned revision).
+The china and israel voices must be replaced before the game is ever sold or carries paid items.
+
+Model cards: https://huggingface.co/rhasspy/piper-voices/tree/97f2183611472245675bc257b5849a85ad0e853e (pinned revision).
 Piper's own review of voices whose whole chain permits commercial use: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
 
-No credit is legally required. The Nabu Casa dataset asks politely to be cited, for example:
-"Radio voices made with Piper, using public domain LibriVox recordings and the CC0 Nabu Casa Voice Datasets."
+Credit is required for l2arctic and SASPEECH, as listed above.
