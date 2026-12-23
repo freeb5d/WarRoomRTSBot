@@ -183,7 +183,7 @@ def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
     ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(2.2, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * (K != TILE)[:, None]
     C = np.clip(C * (1 + .05 * wob(P, .35, 7))[:, None] * (1 - m) + lin(dust) * m, 0, 1); C = np.clip(C * (.34 + .72 * ao)[:, None], 0, 1)
     def seen(t): # a face with buried corners may still show its middle
-        for w in ((1, 1, 1), (4, 1, 1), (1, 4, 1), (1, 1, 4), (1, 4, 4), (4, 1, 4), (4, 4, 1)):
+        for w in [(i + .15, j + .15, 9.15 - i - j) for i in range(10) for j in range(10 - i)]:
             w = np.array(w) / sum(w); n = N[t].sum(0); n /= np.linalg.norm(n); p = Vector(w @ V[t] + n * .03)
             if any(tree.ray_cast(p, d, reach)[0] is None for d in (D * np.sign(D @ n)[:, None])[:24].tolist()): return True
         return False
