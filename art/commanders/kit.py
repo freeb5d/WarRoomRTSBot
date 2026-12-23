@@ -143,9 +143,9 @@ ER = .19
 
 def lids(F, u):
     """upper and lower eyelid edge height for u measured from the eye centre, + is outward"""
-    w = .172 * F['eye']; s = np.clip(u / w, -1, 1)
-    top = .078 * F['open'] * F['eye'] * (1 - np.abs(s + .12) ** 2.2 / 1.28) + F['tilt'] * s
-    bot = -.058 * F['low'] * F['eye'] * (1 - np.abs(s - .12) ** 2.2 / 1.28) + F['tilt'] * s
+    w = .178 * F['eye']; s = np.clip(u / w, -1, 1)
+    top = .098 * F['open'] * F['eye'] * (1 - np.abs(s + .12) ** 2.2 / 1.28) + F['tilt'] * s
+    bot = -.066 * F['low'] * F['eye'] * (1 - np.abs(s - .12) ** 2.2 / 1.28) + F['tilt'] * s
     return top, bot
 
 def ymouth(x): return .53 + .285 * np.sqrt(np.maximum(1 - (np.asarray(x) / .43) ** 2, .05))
@@ -159,11 +159,11 @@ def head_field(F, ears=True):
         d = su(d, ell(p, (0, .30, -.70), (.44, .42, .36)), .18)
         d = su(d, ell(p, (.27, .16, -.44), (.33, .44, .40)), .16)
         cz = -1.0 + F['chinz']; cy = .55 + F['chiny']
-        d = su(d, cap(p, (F['jw'], -.02, -.60 + F['jz']), (F['chin'], cy, cz + .02), .15, .14), .16)
+        d = su(d, cap(p, (F['jw'], -.02, -.60 + F['jz']), (F['chin'], cy, cz + .02), .15, .14), .26)
         d = su(d, ell(p, (0, cy + .05, cz), (.13 + F['chin'], .17, .15)), .12)
         d = su(d, ell(p, (.40, .37, -.23), (.23, .21 * F['cheek'], .17)), .2)
         if F['fat'] > 0: d = su(d, ell(p, (.33 + .03 * F['fat'], .27, -.62), (.20 + .06 * F['fat'], .32, .28)), .16)
-        if F['fat'] < 0: d = ss(d, ell(p, (.60, .42, -.55), (.16, .24, .20)), .22 * -F['fat'] + .01)
+        if F['fat'] < 0: d = ss(d, ell(p, (.60, .42, -.52), (.16, .34, .26)), .22 * -F['fat'] + .01)
         d = su(d, poly(p, [(0, .70, .19), (.26, .665, .235), (.50, .47, .19)], [  .07 * F['brow'], .095 * F['brow'], .07]), .13)
         d = ss(d, ell(p, (F['ex'] + .0, .84, -.01), (.20, .22, .125)), .12)
         # nose
@@ -197,7 +197,7 @@ def head_field(F, ears=True):
         # almond opening last so that lid edges stay crisp
         d = np.where(y > e[1], ss(d, np.maximum(np.maximum(z - top, bot - z), np.sqrt(((p - e) ** 2).sum(1)) - er - .08), .014), d)
         d = np.maximum(d, -(np.sqrt(((p - e) ** 2).sum(1)) - ER + .012))
-        d = ss(d, ell(p, (.062 * F['nw'], .90, -.432 + nz), (.034, .052, .030)), .02)
+        d = ss(d, ell(p, (.054 * F['nw'], .87, -.428 + nz), (.030, .046, .026)), .02)
         # neck
         nk = cap(p, (0, -.18, -.55), (0, -.36, -2.4), F['neck'], F['neck'] * 1.12)
         nk = su(nk, cap(p, (.42, -.25, -.45), (.10, .10, -1.95), .07, .09), .12)
@@ -247,7 +247,7 @@ def eyes(F, parent, look=(0, 0)):
     loc = np.stack([s * np.cos(Q), np.cos(ang), s * np.sin(Q)], -1) * ER * bulge[:, None]
     iris = lin(F['iris']); c = np.tile(lin('#e9e2da'), (len(loc), 1)); c = c * (1 - .25 * smooth(ri, 1, np.minimum(rr, 1)))[:, None]
     t = rr / ri; ray = 1 + .22 * np.sin(Q * 23 + 2 * np.sin(Q * 7)) * smooth(.4, .7, t)
-    ic = iris[None] * (np.interp(t, [.4, .6, .85, 1], [1.7, 1.45, .9, .25]) * ray)[:, None] * (1.25 - .55 * np.sin(Q))[:, None]
+    ic = (iris * .75 + iris.mean() * .25)[None] * (np.interp(t, [.4, .6, .85, 1], [1.7, 1.45, .9, .25]) * ray)[:, None] * (1.25 - .55 * np.sin(Q))[:, None]
     c = np.where((t < 1)[:, None], ic, c); c = np.where((t < .42)[:, None], .003, c)
     i, j = np.meshgrid(np.arange(n - 1), np.arange(n), indexing='ij'); a = i * n + j; b = i * n + (j + 1) % n
     fc = np.stack([a, b, b + n, a + n], -1).reshape(-1, 4)
@@ -257,7 +257,7 @@ def eyes(F, parent, look=(0, 0)):
         ctr = EC(F) * np.array([sx * F['wide'], 1, F['tall']])
         add_mesh('eye', loc @ R.T + ctr, fc, m, parent, c)
         # wet corner and lash line
-        w = .172 * F['eye']; u = np.linspace(-w * .97, w * 1.04, 24); top, bot = lids(F, u); R1 = ER + .034
+        w = .178 * F['eye']; u = np.linspace(-w * .97, w * 1.04, 24); top, bot = lids(F, u); R1 = ER + .034
         def arc(h, dy): return np.stack([sx * (F['ex'] + u) * F['wide'], .475 + np.sqrt(np.maximum(R1 ** 2 - u ** 2 - h ** 2, 0)) + dy, h * F['tall']], -1)
         prof = np.interp(np.linspace(0, 1, 24), [0, .25, .8, 1], [.004, .011, .016, .005]) * F.get('lash', 1)
         lm = bpy.data.materials.get('lash') or material('lash', '#120c0a', .6)

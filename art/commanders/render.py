@@ -2,9 +2,10 @@ import sys, time, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy
 from kit import *
-from people import PEOPLE
+from people import PEOPLE, POSE
+import gear, backdrop
 
-army, out = sys.argv[1:3]; mode = sys.argv[3] if len(sys.argv) > 3 else 'bare'
+army, out = sys.argv[1:3]; mode = sys.argv[3] if len(sys.argv) > 3 else 'final'
 os.makedirs(out, exist_ok=True); T0 = time.time()
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene; P = PEOPLE[army]; F = {**BASE, **P['face']}
@@ -28,7 +29,8 @@ def world(c, s=1):
 field = head_field(F); root = empty('head')
 skin = material('skin', vcol=True, rough=.48, sss=.25, bump=(38, .006), spec=.4)
 sculpt('head', field, (-1.05, -1.25, -2.3), (1.05, 1.25, 1.3), .0105 if mode != 'final' else .009, skin, root, lambda v: skin_color(F, v))
-eyes(F, root, P.get('look', (0, 0)))
+yaw, roll = POSE[army] if mode != 'bare' else (0, 0)
+eyes(F, root, (yaw * .8, 0))
 P['groom'](F, head_field(F, False), root)
 print('SCULPT_SECONDS', round(time.time() - T0, 1))
 
@@ -40,3 +42,18 @@ if mode == 'bare':
     for k in kids: k.hide_render = True
     world((.05, .055, .065)); light((-4, -5, 4), (0, 0, 0), 3, 700, (1, .95, .88)); light((6, -4, 1), (0, 0, 0), 5, 160, (.8, .9, 1)); light((2, 5, 4), (0, 0, 0), 3, 900)
     camera((0, -14, -.1), (0, 0, -.25), 105); render(1380, 580, army, 40)
+else:
+    accent = dict(iran='#3f9b4f', usa='#3f78c9', china='#d23b30', russia='#8b5fbf', israel='#2fb3c4', ukraine='#e8b820')[army]
+    gear.OUTFIT[army](F, head_field(F, False), root, accent); print('GEAR_SECONDS', round(time.time() - T0, 1))
+    root.rotation_euler = (0, roll, yaw)
+    png = os.path.abspath(f'{out}/bg.png'); getattr(backdrop, army)().save(png)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 8, -.5), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.scale = (5.6, 7.0, 1)
+    m = bpy.data.materials.new('bg'); m.use_nodes = True; n = m.node_tree; n.nodes.clear()
+    t = n.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(png); e = n.nodes.new('ShaderNodeEmission'); u = n.nodes.new('ShaderNodeOutputMaterial'); e.inputs[1].default_value = .8
+    n.links.new(t.outputs[0], e.inputs[0]); n.links.new(e.outputs[0], u.inputs[0]); o.data.materials.append(m); o.visible_diffuse = o.visible_glossy = False
+    a = lin(accent); rim = tuple(a / a.max() * .85 + .15 * a.max() * 0 + .04)
+    sx = 1 if yaw >= 0 else -1   # key light on the side the face turns to
+    world(tuple(np.array([.05, .055, .06]) + .04 * a), 1)
+    light((sx * 3.4, -5, 3.0), (0, 0, -.2), 2.2, 620, (1, .93, .84)); light((-sx * 3.5, -5.5, -.6), (0, 0, -.3), 4, 150, (.82, .9, 1)); light((0, -6, -2.5), (0, 0, 0), 3, 60)
+    light((-sx * 3.4, 2.6, 1.6), (0, 0, -.4), 1.6, 1100, rim); light((sx * 3.6, 3.2, .8), (0, 0, -.6), 1.6, 600, rim); light((0, 2.5, 4.5), (0, 0, .5), 2, 220)
+    camera((0, -16, -1.2), (0, 0, -.66), 86); render(640, 800, army, 96)
