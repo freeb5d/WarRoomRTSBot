@@ -4,7 +4,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from blocks import *
 out = sys.argv[1]; os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True)
-ROCKC, BRICKC, BRICKD, CREAM, STONEC, DARK, STEEL, TEAL, GREEN, GOLD, WOOD = '#8d7557', '#b0663f', '#8d4c30', '#d8c092', '#c2a87c', '#171412', '#5f6765', '#159a9c', '#2f8f45', '#c99a35', '#5b3d24'
+ROCKC, BRICKC, BRICKD, CREAM, STONEC, DARK, STEEL, TEAL, GREEN, GOLD, WOOD = '#8d7557', '#ad7049', '#8f5638', '#d8c092', '#c2a87c', '#171412', '#5f6765', '#159a9c', '#2f8f45', '#c99a35', '#5b3d24'
 
 from kit import ell as ss_ell
 A3 = lambda *v: np.array(v, F32)
@@ -18,18 +18,19 @@ def hill(p):
 def hillcol(V, g):
     t = smooth(-.2, .8, g[:, 1] + .3 * wob(V, .8))[:, None]; band = (.5 + .5 * np.sin(V[:, 1] * 3.3 + 2 * wob(V, .25)))[:, None]
     return (lin('#7d6249') * (1 - band) + lin('#96765a') * band) * (1 - t) + lin('#b59a70') * t
-rock(hill, (-12.6, -.4, -10.6), (12.6, 9.4, 3.6), .17, 7000, hillcol)
+rock(hill, (-12.6, -.4, -10.6), (12.6, 9.4, 3.6), .17, 4600, hillcol)
 for x, z, r, s in ((-11.0, 3.6, 1.1, 1), (-10.4, 5.0, .6, 2), (11.2, 4.0, .9, 3), (11.4, 9.0, .55, 5), (-11.3, 8.8, .7, 7)):
     c = np.array([x, r * .35, z], F32); rock(lambda p: ss_ell(p, c, (r, r * .75, r * .85)) - .22 * r * wob(p, 1.6 / r, s), c - 1.4 * r, c + 1.4 * r, r / 9, 150, hillcol)
 
 # ---------- terrace ----------
-box(24.2, .36, 9.6, '#c4ab7f', 0, 0, 5.4, PAVE, ch=.10); box(23.2, .30, 6, '#b89f76', 0, 0, -2, PAVE)
-for i in range(3): box(8.4 - i * .5, .12 * (3 - i), .42, STONEC, 0, 0, 10.35 + .42 * i - .3, STONE, ch=.03)
+box(24.2, .36, 9.0, '#c4ab7f', 0, 0, 5.1, PAVE, ch=.10); box(23.2, .30, 6, '#b89f76', 0, 0, -2, PAVE)
+for i in range(2): box(8.4 - i * .5, .24 - .12 * i, .42, STONEC, 0, 0, 9.82 + .42 * i, STONE, ch=.03)
 for s in (-1, 1):
-    for i in range(4): box(1.55, .34, .34, '#a88f66', s * (5.6 + i * 1.75), .3, 9.98, GRAIN, ch=.06)
+    for i in range(4): box(1.55, .34, .34, '#a88f66', s * (5.6 + i * 1.75), .3, 9.36, GRAIN, ch=.06)
 
 # ---------- the fort ----------
-box(13.6, 1.1, 7.4, STONEC, 0, .3, 1.7, STONE, ch=.10, top=(.985, .985)); box(13.0, 5.9, 6.8, BRICKC, 0, 1.4, 1.7, BRICK, ch=.05, top=(.965, .965))
+for s in (-1, 1): box(3.95, 1.1, 7.4, STONEC, s * 4.8, .3, 1.7, STONE, ch=.10); box(3.65, 5.9, 6.8, BRICKC, s * 4.65, 1.4, 1.7, BRICK, ch=.05) # the hall lies between the two halves
+box(5.8, 1.4, 6.7, BRICKC, 0, 5.9, 1.7, BRICK)
 box(13.0, .22, 6.8, CREAM, 0, 7.25, 1.7, GRAIN, ch=.05); box(13.4, .30, 7.2, CREAM, 0, 7.72, 1.7, GRAIN, ch=.06); box(12.7, .06, 6.5, '#9c8766', 0, 8.0, 1.7, PAVE, ch=.01)
 for i in range(26):
     x = -6.25 + i * .5
@@ -55,8 +56,6 @@ W, H, a, sp, ri, Z = 8.3, 9.2, 2.75, 2.7, 2.75, 6.55
 archwall(W, H, a, sp, ri, 1.7, CREAM, 0, .3, Z, GRAIN, sk=GRAIN)
 archwall(6.9, 7.0, a + .32, sp, ri + .32, .12, '#ffffff', 0, .3, Z + .09, TILE, soffit=CREAM)
 A_ = arch(a + .16, sp, ri + .16, 34); P = np.c_[A_[:, 0], A_[:, 1] + .3, np.full(len(A_), Z + .10)]; sweep(P, ring(.17, 8), TEAL, up=(0, 0, 1))
-tw = np.linspace(0, 1, 90); Q = np.stack([np.interp(tw, np.linspace(0, 1, len(P)), P[:, i]) for i in range(3)], 1); # a thin gold cord wound round the turquoise one
-sweep(Q + np.stack([.12 * np.cos(tw * 150), .12 * np.sin(tw * 150), .10 + .04 * np.sin(tw * 150)], 1), ring(.045, 4), GOLD)
 for s in (-1, 1):
     box(.24, 7.1, .26, TEAL, s * 3.58, .3, Z + .05, ch=.05); box(.32, 8.6, .34, CREAM, s * 4.02, .3, Z + .04, GRAIN, ch=.06)
     turn([(.0, 0), (.30, 0), (.30, .25), (.20, .38), (.17, .5), (.165, 7.4), (.22, 7.55), (.30, 7.7), (.30, 7.9), (0, 7.9)], '#d3b885', s * 4.34, .3, Z - .1, 12)
@@ -70,11 +69,11 @@ fl = np.asarray(Image.open('flags/ir.png').convert('RGB').resize((160, 120), Ima
 def flag(cx, cy, z, w, h):
     f = lambda x0, x1, y0, y1: (lambda u, v: np.stack([cx + (x0 + (x1 - x0) * u - .5) * w, cy + (y0 + (y1 - y0) * v - .5) * h, 0 * u + z], -1))
     for x0, x1, y0, y1 in ((0, 1, 0, 1 / 3), (0, 1, 2 / 3, 1), (0, .36, 1 / 3, 2 / 3), (.64, 1, 1 / 3, 2 / 3)): j, i = int((y0 + y1) * 60), int((x0 + x1) * 80); m = 10 if y1 < .5 else 110 if y0 > .5 else j; sheet(f(x0, x1, y0, y1), 2, 2, lin(fl[m, 8]))
-    p = sheet(f(.36, .64, 1 / 3, 2 / 3), 40, 34, '#ffffff'); ii = np.clip((np.linspace(.36, .64, 40) * 160).astype(int), 0, 159); jj = np.clip((np.linspace(1 / 3, 2 / 3, 34) * 120).astype(int), 0, 119); p[2][:] = lin(fl[np.ix_(jj, ii)].reshape(-1, 3))
+    p = sheet(f(.36, .64, 1 / 3, 2 / 3), 27, 23, '#ffffff'); ii = np.clip((np.linspace(.36, .64, 27) * 160).astype(int), 0, 159); jj = np.clip((np.linspace(1 / 3, 2 / 3, 23) * 120).astype(int), 0, 119); p[2][:] = lin(fl[np.ix_(jj, ii)].reshape(-1, 3))
 flag(0, 8.45, Z + .175, 2.4, 1.36)
 # inside: a lit hall behind the blast door
-box(5.6, .06, 3.4, '#8c7a5e', 0, .34, Z - 1.6, PAVE, ch=.01); box(5.5, 6, .1, '#2a2119', 0, .3, Z - 3.6); [box(.1, 6, 2.4, '#4a3b2b', s * 2.78, .3, Z - 2.6) for s in (-1, 1)]
-for i in range(3): box(.7, .08, .16, '#ffe2a0', -1.5 + i * 1.5, 4.4, Z - 2.7)
+box(5.6, .06, 7.6, '#a08c6c', 0, .34, Z - 3.6, PAVE, ch=.01); box(5.6, 5.6, .1, '#8a7558', 0, .3, -.6, STONE); [box(.08, 5.6, 5.6, '#a48c69', s * 2.80, .3, 2.2, STONE) for s in (-1, 1)]
+for i in range(3): box(.7, .08, .16, '#ffe2a0', -1.5 + i * 1.5, 4.6, Z - 2.7); box(.7, .08, .16, '#ffe2a0', -1.5 + i * 1.5, 4.6, Z - 5)
 crate(.7, .9, .4, Z - 2.9, .2); crate(.6, 1.6, .4, Z - 2.5, -.3)
 DZ = Z - 1.45
 for s, sh in ((-1, .95), (1, 1.9)):
@@ -136,9 +135,9 @@ with at(0, 8.2, -4.3):
 for i in range(3): box(1.6, .2 * (3 - i), .36, STONEC, 1.6, 8.04, -1.25 + .36 * i, STONE, ch=.02) # steps up to the post
 
 # ---------- yard ----------
-bags(-8.0, 9.2, -5.2, 9.5, 4, .34); bags(-8.0, 9.1, -8.2, 7.4, 4, .34); bags(5.2, 9.5, 8.0, 9.2, 4, .34); bags(8.0, 9.1, 8.2, 7.4, 4, .34)
+bags(-8.0, 8.7, -5.2, 8.9, 4, .34); bags(-8.0, 8.6, -8.1, 7.5, 4, .34); bags(5.2, 8.9, 8.0, 8.7, 4, .34); bags(8.0, 8.6, 8.1, 7.5, 4, .34)
 for s in (-1, 1): # machine gun behind the bags
-    with at(s * 6.6, .34, 8.6): [rod((0, 1.05, 0), (.45 * math.cos(i * 2.1 + .5), 0, .45 * math.sin(i * 2.1 + .5)), .035, '#333633', 5) for i in range(3)]; box(.16, .2, .7, '#2b2e2b', 0, 1.02, 0, ch=.02); rod((0, 1.14, .3), (0, 1.16, 1.25), .035, '#1f211f', 6); box(.3, .24, .18, '#565a33', .22, .98, 0, ch=.02); box(.8, .5, .04, '#5d6140', 0, 1.05, .32, ch=.01)
+    with at(s * 6.6, .34, 8.1): [rod((0, 1.05, 0), (.45 * math.cos(i * 2.1 + .5), 0, .45 * math.sin(i * 2.1 + .5)), .035, '#333633', 5) for i in range(3)]; box(.16, .2, .7, '#2b2e2b', 0, 1.02, 0, ch=.02); rod((0, 1.14, .3), (0, 1.16, 1.25), .035, '#1f211f', 6); box(.3, .24, .18, '#565a33', .22, .98, 0, ch=.02); box(.8, .5, .04, '#5d6140', 0, 1.05, .32, ch=.01)
 for i, (x, z) in enumerate(((10.9, 8.3), (11.5, 8.2), (11.2, 7.7), (10.4, 8.8), (11.0, 9.0))): barrel(x, .36, z, ('#2f6f73', '#2f6f73', '#a5522a', '#5d6140', '#2f6f73')[i])
 for x, y, z, r in ((-10.9, .36, 8.4, .1), (-10.8, 1.2, 8.35, .25), (-9.3, .36, 8.9, -.2), (-11.0, .36, 7.5, 1.5)): crate(.95, x, y, z, r)
 lamp(-4.9, .36, 8.2, 5.0, .5); lamp(4.9, .36, 8.2, 5.0, -.5); turn([(.35, 0), (.95, 0), (.95, .10), (.35, .10)], WOOD, 9.0, .9, 8.9, 16, rz=1.35); turn([(.40, 0), (.62, .02), (.62, .55), (.40, .57)], '#2b2b29', 9.0, .9, 8.9, 14, rz=1.35, ry=0)

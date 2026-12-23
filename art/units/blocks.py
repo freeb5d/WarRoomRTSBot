@@ -23,18 +23,19 @@ def emit(V, N, I, col, kind=0, var=.05):
 
 def box(w, h, d, col, x=0, y=0, z=0, k=0, ch=.05, top=(1, 1), ry=0, rx=0, cell=1.7, var=.05, off=(0, 0)):
     """bevelled block standing on y; top = scale of the upper end, off = shift of the upper end"""
-    H = np.array([w, h, d], float) / 2; ch = min(ch, H.min() * .6); S = [max(1, int(math.ceil(2 * a / cell))) for a in H]; V, N, I, ids = [], [], [], {}
+    H = np.array([w, h, d], float) / 2; ch = 0 if min(w, h, d) < .13 else ch; ch = min(ch, H.min() * .6); S = [max(1, int(math.ceil(2 * a / cell))) for a in H]; V, N, I, ids = [], [], [], {}
     for a in range(3):
         u, v = [i for i in range(3) if i != a]
         for s in (-1, 1):
             gu, gv = np.meshgrid(np.linspace(-1, 1, S[u] + 1) * (H[u] - ch), np.linspace(-1, 1, S[v] + 1) * (H[v] - ch), indexing='ij'); p = np.zeros(gu.shape + (3,)); p[..., u], p[..., v], p[..., a] = gu, gv, s * H[a]; n = np.zeros(3); n[a] = s
             id_ = np.arange(gu.size).reshape(gu.shape) + sum(map(len, V)); ids[a, s] = id_; V.append(p.reshape(-1, 3)); N.append(np.tile(n, (gu.size, 1))); q = id_[:-1, :-1].ravel(), id_[1:, :-1].ravel(), id_[1:, 1:].ravel(), id_[:-1, 1:].ravel(); I += [np.stack([q[0], q[1], q[2]], 1), np.stack([q[0], q[2], q[3]], 1)]
-    side = lambda a, s, b, t: ids[a, s][(-1 if t > 0 else 0), :] if b == min(i for i in range(3) if i != a) else ids[a, s][:, (-1 if t > 0 else 0)]
-    for a, b in ((0, 1), (0, 2), (1, 2)):
+    if ch:
+     side = lambda a, s, b, t: ids[a, s][(-1 if t > 0 else 0), :] if b == min(i for i in range(3) if i != a) else ids[a, s][:, (-1 if t > 0 else 0)]
+     for a, b in ((0, 1), (0, 2), (1, 2)):
         for s in (-1, 1):
             for t in (-1, 1): p, q = side(a, s, b, t), side(b, t, a, s); I += [np.stack([p[:-1], p[1:], q[1:]], 1), np.stack([p[:-1], q[1:], q[:-1]], 1)]
-    end = lambda s: 0 if s < 0 else -1
-    for s in (-1, 1):
+     end = lambda s: 0 if s < 0 else -1
+     for s in (-1, 1):
         for t in (-1, 1):
             for r in (-1, 1): I.append(np.array([[ids[0, s][end(t), end(r)], ids[1, t][end(s), end(r)], ids[2, r][end(s), end(t)]]]))
     V, N = np.concatenate(V), np.concatenate(N); V[:, 1] += h / 2; f = V[:, 1] / h
@@ -88,8 +89,8 @@ def archwall(w, h, a, spring, rise, d, col, x, y, z, k=0, soffit=None, n=22, sk=
     with at(x, y, z):
         emit(np.concatenate(V), np.concatenate(N), np.concatenate(I), col, k); t = np.gradient(A, axis=0); nn = np.stack([t[:, 1], -t[:, 0], 0 * t[:, 0]], 1); nn /= np.linalg.norm(nn, axis=1, keepdims=True); L = len(A); ds = np.linspace(0, -d, max(2, int(d / 1.2) + 2)); q = np.concatenate([np.arange(L - 1) + r * L for r in range(len(ds) - 1)])
         emit(np.concatenate([np.c_[A, np.full(L, s)] for s in ds]), np.tile(nn, (len(ds), 1)), np.concatenate([np.stack([q, q + 1, q + L + 1], 1), np.stack([q, q + L + 1, q + L], 1)]), soffit or col, sk or k)
-        if w / 2 > a + .02:
-            for s in (-1, 1): box(w / 2 - a, h, d, col, s * (w / 2 + a) / 2, 0, -d / 2, k, ch=.02, cell=1.4, var=0)
+        if w / 2 > a + .03:
+            for s in (-1, 1): box(w / 2 - a - .012, h, d - .004, col, s * (w / 2 + a + .012) / 2, 0, -d / 2, k, ch=.02, cell=1.4, var=0)
 def sheet(f, nu, nv, col, k=0, var=0):
     """free surface f(u, v) -> point, facing +z"""
     u, v = np.meshgrid(np.linspace(0, 1, nu), np.linspace(0, 1, nv)); P = f(u, v); du, dv = np.gradient(P, axis=1), np.gradient(P, axis=0); n = np.cross(du, dv); n /= np.linalg.norm(n, axis=2, keepdims=True); i = (np.arange(nv - 1)[:, None] * nu + np.arange(nu - 1)).ravel(); emit(P.reshape(-1, 3), n.reshape(-1, 3), np.concatenate([np.stack([i, i + 1, i + nu + 1], 1), np.stack([i, i + nu + 1, i + nu], 1)]), col, k, var); return parts[-1]
@@ -181,6 +182,7 @@ def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
         val[j] = 1 - hit / cs.sum()
     ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(2.2, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * (K != TILE)[:, None]
     C = np.clip(C * (1 + .05 * wob(P, .35, 7))[:, None] * (1 - m) + lin(dust) * m, 0, 1); C = np.clip(C * (.34 + .72 * ao)[:, None], 0, 1)
+    I = I[ao[I].max(1) > .03]; used, I = np.unique(I, return_inverse=True); I = I.reshape(-1, 3); V, N, C, K = V[used], N[used], C[used], K[used]; g = len(V)   # nobody sees what is buried
     assert g < 65536, g; lo, s = V.min(0), np.ptp(V, axis=0)
     with open(f'{out}/{name}.bin', 'wb') as fh:
         fh.write(np.array([g | 1 << 31, len(I)], np.uint32).tobytes()); fh.write(np.r_[lo, s].astype(F32).tobytes()); fh.write(np.round((V - lo) / s * 65535).astype(np.uint16).tobytes()); fh.write(I.astype(np.uint16).tobytes()); fh.write(np.round(N * 127).astype(np.int8).tobytes()); fh.write(np.round(C ** (1 / 2.2) * 255).astype(np.uint8).tobytes()); fh.write(K.astype(np.uint8).tobytes())
