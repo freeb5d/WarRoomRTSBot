@@ -23,7 +23,10 @@ try {
   await host.waitForFunction(() => document.querySelectorAll('#rows .ok').length === 2, null, { timeout: 60000 }); // both WebRTC links are up
   await host.click('#addai');
   await host.waitForFunction(() => document.querySelectorAll('#rows li').length === 4);
-  await host.click('.spot[aria-label="Free spot 1"]');
+  // Two quick taps: the first places the host, the second the computer player.
+  await host.click('.spot[aria-label="Free spot 1"]'); await host.click('.spot[aria-label="Free spot 2"]');
+  await host.waitForFunction(() => document.querySelectorAll('.spot.taken').length === 2);
+  assert.equal(await host.getAttribute('.spot:nth-child(2)', 'aria-label'), 'Spot of Computer');
   await host.click('#rows li:first-child .face'); await shot(host, 'armies'); await host.click('.card:nth-child(2)');
   await tall.click('.spot[aria-label="Free spot 3"]'); await wide.click('.spot[aria-label="Free spot 5"]');
   for (const p of [tall, wide]) { await p.waitForFunction(() => document.querySelector('.spot.me')); await p.click('#go'); await p.waitForFunction(() => document.querySelector('#go').textContent === 'Cancel ready'); }

@@ -14,7 +14,7 @@ const wanted = new URLSearchParams(location.search).get('room') || tg?.initDataU
 const room = /^[A-Z0-9]{8}$/.test(wanted) ? wanted : rand(8, 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789');
 const sess = rand(8, 'abcdefghijklmnopqrstuvwxyz234567');
 const net = createNet(), battle = createBattle($('field'));
-let state = null, after = 0, pending = {}, timer = 0, busy = false, inMatch = false, note = '', target = null, shownMap = null;
+let state = null, after = 0, pending = {}, flight = {}, timer = 0, busy = false, inMatch = false, note = '', target = null, shownMap = null;
 
 const SAY = {
   SPOT_TAKEN: 'That spot was just taken. Pick another one.', ROOM_FULL: 'The room is full.', STARTED: 'This match has already started. Ask for a new invite.',
@@ -36,17 +36,17 @@ async function poll() {
   if (busy) return;
   busy = true;
   const change = pending, batch = net.out.slice(0, 60);
-  pending = {};
+  pending = {}; flight = change;
   try {
     const res = await call({ room, sess, after, out: batch, ...change });
     net.out.splice(0, batch.length);
     for (const m of res.msgs) after = m.id;
-    state = res;
+    state = res; flight = {};
     if (res.denied) note = SAY[res.denied] ?? res.denied; else if (Object.keys(change).length) note = '';
     await net.update(res.me, others(), res.msgs);
     if (res.match && !inMatch) beginMatch(res.match);
   } catch (e) {
-    pending = { ...change, ...pending };
+    pending = { ...change, ...pending }; flight = {};
     note = SAY[e?.parameters?.code] ?? 'Connection lost. Trying again.';
   }
   busy = false;
@@ -55,8 +55,8 @@ async function poll() {
 }
 const others = () => state.players.map((p) => p.id).filter((id) => id !== state.me);
 const amHost = () => state.host === state.me;
-const mine = () => ({ ...state.players.find((p) => p.id === state.me), ...pending.slot });
-const rules = () => pending.settings ?? state.settings;
+const mine = () => ({ ...state.players.find((p) => p.id === state.me), ...flight.slot, ...pending.slot });
+const rules = () => pending.settings ?? flight.settings ?? state.settings;
 
 function setSlot(patch) {
   const { army, start, team, ready } = { ...mine(), ready: false, ...patch };
@@ -65,6 +65,14 @@ function setSlot(patch) {
 }
 function setRules(patch) { pending.settings = { ...rules(), ...patch }; render(); poll(); }
 const setAi = (i, patch) => setRules({ ai: rules().ai.map((a, k) => k === i ? { ...a, ...patch } : a) });
+
+/** Who the next tap on a free spot places: the host first, then each computer player in order. 'me' or a computer's index. */
+function nextToPlace() {
+  if (target !== null) return target;
+  if (!amHost() || mine().start < 0) return 'me';
+  const i = rules().ai.findIndex((a) => a.start < 0);
+  return i < 0 ? 'me' : i;
+}
 
 // ---- lobby
 const label = (army) => army ? FACTIONS[army].name : 'Random army';
@@ -85,6 +93,12 @@ const choice = (value, options, onchange, disabled, name) => {
   s.value = value;
   return s;
 };
+function showMap(canvas, id) {
+  drawPreview(canvas, id);
+  const img = new Image();
+  img.onload = () => { if (canvas.id !== 'mini' || shownMap === id) canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height); };
+  img.src = `maps/${id}.webp`;
+}
 let drawn = '';
 function render() {
   $('status').textContent = note;
@@ -97,28 +111,32 @@ function render() {
   if (!note) $('status').textContent = host ? SAY[block] ?? 'Everyone is ready.' : me.ready ? 'Waiting for the host to start.' : 'Pick an army and a spot, then press Ready.';
 
   const view = list.map((p) => ({ ...p, link: p.ai === undefined && p.id !== state.me ? net.status(p.id) : null }));
-  const key = JSON.stringify([view, s, state.host, target]);
+  const next = nextToPlace(), waiting = next !== 'me' || me.start < 0;
+  for (const p of view) if (p.link?.up) { const e = document.querySelector(`[data-ping="${p.id}"]`); if (e) e.textContent = `${p.link.ms ?? '…'} ms`; }
+  const key = JSON.stringify([view, s, state.host, next], (k, v) => k === 'ms' ? undefined : v); // pings alone must not redraw the rows
   if (key === drawn || document.activeElement?.matches('#rows select:focus')) return; // don't close an open menu
   drawn = key;
 
   $('rows').replaceChildren(...view.map((p) => {
     const self = p.id === state.me, ai = p.ai !== undefined, edit = self || (ai && host);
     const face = el('button', { className: 'face', disabled: !edit, ariaLabel: `Army: ${label(p.army)}`, onclick: () => pickArmy(p) }, picture(p.army));
-    const link = self ? 'You' : ai ? null : p.link.up ? el('span', { className: 'ok', textContent: `${p.link.ms ?? '…'} ms` }) : el('span', { className: p.link.failed ? 'bad' : '', textContent: p.link.failed ? 'No direct link, retrying' : 'Connecting' });
+    const ping = p.link?.up && el('span', { className: 'ok', textContent: `${p.link.ms ?? '…'} ms` });
+    if (ping) ping.dataset.ping = p.id;
+    const link = self ? 'You' : ai ? null : p.link.up ? ping : el('span', { className: p.link.failed ? 'bad' : '', textContent: p.link.failed ? 'No direct link, retrying' : 'Connecting' });
     const info = el('small', {}, label(p.army), link && ' · ', link, p.id === state.host ? ' · Host' : null);
     const team = choice(p.team, [[0, 'No team'], [1, 'Team 1'], [2, 'Team 2'], [3, 'Team 3']], (v) => self ? setSlot({ team: +v }) : setAi(p.ai, { team: +v }), !edit, `Team of ${p.name}`);
     const last = ai && host ? choice(p.level, [...AI_LEVELS.map((l) => [l, l[0].toUpperCase() + l.slice(1)]), ['remove', 'Remove']],
       (v) => { if (v === 'remove') { target = null; setRules({ ai: rules().ai.filter((_, k) => k !== p.ai) }); } else setAi(p.ai, { level: v }); }, false, 'Computer level') : el('span', { textContent: ai ? p.level : '' });
-    const li = el('li', { className: ai && target === p.ai ? 'target' : '' }, el('span', { className: 'lamp' + (p.ready || p.id === state.host ? ' on' : ''), title: p.ready ? 'Ready' : 'Not ready' }), face, el('div', { className: 'who' }, el('b', {}, avatar(p), p.name), info), team, last);
+    const li = el('li', { className: waiting && (self ? next === 'me' : ai && next === p.ai) ? 'target' : '' }, el('span', { className: 'lamp' + (p.ready || p.id === state.host ? ' on' : ''), title: p.ready ? 'Ready' : 'Not ready' }), face, el('div', { className: 'who' }, el('b', {}, avatar(p), p.name), info), team, last);
     if (p.army) li.style.setProperty('--army', FACTIONS[p.army].color);
     if (ai && host) li.querySelector('.who').onclick = () => { target = target === p.ai ? null : p.ai; render(); };
     return li;
   }));
 
   const map = MAPS.find((m) => m.id === s.map);
-  if (shownMap !== s.map) { shownMap = s.map; drawPreview($('mini'), s.map); battle.load(s.map, map.starts.map((_, i) => ({ army: ARMIES[i % 6], start: i }))); }
+  if (shownMap !== s.map) { shownMap = s.map; showMap($('mini'), s.map); battle.load(s.map, map.starts.map((_, i) => ({ army: ARMIES[i % 6], start: i }))); }
   $('mapname').textContent = `${map.name}, ${map.starts.length} players`;
-  $('hint').textContent = target !== null ? 'Tap a spot for the computer player.' : host && s.ai.length ? 'Tap a spot to take it. To place a computer player, tap its name first.' : 'Tap a spot to take it. Tap it again to go back to random.';
+  $('hint').textContent = !waiting ? 'Everyone is placed. Tap your number to free it.' : next === 'me' ? 'Tap a spot to choose where you start.' : `Now tap a spot for computer player ${state.players.length + next + 1}.`;
   $('spots').replaceChildren(...map.starts.map(([x, z], i) => {
     const row = view.findIndex((p) => p.start === i), p = view[row], own = p && (p.id === state.me || (p.ai !== undefined && host));
     const b = el('button', { className: 'spot' + (p ? ' taken' : '') + (p?.id === state.me ? ' me' : ''), textContent: p ? row + 1 : '', disabled: !!p && !own, ariaLabel: p ? `Spot of ${p.name}` : `Free spot ${i + 1}` });
@@ -126,7 +144,8 @@ function render() {
     b.style.setProperty('--army', p?.army ? FACTIONS[p.army].color : '#59604f');
     b.onclick = () => {
       if (p) return p.id === state.me ? setSlot({ start: -1 }) : setAi(p.ai, { start: -1 });
-      if (target !== null) { const t = target; target = null; setAi(t, { start: i }); } else setSlot({ start: i });
+      const who = nextToPlace(); target = null;
+      who === 'me' ? setSlot({ start: i }) : setAi(who, { start: i });
     };
     return b;
   }));
@@ -148,7 +167,7 @@ function pickArmy(p) {
 }
 $('changemap').onclick = () => {
   $('mapcards').replaceChildren(...MAPS.filter((m) => MAP_PLAYERS[m.id]).map((m) => {
-    const c = el('canvas', { width: 320, height: 320 }); drawPreview(c, m.id);
+    const c = el('canvas', { width: 320, height: 320 }); showMap(c, m.id);
     return el('button', { className: 'card', ariaPressed: String(m.id === rules().map), onclick: () => { $('maps').close(); setRules({ map: m.id, ai: rules().ai.map((a) => ({ ...a, start: -1 })) }); } },
       c, el('span', { textContent: m.name }), el('small', { textContent: `${m.starts.length} players` }));
   }));
