@@ -6,11 +6,13 @@ import { readFile } from 'node:fs/promises';
 import assert from 'node:assert';
 
 const d = new DatabaseSync(':memory:');
-d.exec(`CREATE TABLE peers (id TEXT PRIMARY KEY, room TEXT NOT NULL, name TEXT NOT NULL, seen INTEGER NOT NULL);
+d.exec(`CREATE TABLE rooms (id TEXT PRIMARY KEY, host TEXT NOT NULL, settings TEXT NOT NULL, match TEXT, seen INTEGER NOT NULL);
+CREATE TABLE peers (id TEXT PRIMARY KEY, room TEXT NOT NULL, name TEXT NOT NULL, joined INTEGER NOT NULL, seen INTEGER NOT NULL,
+  army TEXT, start INTEGER NOT NULL DEFAULT -1, team INTEGER NOT NULL DEFAULT 0, ready INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE signals (id INTEGER PRIMARY KEY AUTOINCREMENT, room TEXT NOT NULL, from_peer TEXT NOT NULL, to_peer TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL)`);
 globalThis.__sdk = {
   sql: (s, ...v) => ({ text: s.join('?'), v }),
-  db: { all: async (q) => d.prepare(q.text).all(...q.v), run: async (q) => d.prepare(q.text).run(...q.v) },
+  db: { all: async (q) => d.prepare(q.text).all(...q.v), get: async (q) => d.prepare(q.text).get(...q.v) ?? null, run: async (q) => d.prepare(q.text).run(...q.v) },
   EndpointError: class extends Error { constructor(m, p) { super(m); this.parameters = p; } },
 };
 registerHooks({
@@ -22,16 +24,35 @@ const as = (id, input) => sync(input, { initData: { user: { id, first_name: 'P' 
 
 if (process.argv.includes('--check')) {
   const room = 'TESTROOM', s = (n) => ('sess' + n).padEnd(8, 'x');
-  const a = await as(1, { room, sess: s(1) });
-  const b = await as(2, { room, sess: s(2), out: [{ to: a.me, data: 'hi' }, { to: '99-nobody', data: 'x' }] });
-  const got = await as(1, { room, sess: s(1) });
+  const go = (n, more) => as(n, { room, sess: s(n), ...more });
+  const slot = (more) => ({ slot: { army: null, start: -1, team: 0, ready: false, ...more } });
+  const a = await go(1), b = await go(2, { out: [{ to: a.me, data: 'hi' }, { to: '99-nobody', data: 'x' }] });
+  const got = await go(1);
   assert.deepEqual(got.msgs.map((m) => [m.from, m.data]), [[b.me, 'hi']]);
-  assert.equal((await as(1, { room, sess: s(1), after: got.msgs[0].id })).msgs.length, 0);
-  assert.equal((await as(3, { room, sess: s(3) })).msgs.length, 0); // others can't read it
-  for (const n of [4, 5, 6]) await as(n, { room, sess: s(n) });
-  await assert.rejects(as(7, { room, sess: s(7) }), /full/);
-  await as(6, { room, sess: s(6) }); // a member of a full room can still poll
-  await assert.rejects(as(1, { room: 'bad', sess: s(1) }), /Bad/);
+  assert.equal((await go(1, { after: got.msgs[0].id })).msgs.length, 0);
+  assert.equal((await go(3)).msgs.length, 0); // others can't read it
+  assert.equal(got.host, a.me);
+
+  assert.equal((await go(1, slot({ start: 2, army: 'iran' }))).denied, null);
+  assert.equal((await go(2, slot({ start: 2 }))).denied, 'SPOT_TAKEN');
+  const set = { map: 'dustline', cash: 20000, superweapons: false, ai: [{ level: 'hard', start: 4 }] };
+  assert.equal((await go(2, { settings: set })).settings.cash, 10000); // only the host may change rules
+  await go(2, slot({ ready: true }));
+  const h = await go(1, { settings: set });
+  assert.equal(h.settings.cash, 20000);
+  assert.ok(h.players.every((p) => !p.ready)); // new rules clear everyone's ready
+  assert.equal((await go(2, slot({ start: 4 }))).denied, 'SPOT_TAKEN'); // by the computer
+  await assert.rejects(go(1, { settings: { ...set, map: 'constructor' } }), /BAD/);
+  await go(4); await go(5);
+  await assert.rejects(go(7), /FULL/); // 5 people + 1 computer
+  assert.equal((await go(1, { start: true })).denied, 'NOT_READY');
+  for (const n of [2, 3, 4, 5]) await go(n, slot({ ready: true }));
+  const m = (await go(1, { start: true })).match;
+  assert.deepEqual(m.players.map((p) => p.start).sort(), [0, 1, 2, 3, 4, 5]);
+  assert.ok(m.players.every((p) => p.army));
+  assert.deepEqual((await go(3)).match, m); // every device gets the same match
+  await assert.rejects(go(8), /FULL|STARTED/);
+  await assert.rejects(as(1, { room: 'bad', sess: s(1) }), /BAD/);
   console.log('ok');
   process.exit();
 }

@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import { makeScene } from './scene.js';
 import { material, box } from './geo.js';
 import { FACTIONS, TYPES, buildUnit } from './units.js';
+import { BUILDINGS, buildBuilding } from './buildings.js';
 import { MAPS, buildMap, drawPreview } from './maps.js';
 
-window.SHOTS = [...Object.keys(FACTIONS).map((f) => 'units-' + f), ...TYPES.map((t) => 'type-' + t), ...MAPS.flatMap((m) => ['map-' + m.id, 'close-' + m.id, 'mini-' + m.id])];
+window.SHOTS = [...Object.keys(FACTIONS).map((f) => 'units-' + f), ...TYPES.map((t) => 'type-' + t), ...Object.keys(FACTIONS).map((f) => 'base-' + f), ...BUILDINGS.map((t) => 'building-' + t), ...MAPS.flatMap((m) => ['map-' + m.id, 'close-' + m.id, 'mini-' + m.id])];
 const shot = new URLSearchParams(location.search).get('shot') ?? SHOTS[0];
 const kind = shot.split('-')[0], id = shot.slice(kind.length + 1);
 const canvas = document.querySelector('canvas'), mat = material();
@@ -18,9 +19,10 @@ if (kind === 'mini') { canvas.width = canvas.height = 720; canvas.style.cssText 
 else {
   const { renderer, scene, camera, look } = makeScene(canvas);
   let info = '';
-  if (kind === 'units' || kind === 'type') {
-    const list = kind === 'units' ? TYPES.map((t) => [id, t]) : Object.keys(FACTIONS).map((f) => [f, id]);
-    const cols = Math.ceil(Math.sqrt(list.length * 1.6)), units = list.map(([f, t]) => ({ n: `${f}/${t}`, u: buildUnit(f, t) }));
+  if (['units', 'type', 'base', 'building'].includes(kind)) {
+    const build = kind === 'base' || kind === 'building' ? buildBuilding : buildUnit;
+    const list = kind === 'units' ? TYPES.map((t) => [id, t]) : kind === 'base' ? BUILDINGS.map((t) => [id, t]) : Object.keys(FACTIONS).map((f) => [f, id]);
+    const cols = Math.ceil(Math.sqrt(list.length * 1.6)), units = list.map(([f, t]) => ({ n: `${f}/${t}`, u: build(f, t) }));
     let x = 0, z = 0, rowDepth = 0, maxX = 0;
     units.forEach(({ n, u }, i) => {
       const r = Math.max(2, u.body.boundingSphere.radius);
