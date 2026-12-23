@@ -123,12 +123,23 @@ def comb(f, roots, direction, n, step, lift, radius, jitter=.15, clump=0):
     P = np.stack(P, 1); t = np.linspace(0, 1, n); r = radius * (np.minimum(1, .5 + 2 * t) * (1 - t ** 3) + .06)
     return [(q, r * s) for q, s in zip(P, rng.uniform(.7, 1.3, len(P)))]
 
+def curl(strands, amp, turns, grow=.35):
+    """wind each strand into a helix"""
+    out = []
+    for P, r in strands:
+        n = len(P) * 6; t = np.linspace(0, 1, n); q = np.stack([np.interp(t, np.linspace(0, 1, len(P)), P[:, i]) for i in range(3)], -1)
+        tan = np.gradient(q, axis=0); tan /= np.linalg.norm(tan, axis=1, keepdims=True) + 1e-6
+        a = np.cross(tan, [.3, .5, .8]); a /= np.linalg.norm(a, axis=1, keepdims=True) + 1e-6; b = np.cross(tan, a)
+        ph = rng.uniform(0, 6.3) + rng.choice([-1, 1]) * t * turns * 2 * np.pi * rng.uniform(.8, 1.2); k = amp * np.minimum(1, t / grow + .15)
+        out.append((q + a * (np.cos(ph) * k)[:, None] + b * (np.sin(ph) * k)[:, None], np.interp(t, np.linspace(0, 1, len(r)), r)))
+    return out
+
 # ---------- the head ----------
 BASE = dict(skull=1., wide=1., tall=1., jw=.5, jz=0., chin=.12, chinz=0., chiny=0., cheek=1., fat=0., brow=1., nw=1., nl=0., np=0., hump=0.,
-            nr=1., eye=1., ex=.31, tilt=.02, open=1., low=1., lu=1., ll=1., mw=1., mc=0., fold=.3, bags=.2, neck=.42, hood=0., ear=1.,
+            nr=1., eye=1., ex=.32, tilt=.02, open=1., low=1., lu=1., ll=1., mw=1., mc=0., fold=.3, bags=.2, neck=.42, hood=0., ear=1.,
             skin='#d9a27e', lip='#b5665a', iris='#5a4632', stubble=0., hair='#2a211c')
-EC = lambda F: np.array([F['ex'], .50, 0.], np.float32)
-ER = .168
+EC = lambda F: np.array([F['ex'], .475, 0.], np.float32)
+ER = .19
 
 def lids(F, u):
     """upper and lower eyelid edge height for u measured from the eye centre, + is outward"""
@@ -137,7 +148,7 @@ def lids(F, u):
     bot = -.058 * F['low'] * F['eye'] * (1 - np.abs(s - .12) ** 2.2 / 1.28) + F['tilt'] * s
     return top, bot
 
-def ymouth(x): return .55 + .285 * np.sqrt(np.maximum(1 - (np.asarray(x) / .40) ** 2, .05))
+def ymouth(x): return .53 + .285 * np.sqrt(np.maximum(1 - (np.asarray(x) / .43) ** 2, .05))
 
 def head_field(F, ears=True):
     e = EC(F); mz = -.63 + F['chinz'] * .3; nz = F['nl']
@@ -145,18 +156,19 @@ def head_field(F, ears=True):
         p = mirror(p0 / np.array([F['wide'], 1, F['tall']], np.float32)); a, y, z = p.T
         d = ell(p, (0, -.15, .33), (.76 * F['skull'], .93, .82))
         d = su(d, ell(p, (0, .08, -.2), (.60, .66, .74)), .22)
-        d = su(d, ell(p, (0, .34, -.72), (.40, .40, .34)), .18)
+        d = su(d, ell(p, (0, .30, -.70), (.44, .42, .36)), .18)
+        d = su(d, ell(p, (.27, .16, -.44), (.33, .44, .40)), .16)
         cz = -1.0 + F['chinz']; cy = .55 + F['chiny']
         d = su(d, cap(p, (F['jw'], -.02, -.60 + F['jz']), (F['chin'], cy, cz + .02), .15, .14), .16)
         d = su(d, ell(p, (0, cy + .05, cz), (.13 + F['chin'], .17, .15)), .12)
-        d = su(d, ell(p, (.42, .40, -.21), (.21, .19 * F['cheek'], .13)), .16)
-        if F['fat'] > 0: d = su(d, ell(p, (.40, .38, -.62), (.20, .26, .24 * F['fat'] + .02)), .16)
+        d = su(d, ell(p, (.40, .37, -.23), (.23, .21 * F['cheek'], .17)), .2)
+        if F['fat'] > 0: d = su(d, ell(p, (.33 + .03 * F['fat'], .27, -.62), (.20 + .06 * F['fat'], .32, .28)), .16)
         if F['fat'] < 0: d = ss(d, ell(p, (.60, .42, -.55), (.16, .24, .20)), .22 * -F['fat'] + .01)
-        d = su(d, poly(p, [(0, .70, .19), (.26, .665, .235), (.50, .47, .19)], [.075 * F['brow'], .10 * F['brow'], .07]), .13)
+        d = su(d, poly(p, [(0, .70, .19), (.26, .665, .235), (.50, .47, .19)], [  .07 * F['brow'], .095 * F['brow'], .07]), .13)
         d = ss(d, ell(p, (F['ex'] + .0, .84, -.01), (.20, .22, .125)), .12)
         # nose
-        ty = 1.0 + F['np']; tz = -.33 + nz
-        d = su(d, poly(p, [(0, .70, .12), (0, .80 + F['hump'], -.06 + nz * .3), (0, ty - .075, tz + .02)], [.062 * F['nr'], .068 * F['nr'], .088 * F['nr']]), .09)
+        ty = .95 + F['np']; tz = -.31 + nz
+        d = su(d, poly(p, [(0, .70, .12), (0, .775 + F['hump'], -.06 + nz * .3), (0, ty - .075, tz + .02)], [.05 * F['nr'], .058 * F['nr'], .085 * F['nr']]), .10)
         d = su(d, ell(p, (0, ty - .05, tz), (.088 * F['nr'], .085, .078)), .05)
         d = su(d, ell(p, (.118 * F['nw'], .83, -.365 + nz), (.066, .105, .070)), .045)
         d = su(d, ell(p, (0, .87, -.405 + nz), (.05, .11, .04)), .05)
@@ -170,8 +182,8 @@ def head_field(F, ears=True):
         if F['bags'] > 0:
             d = ss(d, poly(p, [(e[0] - .16, .70, -.09), (e[0] - .02, .72, -.155), (e[0] + .15, .63, -.12)], [.012, .02, .008]) - .01, .05 * F['bags'] + .001)
         # mouth
-        mw = .235 * F['mw']; xs = np.array([0, .05, .12, mw]); zc = np.array([0, .004, 0, .0]) + F['mc'] * (xs / mw) ** 2 * .06
-        d = su(d, ell(p, (0, .55, mz), (.36, .27, .25)), .12)
+        mw = .27 * F['mw']; xs = np.array([0, .05, .12, mw]); zc = np.array([0, .004, 0, .0]) + F['mc'] * (xs / mw) ** 2 * .06
+        d = su(d, ell(p, (0, .53, mz), (.40, .27, .27)), .16)
         ym = ymouth(xs)
         up = [(xs[i], ym[i] + (-.004, -.002, -.018, -.045)[i], mz + zc[i] + (.036, .044, .032, .004)[i]) for i in range(4)]
         lo = [(xs[i], ym[i] + (-.012, -.012, -.022, -.05)[i], mz + zc[i] - (.052, .050, .040, .008)[i]) for i in range(4)]
@@ -189,7 +201,7 @@ def head_field(F, ears=True):
         # neck
         nk = cap(p, (0, -.18, -.55), (0, -.36, -2.4), F['neck'], F['neck'] * 1.12)
         nk = su(nk, cap(p, (.42, -.25, -.45), (.10, .10, -1.95), .07, .09), .12)
-        if F['neck'] > .4: nk = su(nk, ell(p, (0, .22, -1.42), (.07, .09, .11)), .1)
+        if F['neck'] > .4: nk = su(nk, ell(p, (0, .16, -1.42), (.07, .09, .11)), .14)
         d = su(d, nk, .12)
         # ear
         if not ears: return d
@@ -211,16 +223,16 @@ def skin_color(F, v, seed=0):
     blob = lambda c0, r: np.clip(1 - ((p - np.array(c0)) ** 2 / np.array(r) ** 2).sum(1), 0, 1)
     red = tuple(np.clip(lin(F['skin']) * np.array([1.0, .62, .55]), 0, 1) ** (1 / 2.2))
     dark = tuple(np.clip(lin(F['skin']) * np.array([.55, .42, .42]), 0, 1) ** (1 / 2.2))
-    tint(blob((.42, .5, -.3), (.32, .5, .26)), red, .55); tint(blob((0, 1, -.33 + F['nl']), (.17, .3, .16)), red, .55)
+    tint(blob((.42, .5, -.3), (.34, .5, .24)), red, .28); tint(blob((0, 1, -.33 + F['nl']), (.17, .3, .16)), red, .35)
     tint(blob((.78, -.1, -.05), (.14, .4, .4)), red, .5); tint(blob((0, .75, -1.0 + F['chinz']), (.2, .3, .15)), red, .25)
     tint(blob((F['ex'], .7, -.01), (.24, .4, .15)), dark, .35 + .3 * F['bags'])
     c *= (1 + .05 * wob(p, 7, seed) + .03 * wob(p, 19, seed))[:, None]
-    tint(smooth(-.01, .04, scalp(F, v, F.get('line', HAIRLINE)) + .015 * wob(p, 25)) * (z > -.75), F['hair'], .92 * F.get('scalp', 1))
+    tint(smooth(-.01, .04, scalp(F, v, F.get('line', HAIRLINE)) + .015 * wob(p, 25)) * (z > -.75) * (1 - (a > .735 * F['skull']) * (z < .24) * (y > -.42) * (y < .12)), F['hair'], .92 * F.get('scalp', 1))
     # shadow of a shaved beard
     if F['stubble']:
         zb = np.interp(y, [-.2, .1, .35, .6, .8], [-.2, -.35, -.5, -.52, -.46]); m = smooth(0, .12, zb - z) * smooth(-1.45, -1.15, z) * smooth(-.2, -.05, y)
         tint(m * (.8 + .2 * wob(p, 60)), F['hair'], F['stubble'])
-    mz = -.63 + F['chinz'] * .3; mw = .235 * F['mw']; s = np.clip(a / mw, 0, 1.2); zz = z - mz - F['mc'] * s ** 2 * .06
+    mz = -.63 + F['chinz'] * .3; mw = .27 * F['mw']; s = np.clip(a / mw, 0, 1.2); zz = z - mz - F['mc'] * s ** 2 * .06
     top = (.080 + .012 * np.exp(-((a - .05) / .035) ** 2) - .008 * np.exp(-(a / .02) ** 2)) * F['lu'] ** .5 * np.maximum(1 - s ** 2.4, 0)
     bot = -.112 * F['ll'] ** .5 * np.maximum(1 - s ** 2.6, 0)
     m = smooth(-.012, .010, np.minimum(top - zz, zz - bot)) * (y > .5) * (a < mw)
@@ -246,7 +258,7 @@ def eyes(F, parent, look=(0, 0)):
         add_mesh('eye', loc @ R.T + ctr, fc, m, parent, c)
         # wet corner and lash line
         w = .172 * F['eye']; u = np.linspace(-w * .97, w * 1.04, 24); top, bot = lids(F, u); R1 = ER + .034
-        def arc(h, dy): return np.stack([sx * (F['ex'] + u) * F['wide'], .5 + np.sqrt(np.maximum(R1 ** 2 - u ** 2 - h ** 2, 0)) + dy, h * F['tall']], -1)
+        def arc(h, dy): return np.stack([sx * (F['ex'] + u) * F['wide'], .475 + np.sqrt(np.maximum(R1 ** 2 - u ** 2 - h ** 2, 0)) + dy, h * F['tall']], -1)
         prof = np.interp(np.linspace(0, 1, 24), [0, .25, .8, 1], [.004, .011, .016, .005]) * F.get('lash', 1)
         lm = bpy.data.materials.get('lash') or material('lash', '#120c0a', .6)
         tubes('lash', [(arc(top - .002, .004), prof)], [lm], parent)
