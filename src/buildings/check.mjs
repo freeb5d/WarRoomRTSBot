@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { FACTIONS } from '../units.js';
 import { BUILDINGS, buildBuilding } from '../buildings.js';
 const LIMIT = { superweapon: 3000, airfield: 3000, turret: 900, aadefence: 900 };
-const MAX = { hq: [25, 22], factory: [24, 21], airfield: [42, 26], barracks: [16, 15], turret: [8, 9], aadefence: [8, 8], superweapon: [29, 28], power: [20, 18], supply: [20, 18], radar: [16, 16] };
+const MAX = { hq: [25, 22], factory: [24, 21], airfield: [42, 26], barracks: [16, 15], turret: [8, 9], aadefence: [8, 8], superweapon: [28, 28], power: [20, 18], supply: [20, 18], radar: [16, 16] };
 let bad = 0;
 const fail = (m) => { bad++; console.error('FAIL', m); };
 for (const t of BUILDINGS) {

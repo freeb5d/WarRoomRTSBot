@@ -71,7 +71,7 @@ const shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString(
 /** Rain streaks and worn paint: thin darker strips hanging from the top edge (y) of a wall of colour c. */
 export const streaks = (n, w, x, y, z, c, face = 'z', seed = 1) => each(n, (i, o) => { const s = seed * 9 + i, h = .8 + rnd(s) * 2, at = (o + rnd(s + 40) * .7 - .35) * w / n; return Q(.25 + rnd(s + 7) * .55, h, shade(c, .66 + .14 * rnd(s + 3)), face.endsWith('x') ? x : x + at, y - h / 2, face.endsWith('x') ? z + at : z, face, 0, .03); });
 /** Oil and tyre stains on a yard of colour c. */
-export const stains = (n, w, d, x, y, z, c, seed = 1) => each(n, (i) => { const s = seed * 13 + i, r = .5 + rnd(s) * 1.1; return part(new THREE.CircleGeometry(r, 7).scale(1, .6 + rnd(s + 5) * .5, 1), shade(c, .6 + rnd(s + 8) * .15), [x + (rnd(s + 1) - .5) * w, y + .05 + i * .004, z + (rnd(s + 2) - .5) * d], [-PI / 2, 0, 0]); });
+export const stains = (n, w, d, x, y, z, c, seed = 1) => each(n, (i) => { const s = seed * 13 + i, r = .5 + rnd(s) * 1.1; return part(new THREE.CircleGeometry(r, 7).scale(1, .6 + rnd(s + 5) * .5, 1), shade(c, .6 + rnd(s + 8) * .15), [x + (rnd(s + 1) - .5) * w, y + .085 + i * .006, z + (rnd(s + 2) - .5) * d], [-PI / 2, 0, 0]); });
 
 // Props
 export const crates = (x, y, z, c = '#7a6340', s = 1) => [B(1.7 * s, 1.4 * s, 1.7 * s, c, x, y, z, .1), B(1.5 * s, 1.2 * s, 1.5 * s, c, x + 1.8 * s, y, z + .2, -.2), B(1.4 * s, 1.1 * s, 1.4 * s, c, x + .7 * s, y + 1.4 * s, z, .35)];
