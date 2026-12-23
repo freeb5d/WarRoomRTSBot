@@ -12,6 +12,7 @@ export const peers = table('peers', {
   id:     text('id').primaryKey(), // "<telegram user id>-<device session>"
   room:   text('room').notNull(),
   name:   text('name').notNull(),
+  photo:  text('photo'),           // Telegram profile picture, if the player's privacy allows it
   joined: integer('joined').notNull(),
   seen:   integer('seen').notNull(),
   army:   text('army'),                        // null = random

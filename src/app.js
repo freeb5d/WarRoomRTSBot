@@ -74,6 +74,12 @@ function picture(army) {
   img.onerror = () => img.replaceWith(label(army)[0]);
   return img;
 }
+function avatar(p) {
+  if (!p.photo) return null;
+  const img = el('img', { className: 'avatar', src: p.photo, alt: '', referrerPolicy: 'no-referrer' });
+  img.onerror = () => img.remove();
+  return img;
+}
 const choice = (value, options, onchange, disabled, name) => {
   const s = el('select', { disabled, ariaLabel: name, onchange: () => onchange(s.value) }, ...options.map(([v, t]) => el('option', { value: v, textContent: t })));
   s.value = value;
@@ -103,7 +109,7 @@ function render() {
     const team = choice(p.team, [[0, 'No team'], [1, 'Team 1'], [2, 'Team 2'], [3, 'Team 3']], (v) => self ? setSlot({ team: +v }) : setAi(p.ai, { team: +v }), !edit, `Team of ${p.name}`);
     const last = ai && host ? choice(p.level, [...AI_LEVELS.map((l) => [l, l[0].toUpperCase() + l.slice(1)]), ['remove', 'Remove']],
       (v) => { if (v === 'remove') { target = null; setRules({ ai: rules().ai.filter((_, k) => k !== p.ai) }); } else setAi(p.ai, { level: v }); }, false, 'Computer level') : el('span', { textContent: ai ? p.level : '' });
-    const li = el('li', { className: ai && target === p.ai ? 'target' : '' }, el('span', { className: 'lamp' + (p.ready || p.id === state.host ? ' on' : ''), title: p.ready ? 'Ready' : 'Not ready' }), face, el('div', { className: 'who' }, el('b', { textContent: p.name }), info), team, last);
+    const li = el('li', { className: ai && target === p.ai ? 'target' : '' }, el('span', { className: 'lamp' + (p.ready || p.id === state.host ? ' on' : ''), title: p.ready ? 'Ready' : 'Not ready' }), face, el('div', { className: 'who' }, el('b', {}, avatar(p), p.name), info), team, last);
     if (p.army) li.style.setProperty('--army', FACTIONS[p.army].color);
     if (ai && host) li.querySelector('.who').onclick = () => { target = target === p.ai ? null : p.ai; render(); };
     return li;
@@ -155,7 +161,7 @@ $('cash').onchange = () => setRules({ cash: +$('cash').value });
 $('super').onchange = () => setRules({ superweapons: $('super').checked });
 $('go').onclick = () => { if (amHost()) { pending.start = true; poll(); } else setSlot({ ready: !mine().ready }); };
 $('invite').onclick = async () => {
-  if (tg?.initData) return tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${BOT}?start=${room}`)}`);
+  if (tg?.initData) return tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(`https://t.me/${BOT}?startapp=${room}`)}`);
   await navigator.clipboard.writeText(`${location.origin}/?room=${room}`); note = 'Invite link copied.'; render();
 };
 

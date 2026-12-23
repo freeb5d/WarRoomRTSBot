@@ -7,7 +7,7 @@ import assert from 'node:assert';
 
 const d = new DatabaseSync(':memory:');
 d.exec(`CREATE TABLE rooms (id TEXT PRIMARY KEY, host TEXT NOT NULL, settings TEXT NOT NULL, match TEXT, seen INTEGER NOT NULL);
-CREATE TABLE peers (id TEXT PRIMARY KEY, room TEXT NOT NULL, name TEXT NOT NULL, joined INTEGER NOT NULL, seen INTEGER NOT NULL,
+CREATE TABLE peers (id TEXT PRIMARY KEY, room TEXT NOT NULL, name TEXT NOT NULL, photo TEXT, joined INTEGER NOT NULL, seen INTEGER NOT NULL,
   army TEXT, start INTEGER NOT NULL DEFAULT -1, team INTEGER NOT NULL DEFAULT 0, ready INTEGER NOT NULL DEFAULT 0);
 CREATE TABLE signals (id INTEGER PRIMARY KEY AUTOINCREMENT, room TEXT NOT NULL, from_peer TEXT NOT NULL, to_peer TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL)`);
 globalThis.__sdk = {
@@ -21,7 +21,7 @@ registerHooks({
 });
 const { default: sync } = await import('../tgcloud/endpoints/sync.js');
 const { MAP_PLAYERS } = await import('../tgcloud/lib/rules.js');
-const as = (id, input) => sync(input, { initData: { user: { id, first_name: 'P' + id } } });
+const as = (id, input) => sync(input, { initData: { user: { id, first_name: 'P' + id, last_name: 'Test', photo_url: id === 2 ? 'https://evil.example/x.svg' : 'https://t.me/i/userpic/320/a.svg' } } });
 
 if (process.argv.includes('--check')) {
   const room = 'TESTROOM', s = (n) => ('sess' + n).padEnd(8, 'x');
@@ -33,6 +33,7 @@ if (process.argv.includes('--check')) {
   assert.equal((await go(1, { after: got.msgs[0].id })).msgs.length, 0);
   assert.equal((await go(3)).msgs.length, 0); // others can't read it
   assert.equal(got.host, a.me);
+  assert.deepEqual(got.players.map((p) => [p.name, !!p.photo]).slice(0, 2), [['P1 Test', true], ['P2 Test', false]]);
 
   assert.equal((await go(1, slot({ start: 2, army: 'iran' }))).denied, null);
   assert.equal((await go(2, slot({ start: 2 }))).denied, 'SPOT_TAKEN');

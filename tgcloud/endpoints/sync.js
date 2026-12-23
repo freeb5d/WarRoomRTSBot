@@ -13,7 +13,7 @@ export default async function (input, ctx) {
   const user = ctx.initData.user;
   const me = `${user.id}-${sess}`; // user id is verified, so nobody can pose as someone else
   const now = Math.floor(Date.now() / 1000), since = now - ALIVE_SECONDS;
-  const alive = () => db.all(sql`SELECT id, name, army, start, team, ready FROM peers WHERE room = ${room} AND seen > ${since} ORDER BY joined, id`);
+  const alive = () => db.all(sql`SELECT id, name, photo, army, start, team, ready FROM peers WHERE room = ${room} AND seen > ${since} ORDER BY joined, id`);
   const getRoom = () => db.get(sql`SELECT host, settings, match FROM rooms WHERE id = ${room}`);
 
   let players = await alive();
@@ -25,9 +25,10 @@ export default async function (input, ctx) {
     if (players.length + s.ai.length >= MAX_PLAYERS) refuse('ROOM_FULL');
     if (r.match) refuse('STARTED');
   }
-  const name = String(user.first_name || 'Player').slice(0, 40);
-  await db.run(sql`INSERT INTO peers (id, room, name, joined, seen) VALUES (${me}, ${room}, ${name}, ${now}, ${now})
-    ON CONFLICT(id) DO UPDATE SET room = excluded.room, name = excluded.name, seen = excluded.seen`);
+  const name = [user.first_name, user.last_name].filter(Boolean).join(' ').slice(0, 40) || 'Player';
+  const photo = /^https:\/\/([\w-]+\.)*(t\.me|telegram\.org|telesco\.pe)\//.test(user.photo_url) ? user.photo_url : null;
+  await db.run(sql`INSERT INTO peers (id, room, name, photo, joined, seen) VALUES (${me}, ${room}, ${name}, ${photo}, ${now}, ${now})
+    ON CONFLICT(id) DO UPDATE SET room = excluded.room, name = excluded.name, photo = excluded.photo, seen = excluded.seen`);
 
   let denied = null;
   if (slot && !r.match) {
