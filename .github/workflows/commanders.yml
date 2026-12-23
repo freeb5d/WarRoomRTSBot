@@ -4,7 +4,7 @@ permissions: { contents: read }
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix: { army: [iran, usa, china, russia, israel, ukraine] }
@@ -29,7 +29,7 @@ jobs:
           pip install -q -r art/commanders/requirements.txt
           mkdir -p flags; for c in ir us cn ru il ua; do rsvg-convert -w 512 lib/flags/$c.svg -o flags/$c.png; done
           python - <<'P'
-          import bpy, os, zipfile
+          import bpy, os, sys, zipfile
           d = os.path.join(bpy.utils.user_resource('EXTENSIONS', path='user_default', create=True)); z = zipfile.ZipFile('lib/mpfb.zip')
           root = 'mpfb/' if any(n.startswith('mpfb/') for n in z.namelist()) else ''
           z.extractall(d if root else os.path.join(d, 'mpfb'))
@@ -37,7 +37,7 @@ jobs:
           from bl_ext.user_default.mpfb.services.locationservice import LocationService as L
           u = L.get_user_data(); print('DATA', u); os.makedirs(u, exist_ok=True)
           for p in ('makehuman_system_assets', 'hair01'): zipfile.ZipFile(f'lib/{p}.zip').extractall(u)
-          print(os.listdir(u)); bpy.ops.wm.save_userpref()
+          print(os.listdir(u)); bpy.ops.wm.save_userpref(); sys.stdout.flush(); os._exit(0)  # bpy hangs on a normal exit with this add-on
           P
       - run: python art/commanders/human.py ${{ matrix.army }} out 40
       - uses: actions/upload-artifact@v4

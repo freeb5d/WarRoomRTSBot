@@ -1,6 +1,8 @@
 """Portraits of six fictional generals on the free MakeHuman base (assets CC0), dressed and lit here.
 usage: human.py <army> <out> [samples]    expects MPFB installed, its data in place and flags/<cc>.png"""
-import sys, os, math, time
+import sys, os, math, time, traceback
+def leave(*e): e and traceback.print_exception(*e); sys.stdout.flush(); sys.stderr.flush(); os._exit(bool(e))  # bpy hangs on a normal exit with MPFB
+sys.excepthook = leave
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, bpy
 from mathutils import Vector, Matrix
@@ -207,3 +209,4 @@ light((sx * 3.6, -5, 3.2), (0, 0, -.2), 1.8, 560, (1, .94, .86)); light((-sx * 3
 c = bpy.data.cameras.new('c'); c.lens = 86; c.sensor_fit = 'VERTICAL'; c.sensor_height = 24; k = link('c', c); aim(k, (0, -16, -.4), (0, 0, -.82)); S.camera = k
 S.render.engine = 'CYCLES'; S.cycles.samples = samples; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.render.resolution_x, S.render.resolution_y = 640, 800
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.render.filepath = os.path.abspath(f'{out}/{army}.png'); T0 = time.time(); bpy.ops.render.render(write_still=True); print('RENDER_SECONDS', round(time.time() - T0, 1))
+leave()
