@@ -12,36 +12,33 @@ URL = f'https://huggingface.co/rhasspy/piper-voices/resolve/{REV}'
 CAST = {
     'iran':    ('fa/fa_IR/amir/medium', None, .95, 1.00, (300, 3600), 1.5, .010, 1100),
     'usa':     ('en/en_US/joe/medium', None, 1.0, .92, (380, 3600), 2.2, .014, 1450),
-    'china':   ('zh/zh_CN/chaowen/medium', None, .98, .96, (300, 3900), 1.4, .006, 1750),
+    'china':   ('en/en_US/l2arctic/medium', 'TXHC', .98, .96, (300, 3900), 1.4, .006, 1750),
     'russia':  ('ru/ru_RU/dmitri/medium', None, .90, 1.02, (260, 3200), 2.2, .016, 820),
     'israel':  ('he/he_IL/saspeech/medium', None, 1.0, .95, (360, 3700), 1.6, .008, 2050),
     'ukraine': ('uk/uk_UA/mykyta/high', None, 1.0, .97, (330, 3500), 1.7, .014, 1280),
 }
-# Chinese speech has too few English sounds in its voice model, so those lines use recorded Mandarin speakers of English.
-CHINA_EN = ('en/en_US/l2arctic/medium', 'TXHC')
-# The first select, move and attack line is in the army's own language, the rest is English with its accent.
+# China is a recorded Mandarin speaker of English: a Chinese voice model has too few English sounds for accent().
 LINES = {
-    'iran': dict(select=['بله قربان، گوش به فرمانیم.', 'We are listening, commander.', 'Ready for your order, sir.'],
-                 move=['چشم قربان، راه افتادیم.', 'We are moving, sir.', 'Going to the new position.'],
-                 attack=['آتش! حمله کنید!', 'Fire on the target!', 'Attack! Do not stop!'], alert=['Commander! They attack our base!']),
+    'iran': dict(select=['Yes sir. We are ready.', 'We are listening, commander.', 'Ready for your order, sir.'],
+                 move=['Yes sir, we go now.', 'We are moving, sir.', 'Going to the new position.'],
+                 attack=['Open fire! Attack!', 'Fire on the target!', 'Attack! Do not stop!'], alert=['Commander! They attack our base!']),
     'usa': dict(select=['Go ahead, command.', 'Team is up and ready.', 'What do you need, boss?'],
                 move=['Rolling out now.', 'Copy, changing position.', 'On our way, stay sharp.'],
                 attack=['Weapons free, light them up.', 'Putting rounds on target.', 'Hit them hard and keep moving.'], alert=['Heads up, our base is under attack!']),
-    'china': dict(select=['指挥官，请指示。', 'Your order, commander?', 'We are ready.'],
-                  move=['收到，正在前进。', 'Moving to the new position.', 'We go together.'],
-                  attack=['目标锁定，开火！', 'Fire on the target!', 'Begin the attack.'], alert=['Warning! Our base is under attack!']),
-    'russia': dict(select=['Слушаю, командир.', 'We are here, commander.', 'Tank is ready. Speak.'],
-                   move=['Есть, выдвигаемся.', 'We are moving, commander.', 'The road is ours.'],
-                   attack=['Огонь по цели!', 'Fire on the target!', 'Destroy that position.'], alert=['Commander! The enemy is in our base!']),
-    'israel': dict(select=['כן, המפקד.', 'Ready, commander.', 'What is the plan?'],
-                   move=['קיבלתי, אנחנו זזים.', 'We are on the way.', 'Moving quick and quiet.'],
-                   attack=['אש על המטרה!', 'Fire on the target!', 'We attack now.'], alert=['Commander! Our base is under attack!']),
-    'ukraine': dict(select=['Слухаю, командире.', 'We are with you, commander.', 'The team is ready.'],
-                    move=['Прийнято, рушаємо.', 'We are moving, commander.', 'Going to the new line.'],
-                    attack=['Вогонь по цілі!', 'Fire on the target!', 'Push them back!'], alert=['Commander! They attack our base!']),
+    'china': dict(select=['Commander, we are listening.', 'Your order, commander?', 'We are ready.'],
+                  move=['Understood. Moving forward.', 'Moving to the new position.', 'We go together.'],
+                  attack=['Target locked. Open fire!', 'Fire on the target!', 'Begin the attack.'], alert=['Warning! Our base is under attack!']),
+    'russia': dict(select=['I am listening, commander.', 'We are here, commander.', 'Tank is ready. Speak.'],
+                   move=['Yes sir, we go forward.', 'We are moving, commander.', 'The road is ours.'],
+                   attack=['Open fire! No mercy for their tanks!', 'Fire on the target!', 'Destroy that position.'], alert=['Commander! The enemy is in our base!']),
+    'israel': dict(select=['Yes, commander.', 'Ready, commander.', 'What is the plan?'],
+                   move=['Understood, we are moving.', 'We are on the way.', 'Moving quick and quiet.'],
+                   attack=['Target is in sight. Open fire!', 'Fire on the target!', 'We attack now.'], alert=['Commander! Our base is under attack!']),
+    'ukraine': dict(select=['Yes, commander, I hear you.', 'We are with you, commander.', 'The team is ready.'],
+                    move=['Understood, we go forward.', 'We are moving, commander.', 'Going to the new line.'],
+                    attack=['Target found. Open fire!', 'Fire on the target!', 'Push them back!'], alert=['Commander! They attack our base!']),
 }
-LANG = dict(iran='fa', usa='en', china='zh', russia='ru', israel='he', ukraine='uk')
-language = lambda army, kind, i: LANG[army] if army == 'usa' or (kind != 'alert' and i == 1) else 'en'
+LANG = dict(iran='fa', russia='ru', israel='he', ukraine='uk')  # armies whose native voice speaks English through accent()
 
 # ---- accent: English spoken only with the sounds the native voice was trained on
 SAMPLE = {
@@ -99,18 +96,17 @@ def make():
         for f in (base, base + '.json'): urlretrieve(f'{URL}/{path}/{f}', tmp / f)
         return PiperVoice.load(str(tmp / base))
     for army, (path, speaker, pitch, pace, *fx) in CAST.items():
-        own = voice(path); foreign = voice(CHINA_EN[0]) if army == 'china' else None
+        v = voice(path)
         for kind, lines in LINES[army].items():
             for i, text in enumerate(lines, 1):
-                lang, v = language(army, kind, i), own
                 cfg = SynthesisConfig(length_scale=pace * pitch, noise_scale=.5, noise_w_scale=.5)
-                if lang == 'en' and foreign: v = foreign; cfg.speaker_id = v.config.speaker_id_map[CHINA_EN[1]]
-                if lang == 'en' and army not in ('usa', 'china'):
+                if speaker: cfg.speaker_id = v.config.speaker_id_map[speaker]
+                if army in LANG:
                     ph = accent(v, LANG[army], text); print(army, text, '->', ''.join(ph)); x = v.phoneme_ids_to_audio(v.phonemes_to_ids(ph), cfg); x = x[0] if isinstance(x, tuple) else x; x = x / np.abs(x).max()
                 else: x = np.concatenate([c.audio_float_array for c in v.synthesize(text, cfg)])
                 sr = v.config.sample_rate
                 x = signal.resample(x, int(len(x) * SR / sr / pitch))  # small pitch and size shift makes a new character
                 loud = np.flatnonzero(np.abs(x) > .02 * np.abs(x).max())
                 x = np.pad(x[max(0, loud[0] - 600):loud[-1] + 2500], (0, 200))
-                out[f'voice-{army}-{kind}-{i}'] = (radio(x, *fx), text, lang)
+                out[f'voice-{army}-{kind}-{i}'] = (radio(x, *fx), text, 'en')
     return out

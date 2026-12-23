@@ -9,7 +9,6 @@ Radio voices were rendered with Piper on GitHub Actions and then pitch shifted a
 | Piper 1.9.2 (engine) | build tool only | GPL-3.0-or-later | | https://github.com/OHF-Voice/piper1-gpl |
 | amir (medium) | iran | CC0 | see model card | https://datacula.com/tts-databases |
 | joe (medium) | usa | CC0 | rdh (CC0) | https://github.com/OHF-Voice/voice-datasets |
-| chaowen (medium) | china, Mandarin lines | CC0 | see model card | https://github.com/OHF-Voice/voice-datasets |
 | l2arctic (medium), speaker TXHC | china, English lines | CC BY-NC 4.0, non-commercial only | hifi_tts_92 | L2-ARCTIC, Zhao et al., Interspeech 2018 |
 | dmitri (medium) | russia | CC0 | see model card | https://github.com/OHF-Voice/voice-datasets |
 | saspeech (medium) | israel | see https://www.openslr.org/134, non-commercial only | see model card | SASPEECH, Sharoni et al. |
