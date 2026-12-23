@@ -12,7 +12,6 @@ export const FACTIONS = {
   ukraine: { name: 'Ukraine', color: ARMIES.ukraine.c },
 };
 export const TYPES = ['tank', 'artillery', 'antiair', 'special', 'harvester', 'aircraft', 'drone', 'infantry', 'rocket'];
-const LIFT = 3; // review only, removed before hand-over
 /**
  * -> { body, turret?, turretPivot?: [x,y,z], muzzle?: [x,y,z], air?: true }
  * turret geometry is centred on its own pivot. muzzle is relative to the pivot when there is a turret; supply trucks have none.
@@ -20,7 +19,8 @@ const LIFT = 3; // review only, removed before hand-over
  */
 export function buildUnit(faction, type) {
   if (type === 'infantry' || type === 'rocket') return soldier(faction, type === 'rocket');
-  const u = type === 'aircraft' ? aircraft(faction) : type === 'drone' ? drone(faction) : type === 'special' && faction === 'usa' ? strikeJet() : null;
-  if (u) { if (LIFT) u.body.translate(0, LIFT, 0); return u; }
+  if (type === 'aircraft') return aircraft(faction);
+  if (type === 'drone') return drone(faction);
+  if (type === 'special' && faction === 'usa') return strikeJet();
   return vehicle(faction, type);
 }

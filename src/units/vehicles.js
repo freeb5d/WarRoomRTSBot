@@ -162,7 +162,7 @@ const ARTILLERY = {
   israel(a) {
     const h = spgHull(a, { W: 3.6, f: .2, top: 1.85, N: 3.7 }), e = .28, at = [0, .75, -1.3];
     return { body: [paintjob(h.skin, a), h.det, skirts(1.83, 1.12, .42, 5.6, -.3, a, 5)],
-      turret: [plan([[.35, 1.7], [.8, .5], [.8, -1.6]], 0, 1.15, a.base, undefined, { s: .7, dz: -.2 }), hatch(0, 1.13, -.7, a.dark), box(.5, .4, .4, a.dark, [0, 1.3, .1]), pane(.36, .24, GLASS, [0, 1.32, .32]), tilt(both((s) => merge([...pod(1, 1.15, 3.6, 2, 2, a, { r: .2 }).flat(), pane(1, .4, a.c, [s * .53, 0, 1.6], 'x', s), box(1.08, 1.23, .2, a.dark, [0, 0, 3.3])]).translate(s * 1.38, 0, 0)), e, at)], pivot: [0, 1.75, -1], muzzle: aim(e, 3.7, at) };
+      turret: [plan([[.35, 1.7], [.8, .5], [.8, -1.6]], 0, 1.15, a.base, undefined, { s: .7, dz: -.2 }), hatch(0, 1.13, -.7, a.dark), box(.5, .4, .4, a.dark, [0, 1.3, .1]), pane(.36, .24, GLASS, [0, 1.32, .32]), tilt(both((s) => merge([...pod(1, 1.15, 3.6, 2, 2, a, { r: .2 }).flat(), pane(1, .4, a.c, [s * .53, 0, 1.6], 'x', s), box(1.08, 1.23, .2, a.dark, [0, 0, 3.3])]).translate(s * 1.38, 0, 0)), e, at)], pivot: [0, 1.75, -1], muzzle: aim(e, 3.7, [1.38, at[1], at[2]]) };
   },
   ukraine(a) {
     const t = truck(a, { L: 8.8, axles: [3.1, 1.6, -2, -3.4] }), e = .45, at = [0, 1.15, .2];
