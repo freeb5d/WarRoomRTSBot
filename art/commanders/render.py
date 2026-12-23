@@ -27,7 +27,7 @@ def world(c, s=1):
     w = bpy.data.worlds.new('w'); w.use_nodes = True; S.world = w; w.node_tree.nodes['Background'].inputs[0].default_value = (*c, 1); w.node_tree.nodes['Background'].inputs[1].default_value = s
 
 field = head_field(F); root = empty('head')
-skin = material('skin', vcol=True, rough=.48, sss=.25, bump=(38, .006), spec=.4)
+skin = material('skin', vcol=True, rough=.52, sss=.25, bump=(60, .0025), spec=.35)
 sculpt('head', field, (-1.05, -1.25, -2.3), (1.05, 1.25, 1.3), .0105 if mode != 'final' else .009, skin, root, lambda v: skin_color(F, v))
 yaw, roll = POSE[army] if mode != 'bare' else (0, 0)
 eyes(F, root, (yaw * .8, 0))
@@ -45,7 +45,7 @@ if mode == 'bare':
 else:
     accent = dict(iran='#3f9b4f', usa='#3f78c9', china='#d23b30', russia='#8b5fbf', israel='#2fb3c4', ukraine='#e8b820')[army]
     gear.OUTFIT[army](F, head_field(F, False), root, accent); print('GEAR_SECONDS', round(time.time() - T0, 1))
-    root.rotation_euler = (0, roll, yaw)
+    root.rotation_euler = (0, roll, yaw); root.location.z = -.26
     png = os.path.abspath(f'{out}/bg.png'); getattr(backdrop, army)().save(png)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 8, -.5), rotation=(math.pi / 2, 0, 0)); o = bpy.context.object; o.scale = (5.6, 7.0, 1)
     m = bpy.data.materials.new('bg'); m.use_nodes = True; n = m.node_tree; n.nodes.clear()
@@ -56,4 +56,4 @@ else:
     world(tuple(np.array([.05, .055, .06]) + .04 * a), 1)
     light((sx * 3.4, -5, 3.0), (0, 0, -.2), 2.2, 620, (1, .93, .84)); light((-sx * 3.5, -5.5, -.6), (0, 0, -.3), 4, 150, (.82, .9, 1)); light((0, -6, -2.5), (0, 0, 0), 3, 60)
     light((-sx * 3.4, 2.6, 1.6), (0, 0, -.4), 1.6, 800, rim); light((sx * 3.6, 3.2, .8), (0, 0, -.6), 1.6, 380, rim); light((0, 2.5, 4.5), (0, 0, .5), 2, 220)
-    camera((0, -16, -1.2), (0, 0, -.66), 86); render(640, 800, army, 64)
+    camera((0, -16, -1.0), (0, 0, -.78), 88); render(640, 800, army, 64)

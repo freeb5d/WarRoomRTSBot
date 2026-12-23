@@ -144,8 +144,9 @@ ER = .19
 def lids(F, u):
     """upper and lower eyelid edge height for u measured from the eye centre, + is outward"""
     w = .178 * F['eye']; s = np.clip(u / w, -1, 1)
-    top = .098 * F['open'] * F['eye'] * (1 - np.abs(s + .12) ** 2.2 / 1.28) + F['tilt'] * s
-    bot = -.066 * F['low'] * F['eye'] * (1 - np.abs(s - .12) ** 2.2 / 1.28) + F['tilt'] * s
+    a = 1 - np.abs(s) ** 2.3; shut = .4 * np.maximum(np.abs(u) - w, 0)  # an almond that really closes at both corners
+    top = .092 * F['open'] * F['eye'] * a * (1 - .18 * s) + F['tilt'] * s - shut
+    bot = -.066 * F['low'] * F['eye'] * a * (1 + .18 * s) + F['tilt'] * s + shut
     return top, bot
 
 def ymouth(x): return .53 + .285 * np.sqrt(np.maximum(1 - (np.asarray(x) / .43) ** 2, .05))
@@ -193,7 +194,7 @@ def head_field(F, ears=True):
         d = ss(d, ell(p, (0, .885, mz + .135), (.018, .04, .05)), .05)
         d = ss(d, ell(p, (0, .87, mz - .165), (.15, .05, .035)), .09)
         if F['fold'] > 0:
-            d = ss(d, poly(p, [(.185 * F['nw'], .80, -.34 + nz), (.27, .76, -.48), (mw + .075, .69, mz - .02), (mw + .07, .66, mz - .14)], [.016, .02, .016, .006]), .07 * F['fold'] + .001)
+            d = ss(d, poly(p, [(.185 * F['nw'], .80, -.34 + nz), (.27, .76, -.48), (mw + .075, .69, mz - .02)], [.016, .02, .006]), .07 * F['fold'] + .001)
         # almond opening last so that lid edges stay crisp
         d = np.where(y > e[1], ss(d, np.maximum(np.maximum(z - top, bot - z), np.sqrt(((p - e) ** 2).sum(1)) - er - .08), .014), d)
         d = np.maximum(d, -(np.sqrt(((p - e) ** 2).sum(1)) - ER + .012))
@@ -257,7 +258,7 @@ def eyes(F, parent, look=(0, 0)):
         ctr = EC(F) * np.array([sx * F['wide'], 1, F['tall']])
         add_mesh('eye', loc @ R.T + ctr, fc, m, parent, c)
         # wet corner and lash line
-        w = .178 * F['eye']; u = np.linspace(-w * .97, w * 1.04, 24); top, bot = lids(F, u); R1 = ER + .034
+        w = .178 * F['eye']; u = np.linspace(-w * .93, w * .98, 24); top, bot = lids(F, u); R1 = ER + .034
         def arc(h, dy): return np.stack([sx * (F['ex'] + u) * F['wide'], .475 + np.sqrt(np.maximum(R1 ** 2 - u ** 2 - h ** 2, 0)) + dy, h * F['tall']], -1)
         prof = np.interp(np.linspace(0, 1, 24), [0, .25, .8, 1], [.004, .011, .016, .005]) * F.get('lash', 1)
         lm = bpy.data.materials.get('lash') or material('lash', '#120c0a', .6)

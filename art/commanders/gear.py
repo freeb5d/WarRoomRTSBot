@@ -156,8 +156,8 @@ def service_cap(root, F, c, A):
     rho = lambda p, k=1.: (np.sqrt((p[:, 0] / (rx * k)) ** 2 + ((p[:, 1] - cy) / (ry * k)) ** 2) - 1) * rx
     sculpt('capband', lambda p: np.maximum(rho(p), np.abs(p[:, 2] - z0 - .15) - .16), (-1.2, -1.5, .3), (1.2, 1.2, 1.1), .013, band, root)
     def crown(p):
-        h = np.clip((p[:, 2] - z0 - .28) / .34, 0, 1); lift = .13 * np.clip((p[:, 1] - cy) / ry, -1, 1)
-        return smax(np.maximum(rho(p, 1 + .20 * h ** 1.3), z0 + .27 - p[:, 2]), p[:, 2] - z0 - .56 - lift + .12 * rho(p), .08)
+        h = np.clip((p[:, 2] - z0 - .28) / .24, 0, 1); lift = .13 * np.clip((p[:, 1] - cy) / ry, -1, 1)
+        return smax(np.maximum(rho(p, 1 + .24 * h ** 1.2), z0 + .27 - p[:, 2]), p[:, 2] - z0 - .46 - lift + .12 * rho(p), .08)
     sculpt('capcrown', crown, (-1.5, -1.7, .7), (1.5, 1.5, 1.75), .015, cl, root)
     def visor(p):
         x, y, z = p[:, 0], p[:, 1] - cy, p[:, 2]; e = (np.sqrt((x / (rx * .90)) ** 2 + ((y - ry * .55) / (ry * .78)) ** 2) - 1) * .8; s = z - (z0 + .02 - .55 * (y - ry * .86) - .28 * x ** 2)
@@ -205,7 +205,7 @@ def dress(F, root, A, cc, c, shirt, w):
     for z in (-2.72, -2.98): c0 = front(j, np.array([.06]), np.array([z]))[0]; sculpt('button', lambda p: ell(p, c0, (.05, .035, .05)), c0 - .08, c0 + .08, .008, b)
     honours(j, cc, .84, -2.52); service_cap(root, F, c, A)
 def china(F, f, root, A): dress(F, root, '#a52a22', 'cn', '#4a5638', '#cfcaa6', 1.04)
-def russia(F, f, root, A): dress(F, root, '#8f2f2f', 'ru', '#36453b', '#c9cdb8', 1.08)
+def russia(F, f, root, A): dress(F, root, '#2f4d86', 'ru', '#3d4a44', '#c9cdb8', 1.08)
 def israel(F, f, root, A):
     j = jacket(folds(body(.93)), cloth('jacket', '#6f7048'), None, collar(.49, z1=-1.30, open=.6, flare=.18)); zipper(j, -1.9)
     honours(j, 'il'); headset(root, F, 1, '#2a2d2a', A, True, .07, top=1.10)
