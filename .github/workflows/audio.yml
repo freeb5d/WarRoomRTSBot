@@ -1,0 +1,26 @@
+name: audio
+on:
+  push: { branches: [audio], paths: ['art/audio/**'] }
+permissions: { contents: read }
+concurrency: { group: audio, cancel-in-progress: true }
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: art/audio/requirements.txt }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q -r art/audio/requirements.txt
+      - run: rm -rf public/audio && python art/audio/build.py public/audio report
+      - run: npm i --no-save --ignore-scripts playwright && npx playwright install --with-deps chromium webkit
+        if: always()
+      - run: node art/audio/check.mjs
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: audio, path: public/audio, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: report, path: report, retention-days: 3 }
