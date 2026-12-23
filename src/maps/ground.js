@@ -115,18 +115,20 @@ export function waterMesh(F) {
 /** All roads in one draped mesh: crisp edges, worn lanes, paint. */
 export function roadMesh(F) {
   const T = themeOf(F.def), M = new Mesh(); let lift = .13;
-  F.roads.forEach((r, ri) => {
+  // tracks first, asphalt over them
+  [...F.roads].sort((a, b) => (b.kind === 'dirt') - (a.kind === 'dirt')).forEach((r, ri) => {
     const paved = r.kind !== 'dirt', base = paved ? T.road : T.track, edge = mix(base, T.dirt, paved ? .55 : .8), worn = mix(base, paved ? [0, 0, 0] : T.dirt, paved ? .16 : .5);
     F.rots.forEach((_, k) => {
       const line = r.line.map((p) => F.rot(p, k)), w = r.w / 2, off = [-w - .9, -w, -w * .62, -w * .3, w * .3, w * .62, w, w + .9], cols = [T.dirt, edge, base, worn, worn, base, edge, T.dirt];
       let prev, run = 0; lift = .13 + ri * .03 + k * .004;
+      const joined = (v) => F.road[Math.round((v[2] + F.half) / F.cell) * F.V + Math.round((v[0] + F.half) / F.cell)] < -.3;
       line.forEach((p, i) => {
         const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
         const row = off.map((o, q) => { const jag = q === 0 || q === 7 ? (hash(i, q, ri) - .5) * 1 : 0, x = p[0] + nx * (o + jag), z = p[1] + nz * (o + jag); return [x, F.heightAt(x, z) + (q === 0 || q === 7 ? -.06 : lift), z]; });
-        const f = .9 + .2 * noise(p[0] * .2, p[1] * .2, 31), cc = cols.map((c) => c.map((v) => v * f));
+        const f = .9 + .2 * noise(p[0] * .2, p[1] * .2, 31), near = Math.min(...F.starts.map(([x, z]) => Math.hypot(p[0] - x, p[1] - z))), fade = 1 - smooth((near - 2) / 16), cc = cols.map((c) => mix(c, T.pad, fade * .9).map((v) => v * f));
         if (prev) {
-          for (let q = 0; q < 7; q++) M.quad(prev.row[q], prev.row[q + 1], row[q + 1], row[q], prev.cc[q], prev.cc[q + 1], cc[q + 1], cc[q]);
-          if (paved && r.w > 6 && (i & 1) && i > 1 && i < line.length - 2) {
+          for (let q = 0; q < 7; q++) if ((q && q < 6) || !(joined(row[q ? 7 : 0]) || joined(prev.row[q ? 7 : 0]))) M.quad(prev.row[q], prev.row[q + 1], row[q + 1], row[q], prev.cc[q], prev.cc[q + 1], cc[q + 1], cc[q]);
+          if (paved && r.w > 6 && (i & 1) && i > 1 && i < line.length - 2 && near > 18) {
             const at2 = (P, N1, s) => [P[0] + N1[0] * s, 0, P[1] + N1[1] * s], q = [at2(prev.p, prev.n, -.16), at2(p, [nx, nz], -.16), at2(p, [nx, nz], .16), at2(prev.p, prev.n, .16)];
             for (const v of q) v[1] = F.heightAt(v[0], v[2]) + lift + .05; M.quad(q[0], q[3], q[2], q[1], T.paint);
           }

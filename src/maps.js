@@ -42,7 +42,7 @@ function scatter(F, put) {
       if (type === 'floe') { if (wet[o] < -1.8 && y < F.level - 1) { put(type, m4(x, F.level + .03, z, R() * 360, .5 + R() * .7)); left--; } continue; }
       if (type === 'reeds') { if (y > F.level - .35 && y < F.level + .5 && wet[o] < 3 && noise(x * .08, z * .08, 5) > .5) { put(type, m4(x, y, z, R() * 360, .8 + R() * .6)); left--; } continue; }
       if (y < F.level + .8 || road[o] < 1.5 || solid[o] || soil[o] || noise(x * .06, z * .06, def.seed + type.length * 7) < .3 + R() * .35) continue;
-      if (F.starts.some(([a, b]) => (a - x) ** 2 + (b - z) ** 2 < 729)) continue;
+      if (F.starts.some(([a, b]) => (a - x) ** 2 + (b - z) ** 2 < 729) || F.res.some(([a, b]) => (a - x) ** 2 + (b - z) ** 2 < 64)) continue;
       // trees that do not block may only stand where nobody can drive
       if (free ? !small[type] : F.steep[j * N + i]) continue;
       put(type, m4(x, y - .05, z, R() * 360, .7 + R() * .7)); left--;
