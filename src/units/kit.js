@@ -84,7 +84,7 @@ export const pane = (w, h, color, [x, y, z], side = 'z', s = 1, lean = 0) => fac
   [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => side === 'z' ? [x + a * w / 2, y + b * h / 2, z - s * b * lean * h / 2] : [x - s * b * lean * h / 2, y + b * h / 2, z + a * w / 2]),
   color, side === 'z' ? [0, 0, s] : [s, 0, 0]);
 /** Pane on the slope between two profile points [z, y], for windscreens and glacis plates. */
-export function slope(p, q, w, color, inset = .12, off = .03) {
+export function slope(p, q, w, color, inset = .12, off = .055) {
   const dz = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dz, dy);
   let nz = dy / l, ny = -dz / l; if (ny < -1e-6 || (Math.abs(ny) < 1e-6 && nz < 0)) { nz = -nz; ny = -ny; }
   const at = (t) => [p[1] + dy * t + ny * off, p[0] + dz * t + nz * off], a = at(inset), b = at(1 - inset);

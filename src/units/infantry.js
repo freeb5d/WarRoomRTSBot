@@ -30,7 +30,7 @@ export function soldier(f, rocket) {
     !rocket && pane(.5, .22, a.dark, [0, 1.36, .36], 'z', 1, .05),
     box(.3, .34, .3, SKIN, [0, 2.16, .03]), HEAD[f](a), PACK[f](a),
     [1, -1].map((s, i) => { const elbow = [s * .56, rocket ? 1.5 : 1.4, .2], h = hand[i]; return [limb([s * .43, 1.82, 0], elbow, .25, .21, a.cloth, 4, [0, 0]), limb(elbow, h, .21, .19, a.cloth, 4, [0, 1])]; }),
-    both((s) => limb([s * .44, 1.74, 0], [s * .42, 1.95, 0], .3, .2, a.c, 4, [0, 1])),
+    both((s) => limb([s * .49, 1.7, .02], [s * .43, 1.96, 0], .34, .24, a.c, 4, [0, 1])),
   ];
   if (!rocket) {
     const y = 1.52, x = .12;

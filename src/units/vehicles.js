@@ -18,7 +18,7 @@ function tracks(x, w, L, h, n, a) {
   return both((s) => [
     prism([[-L / 2 + .8, 0], [L / 2 - 1, 0], [L / 2, h * .6], [L / 2 - .3, h], [-L / 2 + .3, h], [-L / 2, h * .55]], w, RUBBER, [s * x, 0, 0]),
     Array.from({ length: n }, (_, i) => { const z = -L / 2 + 1 + (L - 2.2) * i / (n - 1), X = s * (x + w / 2 + .03); return [roundel(h * .33, X, h * .36, z, a.hub), roundel(h * .12, X + s * .02, h * .36, z, a.dark, 4)]; }),
-    [-.18, .12, .42].map((t) => slope([L / 2 - 1 + .5 + t * .9, h * (.3 + t * .55)], [L / 2 - 1 + .62 + t * .9, h * (.3 + t * .55) + .09], w * .9, '#3a3a38', 0, .03).translate(s * x, 0, 0)),
+    [-.18, .12, .42].map((t) => slope([L / 2 - 1 + .5 + t * .9, h * (.3 + t * .55)], [L / 2 - 1 + .62 + t * .9, h * (.3 + t * .55) + .09], w * .96, '#5d5a50', 0, .04).translate(s * x, 0, 0)),
   ]);
 }
 const skirts = (x, y, h, L, z, a, segments = 0) => both((s) => [
@@ -76,7 +76,8 @@ const TANKS = {
     const e = [[.3, 2.5], [1.55, .1], [1.6, -1.7], [1.2, -2.05]];
     return { hull: { W: 3.8, f: -.1, nose: 1.15, top: 1.95, N: 3.8, R: 3.5 }, skirt: 5, pivot: -1, skin: [plan(e, 0, .9, a.base, undefined, { s: .66, dz: -.35 })],
       det: [cannon(4.7, .38, 1.7, .14, { brake: 0, sleeve: .35 }), hatch(.4, .88, -.75, a.dark, .4), box(.42, .34, .42, a.dark, [-.45, 1, -.2]), pane(.28, .18, GLASS, [-.45, 1.02, .02]), box(2.3, .42, .5, a.dark, [0, .35, -2.2]), Array.from({ length: 5 }, (_, i) => limb([-.9 + i * .45, .2, -2.42], [-.9 + i * .45, -.25, -2.42], .13, .16, STEEL, 3, [0, 0])),
-        both((s) => [lathe([[.26, .55], [.26, .85]], a.c, [s * 1.2, 0, -.9], 6), pane(1.2, .24, a.c, [s * 1.36, .4, -1], 'x', s, .55)])], tip: 6.45, y: .38 };
+        both((s) => [lathe([[.26, .55], [.26, .85]], a.c, [s * 1.2, 0, -.9], 6), pane(1.2, .24, a.c, [s * 1.36, .4, -1], 'x', s, .55)])], tip: 6.45, y: .38,
+      rear: both((s) => [.3, 1.45].map((z) => slope([z, 1.95 - (z + .1) * .205], [z + 1.05, 1.95 - (z + 1.15) * .205], .95, a.hub, .02).translate(s * 1.25, 0, 0))) };
   },
   ukraine: (a) => { // field modified: roof cage, logs, mixed boxes
     const e = [[.85, 1.55], [1.5, .6], [1.4, -1.3], [.95, -1.8]];
@@ -90,7 +91,7 @@ function tank(f) {
   return {
     body: finish([paintjob(h.skin, a), h.det, skirts(W / 2 + .03, 1.12, .42, 5.6, -.3, a, t.skirt), t.rear]),
     turret: finish([paintjob(t.skin, a, { n: 5, max: 70 }), t.det, lathe([[1.3, -.12], [1.3, .02]], a.dark, undefined, 10, undefined, [0, 0]),
-      both((s) => [0, 1].map((k) => limb([s * (.95 + k * .16), .5, .95 - k * .3], [s * (1.2 + k * .16), .72, 1.25 - k * .3], .17, .17, GUN, 4, [0, 1]))), f !== 'usa' && aerial(1, .7, -1.4, 1.5)], { ground: 0 }),
+      both((s) => [0, 1].map((k) => limb([s * (.8 + k * .14), .4, .55 - k * .32], [s * (1.2 + k * .16), .8, .95 - k * .32], .18, .18, GUN, 4, [0, 1]))), f !== 'usa' && aerial(1, .7, -1.4, 1.5)], { ground: 0 }),
     turretPivot: [0, top, t.pivot], muzzle: [0, t.y, t.tip],
   };
 }
@@ -113,10 +114,10 @@ function truck(a, { L = 7.6, W = 2.7, axles = [2.5, -1.3, -2.7], r = .62, kind =
     skin: [prism(P, W, a.base)],
     det: [
       box(W * .5, .35, L - .5, '#2b2c2b', [0, y - .1, -.1]), box(W * .98, .32, .35, a.dark, [0, y - .32, front + .02]),
-      slope(g0, g1, W * .86, GLASS, kind === 'slant' ? .38 : .12), slope(g0, g1, .1, a.base, .1, .05),
+      slope(g0, g1, W * .86, GLASS, kind === 'slant' ? .38 : .12), slope(g0, g1, .1, a.base, .1, .08),
       box(W * .5, .14, .7, a.dark, [0, Math.max(...P.map((p) => p[1])) + .05, front - len + .6]), both((s) => box(.12, .4, .22, GUN, [s * (W / 2 + .2), g1[1] - .45, g1[0] + .1])),
       pane(W * .5, .34, '#26282a', [0, y - .2 + c.grille, front + .03 - (c.p[0][0] ? .1 : 0)]),
-      both((s) => [pane(.8, .55, GLASS, [s * (W / 2 + .025), P[c.glass + 1][1] - .5, front - c.door - .1], 'x', s), pane(.06, 1.2, a.dark, [s * (W / 2 + .025), y + .55, front - c.door - .62], 'x', s),
+      both((s) => [pane(.8, .55, GLASS, [s * (W / 2 + .05), P[c.glass + 1][1] - .5, front - c.door - .1], 'x', s), pane(.06, 1.2, a.dark, [s * (W / 2 + .025), y + .55, front - c.door - .62], 'x', s),
         pane(.3, .2, LAMP, [s * (W / 2 - .3), y - .18, front + .21]), axles.map((z) => [wheel(r, .5, s * (W / 2 - .18), r, z, a.hub)])]),
     ],
   };
@@ -216,7 +217,7 @@ const CARGO = {
   usa: (a, t, z, l) => [box(2.6, 2, l - .1, '#a7adb0', [0, t.bed + 1.15, z]), Array.from({ length: 6 }, (_, i) => box(2.72, 2.02, .14, a.dark, [0, t.bed + 1.15, z - l / 2 + .2 + i * (l - .4) / 5])), both((s) => pane(l * .7, .3, a.c, [s * 1.375, t.bed + 1.6, z], 'x', s)), pad(1.2, 1.2, a.c, [0, t.bed + 2.19, z])],
   china: (a, t, z, l) => [loft4(2.3, l - .8, t.bed + .1, 3.1, l + .1, t.bed + 1.5, z, a.base), [-.3, 0, .3].map((k) => box(3.05, 1.2, .16, a.dark, [0, t.bed + .9, z + k * l])), wedge(2.7, .55, l - .4, 1.1, l - 2, '#a8843f', [0, t.bed + 1.7, z]), box(3.2, .16, .16, a.c, [0, t.bed + 1.5, z + l / 2]), box(3.2, .16, .16, a.c, [0, t.bed + 1.5, z - l / 2])],
   russia: (a, t, z, l) => [hull([[z - l / 2, 0, 1.9, 1.5], [z - l / 2 + .3, 0, 2.6, 2], [z + l / 2 - .3, 0, 2.6, 2], [z + l / 2, 0, 1.9, 1.5]], a.base, 10, [0, t.bed + 1.1, 0]), hull([[z - .25, 0, 2.66, 2.06], [z + .25, 0, 2.66, 2.06]], a.c, 10, [0, t.bed + 1.1, 0], undefined, [0, 0]), [-1.1, 1.1].map((k) => lathe([[.4, 0], [.36, .22]], a.dark, [0, t.bed + 2.05, z + k], 8)), box(.9, .06, l - .5, STEEL, [0, t.bed + 2.12, z]), both((s) => box(.3, .4, l - .3, a.dark, [s * 1.15, t.bed + .25, z]))],
-  israel: (a, t, z, l) => [[-1, 1].map((k) => [plan([[.95, l / 4 - .1], [1.3, l / 4 - .4], [1.3, -l / 4 + .1]], t.bed + .1, t.bed + 1.6, a.base, [0, 0, z + k * l / 4], { s: .88 }), pad(1.6, l / 2 - .9, a.dark, [0, t.bed + 1.63, z + k * l / 4]), both((s) => pane(.9, .35, a.c, [s * 1.27, t.bed + .75, z + k * l / 4], 'x', s, .1))]), limb([-1, t.bed, z + l / 2 + .1], [-1, t.bed + 2.3, z + l / 2 + .1], .3, .25, STEEL, 4), limb([-1, t.bed + 2.2, z + l / 2 + .1], [.7, t.bed + 2.7, z - .6], .24, .16, STEEL, 4), limb([.7, t.bed + 2.7, z - .6], [.7, t.bed + 2.05, z - .6], .06, .06, GUN, 3)],
+  israel: (a, t, z, l) => [[-1, 1].map((k) => [plan([[.95, l / 4 - .1], [1.3, l / 4 - .4], [1.3, -l / 4 + .1]], t.bed + .1, t.bed + 1.6, a.base, [0, 0, z + k * l / 4], { s: .88 }), [-.5, 0, .5].map((d) => box(1.75, .1, .22, a.dark, [0, t.bed + 1.62, z + k * l / 4 + d * l / 4 + .02])), both((s) => pane(.9, .35, a.c, [s * 1.27, t.bed + .75, z + k * l / 4], 'x', s, .1))]), limb([-1, t.bed, z + l / 2 + .1], [-1, t.bed + 2.3, z + l / 2 + .1], .3, .25, STEEL, 4), limb([-1, t.bed + 2.2, z + l / 2 + .1], [.7, t.bed + 2.7, z - .6], .24, .16, STEEL, 4), limb([.7, t.bed + 2.7, z - .6], [.7, t.bed + 2.05, z - .6], .06, .06, GUN, 3)],
   ukraine: (a, t, z, l) => [both((s) => [box(.12, .8, l, a.base, [s * 1.3, t.bed + .5, z]), pane(l, .16, a.c, [s * 1.38, t.bed + .75, z], 'x', s)]), box(2.6, .8, .12, a.base, [0, t.bed + .5, z - l / 2]), box(1.2, 1.1, 1.3, '#8a7142', [-.6, t.bed + .65, z + 1]), box(1.1, .8, 1.1, '#6f6a3c', [.65, t.bed + .5, z + 1.1]), box(1.1, .5, .9, '#9a8456', [.6, t.bed + 1.15, z + 1.1], [0, .3, 0]), [0, 1, 2].map((i) => wedge(1.15, .42, .7, .8, .5, '#b8a47a', [(i - 1) * .75, t.bed + .4 + (i === 1 ? .35 : 0), z - .5], [0, i * .4, 0])), [0, 1].map((i) => lathe([[.4, 0], [.4, 1.05]], i ? '#4c5f70' : '#6b4636', [i ? .55 : -.55, t.bed + .1, z - 1.6], 8))],
 };
 const loft4 = (w0, d0, y0, w1, d1, y1, z, color) => wedge(w0, y1 - y0, d0, w1, d1, color, [0, (y0 + y1) / 2, z]);
@@ -249,7 +250,7 @@ const SPECIAL = {
   israel(a) { // interceptor battery: steep twelve-cell launcher
     const t = truck(a, { L: 9.4, W: 2.9, axles: [3.4, 1.9, -1.8, -3.3] }), e = 1, at = [0, .45, -1.1];
     return { body: [paintjob(t.skin, a, { n: 3 }), t.det, deck(t, a, 2.9), box(2.6, 1.3, 1.2, a.base, [0, t.bed + .7, t.back - .75]), box(1.9, 1.3, .2, a.dark, [0, t.bed + 2, t.back - .8], [-.35, 0, 0]), pane(1.7, 1.1, '#d7d6c8', [0, t.bed + 2.03, t.back - .66], 'z', 1, .36), both((s) => [box(.4, .9, .4, STEEL, [s * 1.4, .55, -4.5]), box(.7, .12, .7, STEEL, [s * 1.4, .08, -4.5])]), mount(t, -2.6, a, 1)],
-      turret: [box(2.4, .4, 2.6, a.dark, [0, .2, -.3]), both((s) => limb([s * .85, .3, .8], [s * .85, 2, .25], .24, .18, STEEL, 4)), tilt([pod(2.9, 2.1, 3.9, 4, 3, a, { r: .27, color: '#aaa68c' }), [.15, 1.9, 3.6].map((z) => box(3.04, 2.24, .22, a.dark, [0, 0, z])), both((s) => pane(1.2, .7, a.c, [s * 1.48, .1, 2.75], 'x', s)), pane(2.4, .1, a.dark, [0, 0, 3.95])], e, [0, 1.2, -1.1])], pivot: [0, t.bed + .3, -2.4], muzzle: aim(e, 4, [0, 1.2, -1.1]) };
+      turret: [box(2.4, .4, 2.6, a.dark, [0, .2, -.3]), both((s) => limb([s * .85, .3, .8], [s * .85, 2, .25], .24, .18, STEEL, 4)), tilt([pod(2.9, 2.1, 3.9, 4, 3, a, { r: .27, color: '#aaa68c' }), [.15, 1.9, 3.6].map((z) => box(3.04, 2.24, .22, a.dark, [0, 0, z])), both((s) => pane(1.2, .7, a.c, [s * 1.48, .1, 2.75], 'x', s))], e, [0, 1.2, -1.1])], pivot: [0, t.bed + .3, -2.4], muzzle: aim(e, 4, [0, 1.2, -1.1]) };
   },
   ukraine(a) { // fast buggy with a rack of FPV drones
     const P = [[2.7, .75], [2.6, 1.15], [1.2, 1.4], [.5, 2.15], [-.5, 2.15], [-.6, 1.25], [-2.7, 1.25], [-2.7, .7]], W = 2.1;
