@@ -206,7 +206,7 @@ def lobby():
 def _sting(d, f):
     L = Loop(d + 4)
     f(L)
-    x = L.reverb(2., .3).x[:int(d * SR)]
+    x = L.reverb(2., .3)[:int(d * SR)]
     return x * np.minimum(1, (d - T(d)) / 1.2)
 
 

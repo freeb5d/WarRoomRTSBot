@@ -48,8 +48,7 @@ class Loop:
             s, i = s[k:], 0
 
     def reverb(self, seconds=2.2, wet=.25, hi=5000):
-        self.x = self.x + wet * circ(self.x, ir(seconds, hi))
-        return self
+        return self.x + wet * circ(self.x, ir(seconds, hi))
 
 
 def ir(seconds, hi=5000):
