@@ -109,7 +109,7 @@ def main():
         x = make()
         if loop and js.get(name) != len(x) / SR: bad.append(f'{name}: loop length differs from audio.js')
         master(name, x, target, integrated, loop, sr, kbps); rows[name] = measure(name, integrated); print(name, rows[name], flush=True)
-    for a, f in music.LOOPS.items(): job(f'music-{a}', f, -17, True, True, 44100, 96)
+    for a, f in music.LOOPS.items(): job(f'music-{a}', f, -17, True, True, 44100, 128 if a == 'israel' else 112)
     for a, f in music.STINGS.items(): job(a, lambda: f().mean(1), TARGET[a], kbps=96)
     for n, f in sfx.LOOPS.items(): job(n, f, TARGET[n], loop=True)
     for n, f in {**sfx.ONE, **real.ONE}.items(): job(n, f, TARGET[re.sub(r'-\d$', '', n)])
@@ -122,7 +122,7 @@ def main():
         need(r['peak'] <= -.9, f'{n}: peak {r["peak"]}'); need(r['peak'] > -26, f'{n}: too quiet')
         want = -17 if n.startswith('music') else TARGET[re.sub(r'-\d$', '', n)]
         need(abs(r['loud'] - want) < 1.5, f'{n}: loudness {r["loud"]} wanted {want}')
-        if n.startswith('music'): need(r['kb'] <= 900, f'{n}: size'); need(r['quietest'] > -20, f'{n}: silent gap')
+        if n.startswith('music'): need(r['kb'] <= 1150, f'{n}: size'); need(r['quietest'] > -20, f'{n}: silent gap')
         if n.startswith('rifle'): need(r['centroid'] > 1300 and r['t20'] < .4, f'{n}: not a crack')
         if n.startswith('cannon'): need(r['low'] > .3 and r['mid'] > .08 and .1 < r['t20'] < 1.2, f'{n}: no thump')
     for a, bar in BAR.items():

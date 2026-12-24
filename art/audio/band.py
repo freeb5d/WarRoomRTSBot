@@ -1,5 +1,5 @@
 """An orchestra of recorded instruments (VSCO 2 CE and VCSL, both CC0), a stereo stage that loops without a seam, and a concert hall."""
-import re, os, urllib.request, urllib.parse
+import time, re, os, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
@@ -15,10 +15,11 @@ rng = np.random.default_rng(11); midi = lambda f: 69 + 12 * np.log2(f / 440)
 def fetch(lib, path):
     p = STORE / re.sub(r'[^\w.#-]', '_', path)
     if not p.exists():
-        for k in range(4):
+        for k in range(8):
             try: b = urllib.request.urlopen(BASE[lib] + urllib.parse.quote(path), timeout=90).read(); break
             except Exception:
-                if k == 3: raise
+                if k == 7: raise
+                time.sleep(2 ** k + rng.random())  # the store limits how fast we may ask
         t = p.with_suffix('.part'); t.write_bytes(b); t.rename(p)
     return p
 
