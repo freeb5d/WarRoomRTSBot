@@ -7,7 +7,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { army: [iran, usa, china, russia, israel, ukraine], types: ['tank artillery', 'antiair special', 'harvester dozer'] } }
+    strategy: { fail-fast: false, matrix: { army: [iran, usa, china, russia, israel, ukraine], types: ['aircraft helicopter special', 'drone hunter heavydrone harvester supply'] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
