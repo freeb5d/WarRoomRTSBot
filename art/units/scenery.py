@@ -80,24 +80,28 @@ def wheat(): crop(['#dcb455', '#cca043', '#e6c56c'], .95, .25, 15)
 def greens(): crop(['#5f8f3c', '#4d7c34', '#78a548'], .5, .42, 11)
 
 # ---------- rock: pale, the map gives it its colour ----------
-def stony(f, lo, hi, tris, vox, band=.10):
-    def color(V, g): c = .72 + .13 * wob(V, .9, 2) + band * np.sin(V[:, 1] * 3.4 + 1.2 * wob(V, .5, 5)); return np.clip(c, .4, 1)[:, None] * np.ones(3)
-    rock(f, lo, hi, vox, tris, color)
-def lump(c, r, s, a=.16): # facets cut from a ball, then weathered
-    r_ = np.random.default_rng(s); D_ = r_.normal(size=(13, 3)); D_ /= np.linalg.norm(D_, axis=1, keepdims=True); h = r_.uniform(.66, .92, 13); c, r = np.array(c, F32), np.array(r, F32)
-    def f(p): q = (p - c) / r; d = np.linalg.norm(q, axis=1) - 1; d = np.maximum(d, (q @ D_.T.astype(F32) - h.astype(F32)).max(1)); return d * r.min() + a * .35 * wob(p, 1.3, s) + a * .15 * wob(p, 3.1, s + 1)
-    return f
+import bmesh
+def chunk(c, r, n, col, ry=0, flat_=1.0, seed=0, k=ROCK):
+    """an angular piece of rock: the hull of points on a squashed ball, every face flat"""
+    r_ = np.random.default_rng(seed); q = r_.normal(size=(n, 3)); q /= np.linalg.norm(q, axis=1, keepdims=True); q = np.sign(q) * np.abs(q) ** flat_ * r_.uniform(.86, 1.08, (n, 1)) * np.array(r); a = np.array([[math.cos(ry), 0, math.sin(ry)], [0, 1, 0], [-math.sin(ry), 0, math.cos(ry)]]); q = q @ a.T + np.array(c)
+    bm = bmesh.new(); [bm.verts.new(v) for v in q]; bmesh.ops.convex_hull(bm, input=bm.verts); bmesh.ops.triangulate(bm, faces=bm.faces); mid = np.array(c, float)
+    for f in bm.faces:
+        V = np.array([v.co[:] for v in f.verts]); N = np.cross(V[1] - V[0], V[2] - V[0]); l = np.linalg.norm(N)
+        if l < 1e-6: continue
+        N = N / l; N = N if N @ (V.mean(0) - mid) > 0 else -N; emit(V, np.tile(N, (3, 1)), [[0, 1, 2]], shade(col, r_.uniform(.9, 1.08)), k)
+    bm.free()
+PALE = '#c4c4c4'
 def boulder():
-    q = [lump((0, .9, 0), (2.5, 2, 2.2), 4), lump((2.3, .5, 1), (1.4, 1.2, 1.3), 7), lump((-1.8, .3, 1.8), (1.1, .9, 1), 9)]; stony(lambda p: np.minimum.reduce([g(p) for g in q]), (-3.2, -.8, -2.8), (4, 3.4, 3.2), 420, .16)
-def stone():
-    q = [lump((0, .22, 0), (.8, .55, .7), 5, .06), lump((.95, .1, .3), (.42, .32, .4), 8, .04)]; stony(lambda p: np.minimum(q[0](p), q[1](p)), (-1.1, -.4, -1), (1.5, .95, 1), 90, .07)
-def crag(): # 6 m of wall; the game sets the height
-    r_ = np.random.default_rng(31); cols = [(x, r_.uniform(4.6, 6.4), r_.uniform(1.1, 1.7), r_.uniform(-.5, .5)) for x in (-2.3, -1.1, .1, 1.3, 2.4)]
-    def f(p):
-        led = .28 * np.abs(((p[:, 1] * .62 + .12 * wob(p, .5)) % 1) - .5) * 2; d = np.full(len(p), 1e3, F32)
-        for x, h, w, z in cols: q = np.abs(p - np.array([x, h / 2 - .5, z - .35], F32)) - np.array([w * .62, h / 2 + .5, 1.35], F32); q[:, 2] += .16 * p[:, 1]; d = np.minimum(d, np.linalg.norm(np.maximum(q, 0), axis=1) + np.minimum(q.max(1), 0) - .22)
-        return d + led + .16 * wob(p, 1.1, 3) + .07 * wob(p, 2.7, 6)
-    stony(f, (-4, -.6, -2.4), (4, 7, 2.6), 520, .2, .16)
+    chunk((0, .7, 0), (2.3, 1.75, 2.0), 30, PALE, .3, .72, 4); chunk((2.2, .35, .9), (1.2, .95, 1.1), 20, shade(PALE, .93), 1, .75, 7); chunk((-1.7, .2, 1.7), (.95, .7, .85), 18, shade(PALE, 1.05), 2, .75, 9); chunk((.9, 1.75, -.5), (1.2, .8, 1.1), 18, shade(PALE, .97), .6, .75, 12)
+    for i in range(6): a = i * 1.1; chunk((math.cos(a) * 2.8, .05, math.sin(a) * 2.3), (.3, .22, .26), 9, PALE, a, .8, 40 + i)
+def stone(): chunk((0, .16, 0), (.7, .5, .6), 16, PALE, .4, .75, 5); chunk((.9, .06, .3), (.36, .28, .32), 10, shade(PALE, .93), 1, .8, 8)
+def crag(): # 6 m of wall in beds; the game sets the height
+    r_ = np.random.default_rng(31)
+    for x in (-2.5, -1.25, 0, 1.25, 2.5):
+        y, top, z = -.6, r_.uniform(4.9, 6.5), r_.uniform(-.45, .45); i = 0
+        while y < top - .3:
+            h = min(r_.uniform(.9, 1.9), top - y + .2); out = .75 * (1 - y / 7) + r_.uniform(-.18, .18) + (.22 if i % 2 else 0); chunk((x + r_.uniform(-.15, .15), y + h / 2, z + out - .8), (r_.uniform(.85, 1.15), h * .60, 1.35), 20, shade(PALE, r_.uniform(.8, 1.05) * (.9 if i % 2 else 1)), r_.uniform(-.35, .35), .45, int(r_.integers(9999))); y += h * .92; i += 1
+    for i in range(7): chunk((r_.uniform(-3, 3), .05, r_.uniform(1.1, 2.2)), (r_.uniform(.25, .65), r_.uniform(.2, .45), r_.uniform(.25, .55)), 11, PALE, i, .75, 70 + i)
 def floe():
     for x, z, r, s in ((0, 0, 2.1, 3), (2.7, .9, 1, 6)): a = np.linspace(0, 2 * pi, 12)[:-1]; q = r * (1 + .16 * np.sin(a * 3 + s) + .1 * np.sin(a * 5 + s)); poly([(x + d * math.cos(b), z + d * math.sin(b)) for d, b in zip(q, a)], .28, '#dfeaf1', 0) if False else turn([(r, -.2), (r * 1.02, .05), (r * .9, .2), (r * .5, .24), (0, .25)], '#dce9f0', x, 0, z, 9, k=GRAIN)
 
@@ -282,19 +286,19 @@ def grounds(path, n=512):
         d, _, k = cells(m); on = k < share; e = np.clip(1 - (d / (size * (.5 + k / share * .5))) ** 2, 0, 1) * on; return np.sqrt(e), k
     tone = lambda a, warm=0: np.stack([a * (1 + warm), a, a * (1 - warm)], -1); out = []; fine, soft = noise(.4, 20), noise(1.6, 2, 40)
     # sand: ripples that bend, small stones
-    w = x * 0 + z * 22 + .45 * x * 22 // 1 * 0 + 9 * 0; ph = 2 * pi * (18 * z + 7 * x) + 1.7 * noise(2.2, 1, 9); rip = (.5 + .5 * np.sin(ph)) ** 1.6 * smooth(-.6, .9, noise(1.8, 1, 5)); p1, k1 = pebbles(46, .10, .42); p2, _ = pebbles(18, .10, .26); h = 1.5 * rip + .22 * fine + 1.6 * soft * .6 + 2.2 * p1 + 5 * p2; a = lit(h, .42) * (1 + .05 * soft + .035 * fine); out.append(tone(a, .01) * (1 - .22 * (p1 > 0) * (k1 < .05) - .12 * (p2 > 0))[..., None])
+    w = x * 0 + z * 22 + .45 * x * 22 // 1 * 0 + 9 * 0; ph = 2 * pi * (18 * z + 7 * x) + 1.7 * noise(2.2, 1, 9); rip = (.5 + .5 * np.sin(ph)) ** 1.6 * smooth(-.6, .9, noise(1.8, 1, 5)); p1, k1 = pebbles(46, .07, .36); p2, _ = pebbles(20, .05, .24); h = 5.5 * rip + .3 * fine + 3 * soft + 2.2 * p1 + 4 * p2; a = lit(h, .42) * (1 + .05 * soft + .035 * fine); out.append(tone(a, .01) * (1 - .22 * (p1 > 0) * (k1 < .05) - .12 * (p2 > 0))[..., None])
     # earth: dried mud, gravel
     d1, d2, k = cells(17); cr = np.clip((d2 - d1) / .09 + .15 * fine, 0, 1); m_ = smooth(-.3, .8, noise(1.8, 1, 6)); p1, k1 = pebbles(60, .30, .5); p2, _ = pebbles(24, .14, .36); h = 2.2 * cr * m_ + .5 * fine + 1.2 * soft + 2 * p1 + 4.5 * p2; a = lit(h, .42) * (1 - .38 * (1 - cr) * m_) * (1 + .07 * (k - .5) * m_ + .06 * soft + .05 * fine); out.append(tone(a, .015) * (1 + .20 * (p1 > 0) * (k1 / .3 - .4) + .10 * (p2 > 0))[..., None])
     # grass: thousands of blades
     G = np.zeros((n, n)); T_ = np.ones((n, n)); N_ = 26000; X, Z, A_, LN, H0 = r.uniform(0, n, N_), r.uniform(0, n, N_), r.normal(-1.2, .8, N_), r.uniform(6, 15, N_), r.uniform(.4, 1, N_); C0 = r.uniform(.72, 1.35, N_); o = np.argsort(H0)
     for t in np.linspace(0, 1, 16): i = (Z + np.sin(A_) * LN * t).astype(int) % n; j = (X + np.cos(A_) * LN * t).astype(int) % n; v = H0 * (.35 + .65 * t); q = v[o] >= G[i[o], j[o]]; G[i[o][q], j[o][q]] = v[o][q]; T_[i[o][q], j[o][q]] = (C0 * (.72 + .5 * t))[o][q]
-    cl = noise(1.5, 2, 20); a = (.48 + .52 * np.clip(G * 1.5, 0, 1)) * T_ * (1 + .12 * cl); a /= a.mean(); y_ = smooth(.7, 1.9, cl); out.append(np.stack([a * (1 + .20 * y_), a, a * (1 - .12 * y_)], -1))
+    cl = noise(1.5, 2, 20); a = (.72 + .28 * np.clip(G * 1.5, 0, 1)) * (.45 + .55 * T_) * (1 + .10 * cl); a /= a.mean(); y_ = smooth(.3, 2.4, cl); out.append(np.stack([a * (1 + .12 * y_), a, a * (1 - .08 * y_)], -1))
     # snow: drifts, crust, a little glitter
-    dr = noise(2.1, 1, 24); ph = 2 * pi * (6 * z + 9 * x) + 2.4 * noise(2.2, 1, 7); ws = (.5 + .5 * np.sin(ph)) ** 2.5 * smooth(0, 1.4, noise(1.8, 1, 5)); a = lit(5 * dr + 1.6 * ws + .10 * fine, .30) * (1 + .012 * fine); g = (r.random((n, n)) > .9985) * .35; b = np.clip(1 - a, 0, .5); out.append(np.stack([a - .10 * b + g, a + g, a + .28 * b + g], -1))
+    dr = noise(2.1, 1, 24); ph = 2 * pi * (6 * z + 9 * x) + 2.4 * noise(2.2, 1, 7); ws = (.5 + .5 * np.sin(ph)) ** 2.5 * smooth(0, 1.4, noise(1.8, 1, 5)); a = lit(16 * dr + 5 * ws + .10 * fine, .30) * (1 + .012 * fine); g = (r.random((n, n)) > .9985) * .35; b = np.clip(1 - a, 0, .5); out.append(np.stack([a - .10 * b + g, a + g, a + .28 * b + g], -1))
     # rock: beds and cracks, x along the wall, z up
-    be = noise(1.7, 1, 200, np.exp(-(fx / 7) ** 2)); d1, d2, k = cells(9); cr = np.clip((d2 - d1) / .07 + .3 * fine, 0, 1); ru = noise(1.3, 3); h = 5 * be + 3.2 * cr + 2.0 * ru; a = lit(h, .30) * (.62 + .38 * cr) * (1 + .10 * be + .05 * (k - .5)); out.append(tone(a / a.mean(), .01))
+    be = noise(1.5, 1, 120, np.exp(-(fx / 5) ** 2)); ve = noise(1.4, 2, 90, np.exp(-(fz / 5) ** 2)); ru = noise(1.25, 4); f_ = np.abs(ve + .5 * ru); cr = np.clip(f_ / .16, 0, 1); led = np.round(be * 2.2 + .25 * ru) / 2.2; h = 9 * led + 3.4 * ru + 3.5 * cr + 2 * ve; h = np.fft.ifft2(np.fft.fft2(h) * np.exp(-(F_ / 170) ** 2)).real; a = lit(h, .20) * (.74 + .26 * cr) * (1 + .11 * be); out.append(tone(a / a.mean(), .01))
     # asphalt: chippings, cracks, tar, patches
-    d1, d2, k = cells(5); wa = .03 * noise(1.4, 4, 60); cr = np.clip((d2 - d1 + wa * 1.2) / .022, 0, 1); some = smooth(-.1, .7, noise(1.8, 1, 4)); p1, k1 = pebbles(110, .8, .55); a = lit(1.1 * p1 + .5 * fine, .42) * (1 + .10 * noise(1.7, 1, 12) + .06 * fine) * (1 - .5 * (1 - cr) * some) * (1 + .16 * (k1 - .4)); a *= 1 - .20 * ((np.abs((x + .13) % 1 - .3) < .1) & (np.abs(z - .62) < .16)); out.append(tone(a / a.mean(), 0))
+    d1, d2, k = cells(5); wa = .03 * noise(1.4, 4, 60); cr = np.clip((d2 - d1 + wa * .5) / .016, 0, 1); some = smooth(-.1, .7, noise(1.8, 1, 4)); p1, k1 = pebbles(110, .8, .55); a = lit(1.1 * p1 + .5 * fine, .42) * (1 + .10 * noise(1.7, 1, 12) + .06 * fine) * (1 - .5 * (1 - cr) * some) * (1 + .16 * (k1 - .4)); out.append(tone(a / a.mean(), 0))
     im = np.concatenate([np.clip(np.sqrt(np.clip(o / o.mean(), 0, 2) / 2), 0, 1) for o in out]); im = Image.fromarray(np.round(im * 255).astype(np.uint8)); im.save(path, quality=80, method=6)
     s = Image.new('RGB', (1536, 1024)); [s.paste(im.crop((0, 512 * i, 512, 512 * i + 512)), (512 * (i % 3), 512 * (i // 3))) for i in range(6)]; s.save(f'{out_}/grounds.jpg', quality=88); print('STEP ground', os.path.getsize(path) // 1024, 'kB', flush=True)
 
