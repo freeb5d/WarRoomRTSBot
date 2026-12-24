@@ -9,13 +9,12 @@ jobs:
     strategy: { fail-fast: false, matrix: { name: [blast, burst, collapse, mushroom, fire, puff] } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.11', cache: pip, cache-dependency-path: art/fx/requirements.txt }
       - run: |
           printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\n' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
           sudo timeout 200 apt-get -o Acquire::http::Timeout=15 update -qq; sudo timeout 200 apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
-          pip install -q -r art/fx/requirements.txt
-      - run: python art/fx/fx.py out ${{ matrix.name }}
+          mkdir b && curl -sL https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz | tar xJ -C b --strip-components=1
+          b/4.5/python/bin/python3.11 -m pip install -q pillow -t b/4.5/python/lib/python3.11/site-packages
+      - run: b/blender -b --python-exit-code 1 -P art/fx/fx.py -- out ${{ matrix.name }}
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: '${{ matrix.name }}', path: out, retention-days: 3 }

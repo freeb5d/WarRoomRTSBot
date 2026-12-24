@@ -1,3 +1,0 @@
-bpy==4.5.18
-scikit-image==0.25.2
-pillow

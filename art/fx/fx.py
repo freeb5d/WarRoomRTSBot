@@ -2,7 +2,7 @@
 python fx.py <out> <name>. The sheet holds colour (already multiplied by its cover) on top and cover below, so it needs no alpha channel."""
 import bpy, os, sys, math, time, numpy as np
 from PIL import Image
-out, name = sys.argv[1:3]; os.makedirs(out, exist_ok=True); T0 = time.time()
+out, name = sys.argv[-2:]; os.makedirs(out, exist_ok=True); T0 = time.time()
 # size: width of the domain; rows x cols frames of px; every: simulation steps between pictures; first: first picture
 FX = dict(
   blast=dict(size=10, tall=1.35, res=112, grid=8, px=192, first=2, every=1.5, heat=1, dark=(.055, .048, .043), dens=9, view=.95),
