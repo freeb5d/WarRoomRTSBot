@@ -12,7 +12,7 @@ LEAD, CEIL = .25, 10 ** (-2 / 20)
 AUDIO_JS = (Path(__file__).parents[2] / 'src/audio.js').read_text()
 METER = pyloudnorm.Meter(SR)
 # loudest 400 ms, K weighted. Music and voices use integrated loudness instead.
-TARGET = {'rifle': -21, 'hmg': -17, 'cannon': -15, 'artillery': -16, 'rocket': -18, 'aa': -17, 'jet': -18, 'drone': -25, 'engine': -24,
+TARGET = {'rifle': -18, 'hmg': -16, 'cannon': -13, 'artillery': -16, 'rocket': -18, 'aa': -17, 'jet': -18, 'drone': -25, 'engine': -24,
           'explosion-small': -16, 'explosion-large': -13, 'build': -20, 'collapse': -16, 'alarm': -19, 'superweapon': -12,
           'tap': -32, 'ready': -23, 'tick': -28, 'start': -17, 'error': -24, 'cash': -25, 'victory': -17, 'defeat': -17}
 
@@ -123,7 +123,7 @@ def main():
         want = -17 if n.startswith('music') else TARGET[re.sub(r'-\d$', '', n)]
         need(abs(r['loud'] - want) < 1.5, f'{n}: loudness {r["loud"]} wanted {want}')
         if n.startswith('music'): need(r['kb'] <= (1450 if n == 'music-israel' else 1150), f'{n}: size'); need(r['quietest'] > -20, f'{n}: silent gap')
-        if n.startswith('rifle'): need(r['centroid'] > 1300 and r['t20'] < .4, f'{n}: not a crack')
+        if n.startswith('rifle'): need(r['centroid'] > 1300 and r['t20'] < .7, f'{n}: not a short burst')
         if n.startswith('cannon'): need(r['low'] > .3 and r['mid'] > .08 and .1 < r['t20'] < 1.2, f'{n}: no thump')
     for a, bar in BAR.items():
         if f'music-{a}' in rows:

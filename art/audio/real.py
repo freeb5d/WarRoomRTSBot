@@ -12,7 +12,7 @@ G = 'Master Tracks/'
 @lru_cache(None)
 def shots(path, gap=.7):
     """every single shot in a recording, from 3 ms before the crack to the next one"""
-    x, sr = sf.read(fetch('F', G + path + '.wav'), dtype='float64', always_2d=True); x = x.mean(1)
+    x, sr = sf.read(fetch('F', (path if path.startswith('Prepared') else G + path) + '.wav'), dtype='float64', always_2d=True); x = x.mean(1)
     if sr != SR: g = np.gcd(sr, SR); x = signal.resample_poly(x, SR // g, sr // g)
     x = filt(x, 28); w = int(.004 * SR); n = len(x) // w; e = np.abs(x[:n * w]).reshape(n, w).max(1); on, last = [], -10**9
     for i in np.flatnonzero(e > e.max() * .3):
@@ -35,13 +35,31 @@ def clear(x, low=.5, hi=0.): return x - low * filt(x, None, 170) + hi * filt(x, 
 def one(paths, i): p = paths if isinstance(paths, str) else paths[i % len(paths)]; s = shots(p); return s[(i // (1 if isinstance(paths, str) else len(paths))) % len(s)]
 
 
-def rifle(v): return fade(press(clear(at(1.4, (0, cut(one(AK, v), 1.3), 1.), (.012, cut(tail(one(AKFAR, v)), 1.3), .7)), .3, 1.6), (8, 5.5, 4)[v]), .5)
-def burst(d, n, step, k, seed, far=.3):
-    r = np.random.default_rng(seed); parts, t = [], 0.
-    for i in range(n): parts.append((t, cut(slow(one(RIFLE if i % 2 else AK, i + seed), k * r.uniform(.97, 1.04)), 1.5 if i == n - 1 else .5, .3), r.uniform(.8, 1.))); t += step * r.uniform(.95, 1.06)
-    return fade(press(at(d, *parts, (.03, tail(slow(one(RIFLEFAR, seed), k)), far)), 2.), .7)
-def hmg(v): return burst(2., 5, (.105, .118)[v], (1.3, 1.45)[v], v)
-def aa(): return burst(2.6, 7, .088, 1.6, 5, .4)
+# ---------- hand held and mounted guns: the library's own cleaned recordings, nearly untouched ----------
+P = 'Prepared SFX/'
+AUTO, AUTOMID, LONG, AR, ARMID, BOLT, PUMP, PUMPMID = 'AK-47/C_29P', 'AK-47/C_34P', 'AK-47/C_27P', 'AR-15/D_32P', 'AR-15/D_24P', ('Mosin Nagant/M_21P', 'Tikka/W_29P'), ('CD/H_21P', 'Nova/O_21P', 'Model 12/K_22P'), ('Model 12/K_17P', 'CD/H_16P', 'Nova/O_17P')
+def ready(path, i): s = shots(P + path); return s[i % len(s)]
+def hold(x, level=.55):
+    """a limiter instead of distortion: peaks are turned down for a few milliseconds, the wave keeps its shape"""
+    x = x / np.abs(x).max(); w = int(.004 * SR); e = np.abs(x); from_ = np.lib.stride_tricks.sliding_window_view(np.pad(e, (w, w)), 2 * w + 1).max(1)
+    g = np.minimum(1, level / np.maximum(from_, 1e-6)); g = np.convolve(np.pad(g, (w, w), 'edge'), np.hanning(2 * w + 1) / np.hanning(2 * w + 1).sum(), 'valid'); return x * g
+def rounds(x, n):
+    """the first n rounds of a burst, then its own echo"""
+    w = int(.003 * SR); m = len(x) // w; e = np.abs(x[:m * w]).reshape(m, w).max(1); on = [0]
+    for i in np.flatnonzero(e > .45 * e.max()):
+        if (i - on[-1]) * w > .06 * SR: on.append(i)
+    print('ROUNDS', len(on), [round(i * w / SR, 3) for i in on[:12]], flush=True)
+    if len(on) <= n: return x
+    k = on[n] * w - int(.002 * SR); last = x[on[-1] * w:]; y = x[:k].copy(); t = min(int(.02 * SR), k); q = last[int(.075 * SR):]; out = np.zeros(k - t + len(q)); f = np.linspace(0, 1, t)
+    y[-t:] *= np.sqrt(1 - f); out[:k] += y; q = q.copy(); q[:t] *= np.sqrt(f); out[k - t:] += q; return out
+
+
+def rifle(v):
+    if v < 2: x = at(1.5, (0, cut(rounds(ready(AUTO, v), 3 + v), 1.5, .6), 1.), (.01, cut(rounds(ready(AUTOMID, v), 3), 1.4, .6), .22))
+    else: x = at(1.5, *[(t, cut(ready(AR, i), 1.4 if i == 2 else .3, .6 if i == 2 else .15), g) for i, (t, g) in enumerate(((0, 1.), (.088, .9), (.179, .95)))], (.19, cut(ready(ARMID, 1), 1.2, .6), .3))
+    return fade(hold(filt(x, 70)), .6)
+def hmg(v): x = slow(rounds(ready(LONG, v), 6), (1.22, 1.34)[v]); return fade(hold(at(2., (0, cut(x, 2., .7), 1.), (.02, cut(slow(ready(PUMP[v], 0), 1.2), 1.2, .5), .35))), .7)
+def aa(): x = slow(rounds(ready(LONG, 1), 9), 1.12); y = slow(rounds(ready(LONG, 2), 9), 1.5); return fade(hold(at(2.4, (0, cut(x, 2.3, .8), .8), (.0, cut(y, 2.4, .8), .9))), .8)
 
 
 def blast(i, k, d, low, crack=.5, second=.0, roll=.6):
@@ -50,7 +68,11 @@ def blast(i, k, d, low, crack=.5, second=.0, roll=.6):
     parts = [(0, slow(a, k), 1.), (0, cut(slow(one(RIFLE, i), 1.15), .25, .2), crack), (0, filt(slow(boom, low), None, 260), .75), (.02, tail(slow(b, k * .8), .09), roll), (.05, tail(slow(one(AKFAR, i), k * .7), .2), roll * .5)]
     if second: parts.append((second, slow(one(GUN, i + 1), k * 1.25), .5))
     return at(d, *parts)
-def cannon(v): return fade(press(clear(air(press(blast(v, (2.3, 2.6, 2.1)[v], 2.9, 1.3, .55), 2.4), .5), .6, .5), 2.), 1.1)
+def cannon(v):
+    """a tank gun: the slap of a rifle on top, two shotguns slowed down as the bang, the push below and the echo of open land behind"""
+    k = (1.75, 1.95, 1.6)[v]; boom = D('boom').play(1).mean(1); boom /= np.abs(boom).max(); clang = D('anvil').play(1).mean(1); clang /= np.abs(clang).max()
+    x = at(2.5, (0, cut(ready(BOLT[v % 2], v), .5, .4), .8), (0, slow(ready(PUMP[v], 0), k), 1.), (.004, slow(ready(PUMP[(v + 1) % 3], 1), k * 1.5), .75), (.03, cut(slow(ready(PUMPMID[v], 0), k * 1.2), 2.4, .8), .6), (0, filt(slow(boom, 2.6), None, 200), .4), (.26, cut(slow(clang, 1.7), .5, .4), .035))
+    return fade(hold(clear(x, .35, .35), .42), 1.)
 def artillery(): return fade(press(clear(air(press(blast(3, 3.3, 3.7, 1.7, .35, 0, .8), 2.4), .6), .6, .5), 1.9), 1.5)
 def rumble(d, f0, dec): return gas(d, f0, dec, rough=.8) * np.minimum(1, T(d) / .05)
 def explosion_small(v):
