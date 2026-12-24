@@ -86,7 +86,7 @@ if FX['heat']:
     fl = attr('flame'); den = math_('ADD', den, math_('MULTIPLY', fl, 3.0)); ramp = nd('ShaderNodeValToRGB'); L(fl, ramp.inputs[0]); e = ramp.color_ramp.elements
     e[0].position, e[0].color = .03, (0, 0, 0, 1); e[1].position, e[1].color = 1, (1, .72, .32, 1)
     for p, c in ((.18, (.55, .055, .006, 1)), (.42, (1, .20, .022, 1)), (.7, (1, .44, .09, 1))): e.new(p).color = c
-    L(ramp.outputs[0], pv.inputs['Emission Color']); L(math_('MULTIPLY', math_('POWER', fl, 1.3), 34 if name != 'fire' else 26), pv.inputs['Emission Strength'])
+    L(ramp.outputs[0], pv.inputs['Emission Color']); L(math_('MULTIPLY', math_('POWER', fl, 1.3), 34 if name != 'fire' else 5.5), pv.inputs['Emission Strength'])
 L(den, pv.inputs['Density']); dom.data.materials.clear(); dom.data.materials.append(mat)
 sc.render.engine = 'CYCLES'; c = sc.cycles; c.samples = 24 if QUICK else 40; c.use_denoising = True; c.volume_bounces = 3; c.max_bounces = 6; c.volume_step_rate = 1.5; c.volume_max_steps = 256; c.use_adaptive_sampling = True; c.adaptive_threshold = .04
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.62, .76, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = .75

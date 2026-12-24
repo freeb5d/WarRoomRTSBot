@@ -30,11 +30,11 @@ def make(name):
         for i in range(45): d = way(.1, 1.4); far = U(.4, 2.); lobe(d * .2 + [0, 0, .2], d * far / .25, .25, .25, U(.45, .8), .3, U(0, .06), .7 if i < 5 else 0, .07, U(1.1, 2.3), .8, U(.4, .9), .25)
         for i in range(20): a = i * 2.4; far = U(1.2, 2.9); lobe((np.cos(a) * .4, np.sin(a) * .4, .1), (np.cos(a) * far / .3, np.sin(a) * far / .3, .2), .3, .22, U(.35, .65), .5, 0, 0, 1, U(1.2, 2.2), .5, 1, .1, flat=.55)
     if name == 'fire':  # everything is born again after one round, so it burns for ever
-        for i in range(120): a, q = U(0, 6.3), U() ** .7; k = 1 - .65 * q; lobe((np.cos(a) * 1.1 * q, np.sin(a) * 1.1 * q, .1), (-np.cos(a) * .5 * q, -np.sin(a) * .5 * q, U(2.6, 4.6) * k), 1.2, U(.3, .5), U(.06, .16), .5, U(0, 2.4), U(.9, 1.2), U(.4, .8) * k, U(.6, 1.25) * k, .3, flat=1.7, amp=.8)
+        for i in range(120): a, q = U(0, 6.3), U() ** .7; k = 1 - .65 * q; lobe((np.cos(a) * 1.1 * q, np.sin(a) * 1.1 * q, .1), (-np.cos(a) * .5 * q, -np.sin(a) * .5 * q, U(2.6, 4.6) * k), 1.2, U(.3, .5), U(.06, .16), .5, U(0, 2.4), U(.7, 1.05), U(.35, .7) * k, U(.6, 1.25) * k, .3, flat=1.7, amp=.8)
         for i in range(34): a, q = U(0, 6.3), U(0, .5); lobe((np.cos(a) * q, np.sin(a) * q, U(1.3, 2.1)), (U(.1, .5), U(-.2, .2), U(1.6, 2.3)), 2., .25, U(.65, 1.05), .9, U(0, 2.4), 0, 1, U(1.4, 2.3), .42)
     if name == 'collapse':
         for i in range(95):  # rolls out along the ground from the foot of the walls
-            a = i * 2.39996; u = U(); b = U(0, 1.3); far = U(.8, 4.); lobe((np.cos(a) * 1.7, np.sin(a) * 1.7, U(.1, .7)), (np.cos(a) * far / 1.1, np.sin(a) * far / 1.1, U(0, .4)), 1.1, .3, U(.65, 1.3), .9, b, 0, 1, U(3, 5.4), .75, U(.3, 1), U(.04, .2), flat=.75)
+            a = i * 2.39996; u = U(); b = 1.3 * U() ** 1.8; far = U(.8, 4.); lobe((np.cos(a) * 1.7, np.sin(a) * 1.7, U(.1, .7)), (np.cos(a) * far / 1.1, np.sin(a) * far / 1.1, U(0, .4)), 1.1, .3, U(.65, 1.3), .9, b, 0, 1, U(3, 5.4), .75, U(.3, 1), U(.04, .2), flat=.75)
         for i in range(40): a, r = U(0, 6.3), 1.6 * U() ** .5; lobe((np.cos(a) * r, np.sin(a) * r, U(.6, 2.4)), (np.cos(a) * .7, np.sin(a) * .7, U(-1, .8)), 1., .4, U(.7, 1.25), .8, U(0, 1.), 0, 1, U(2.6, 5), .8, U(0, .7), U(.1, .35))
     if name == 'mushroom':
         for i in range(70):  # cap: a ring that climbs and widens
