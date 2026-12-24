@@ -175,7 +175,7 @@ def patterns(path, n=256):
 # ---------- finishing: dust, shadows in the corners, the game file, a scene for the pictures ----------
 def finish(out, name, dust='#b1976a', rays=48, reach=3.2, rise=2.2):
     ground = dust is not None; dust = dust or '#8a8270'
-    V, N, C, K, I = [], [], [], [], []; o = 0
+    V, N, C, K, I = [], [], [], [], []; o = 0; parts.sort(key=lambda q: -np.linalg.norm(np.ptp(q[0], axis=0)))  # small pieces last: the game leaves them out from afar
     for v, n, c, k, i in parts: V.append(v); N.append(n); C.append(c); K.append(k); I.append(i + o); o += len(v)
     V, N, C, K, I = map(np.concatenate, (V, N, C, K, I)); from mathutils.bvhtree import BVHTree; g = len(V); low = 0 if ground else -50; W = np.concatenate([V, [[-60, low, -60], [60, low, -60], [60, low, 60], [-60, low, 60]]]); tree = BVHTree.FromPolygons(W.tolist(), I.tolist() + [[g, g + 1, g + 2], [g, g + 2, g + 3]]); D = rnd.normal(size=(rays, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); ao = np.ones(g)
     _, first, inv = np.unique(np.round(np.c_[V, N], 2), axis=0, return_index=True, return_inverse=True); val = np.empty(len(first))

@@ -55,7 +55,7 @@ def mg(x, y, z, l=1.25, ry=0, shield=False):
     with at(x, y, z, ry):
         rod((0, -.25, 0), (0, .05, 0), .035, STEEL, 6); bx(.13, .17, .55, GUN, 0, .0, -.1); bx(.06, .16, .16, GUN, 0, -.08, -.42); cyl(.032, l - .2, GUN, 0, .1, .15, n=7); cyl(.05, .13, GUN, 0, .1, l - .15, n=7); [cyl(.045, .03, GUN, 0, .1, .28 + i * .11, n=7, c=.005) for i in range(4)]; bx(.2, .2, .3, '#59603f', .2, -.06, -.05)
         if shield:
-            for s in two: solid([(s * a, b, .2 - c) for a, b, c in ((.1, -.12, 0), (.52, -.1, .16), (.5, .42, .2), (.1, .5, .06), (.1, -.12, .03), (.52, -.1, .19), (.5, .42, .23), (.1, .5, .09))], bev=.008)
+            for s in two: solid([(s * a, b, .2 - c) for a, b, c in ((.09, -.3, 0), (.42, -.28, -.1), (.42, .2, -.12), (.09, .26, 0), (.09, -.3, .03), (.42, -.28, -.07), (.42, .2, -.09), (.09, .26, .03))], bev=.008)
 def smoke(x, y, z, s, n=4):
     for i in range(n):
         with at(x + s * i * .1, y + (i % 2) * .1, z - i * .16, s * (.35 + i * .1), -.7): turn([(0, 0), (.075, 0), (.085, .03), (.085, .32), (.06, .32), (.06, .29), (0, .29)], DARK, n=8, k=GRAIN)
@@ -143,7 +143,7 @@ def era_wall(E, h, y, n, t=.1, s=1, hue=None):
 def T_iran():
     E = [(.42, 2.15), (1.45, .7), (1.45, -1), (1, -1.85)]; plan(E, 0, .85, s=.76, dz=-.15); bx(1.0, .42, .9, None, 0, .22, 1.55); gun(4.6, .45, 1.6, .115, brake=False)
     era_wall([(.55, 2.08), (1.45, .82)], .3, .08, 4, .14); era_wall([(.5, 1.82), (1.3, .7)], .28, .42, 4, .14, hue=HUB)
-    for s in two: smoke(s * 1.32, .5, .3, s); flash(.75, .26, s * 1.44, .33, -.45, s, rx=-.35)
+    for s in two: smoke(s * 1.32, .5, .3, s); flash(.75, .26, s * 1.44, .33, -.85, s, rx=-.35)
     hatch(.48, .84, -.45, .34); hatch(-.5, .84, -.75, .27, 0); mg(.48, 1.32, -.25); sight(-.5, .84, .25); bx(.3, .22, .4, DARK, .15, .84, .55); basket(2.0, .42, .55, 0, .28, -2.05); aerial(.85, .8, -1.35); aerial(-.85, .8, -1.35, 1.3)
 def T_usa():
     E = [(1.15, 1.72), (1.72, 1), (1.7, -1.9), (1.5, -2.15)]; plan(E, 0, .85, s=.88, dz=-.06, bev=.05); bx(.95, .56, .75, DARK, 0, .14, 1.55, ch=.06); gun(4.2, .42, 1.8, .135, sleeve=.38); cyl(.05, .5, GUN, .3, .5, 1.85, n=8)
@@ -161,11 +161,11 @@ def T_russia():
         with at(math.sin(a) * 1.72, .06, math.cos(a) * 1.68, a): bx(.52, .27, .3, None, 0, 0, 0, rx=-.25); bx(.48, .2, .28, HUB, 0, .3, -.14, rx=-.5)
     [bx(.36, .09, .36, None if i % 2 else HUB, x, .73 - abs(x) * .06, z) for i, (x, z) in enumerate(((-.2, .85), (.22, .85), (-.95, .45), (.98, .42), (-1.0, 0)))]
     hatch(.55, .76, -.25, .33); hatch(-.55, .74, -.5, .28, 0); mg(.55, 1.28, .0); sight(-.55, .74, .45, .36, .32, .4, glass='#7a2f3e'); basket(1.7, .4, .42, 0, .14, -1.78); cyl(.13, 1.6, HUB, -.8, .72, -1.62, 'x', 10)
-    for s in two: smoke(s * 1.42, .42, .25, s, 5); flash(.55, .22, s * 1.7, .24, -.5, s, rx=-.25)
+    for s in two: smoke(s * 1.42, .42, .25, s, 5); flash(.55, .22, s * 1.62, .24, -.85, s, ry=s * (pi / 2 + .5), rx=-.2)
     aerial(-.95, .55, -1.2)
 def T_israel():
     E = [(.3, 2.5), (1.55, .1), (1.6, -1.7), (1.2, -2.05)]; plan(E, 0, .9, s=.68, dz=-.33, bev=.045); bx(.75, .4, .7, DARK, 0, .18, 1.6, ch=.06); gun(4.7, .38, 1.7, .125, sleeve=.35)
-    for s in two: solid([(s * a, y, z) for a, z, y in ((.55, 2.3, .06), (1.62, .12, .04), (1.62, -.7, .04), (1.32, -.02, .55), (1.32, -.7, .55), (.62, 1.72, .5))], bev=.03); flash(.95, .24, s * 1.47, .42, -1.1, s, rx=-.5); turn([(.26, 0), (.26, .3), (.2, .34), (0, .34)], DARK, s * 1.22, .5, -.95, 12, k=GRAIN); bx(.16, .16, .03, '#4d7183', s * 1.22, .58, -.68, ch=0); smoke(s * 1.15, .62, .1, s)
+    for s in two: solid([(s * a, y, z) for a, z, y in ((.55, 2.3, .06), (1.62, .12, .04), (1.62, -.7, .04), (1.32, -.02, .55), (1.32, -.7, .55), (.62, 1.72, .5))], bev=.03); flash(.95, .24, s * 1.5, .3, -1.25, s, rx=-.5); turn([(.26, 0), (.26, .3), (.2, .34), (0, .34)], DARK, s * 1.22, .5, -.95, 12, k=GRAIN); bx(.16, .16, .03, '#4d7183', s * 1.22, .58, -.68, ch=0); smoke(s * 1.15, .62, .1, s)
     hatch(.4, .88, -.72, .36, 6); mg(.4, 1.4, -.5); mg(-.35, 1.2, -.95, 1.0); sight(-.45, .86, -.15, .44, .4, .45); basket(2.3, .42, .5, 0, .2, -2.3); [(rod((-.99 + i * .18, .18, -2.52), (-.99 + i * .18, -.16, -2.5), .012, STEEL, 4), ball(.05, STEEL, -.99 + i * .18, -.19, -2.5, 6)) for i in range(12)]; aerial(.95, .7, -1.6, 2); aerial(-.95, .7, -1.6, 1.6)
 def T_ukraine():
     E = [(.85, 1.55), (1.5, .6), (1.4, -1.3), (.95, -1.8)]; plan(E, 0, .75, s=.78); bx(.75, .42, .6, DARK, 0, .16, 1.35, ch=.06); gun(4.5, .4, 1.4, .118); era_wall([(.5, 1.66), (1.5, .66)], .28, .06, 4, .14); era_wall([(.5, 1.45), (1.34, .55)], .24, .37, 3, .13, hue=HUB)
@@ -207,13 +207,16 @@ def pictures():
     patterns(f'{out}/patterns.webp'); im = np.concatenate([np.clip(np.sqrt(o / 2), 0, 1) for o in camouflage()]); a = np.concatenate([np.asarray(Image.open('patterns.png').convert('RGB')), np.round(im * 255).astype(np.uint8)]); Image.fromarray(a).save('patterns.png'); Image.fromarray(a).save(f'{out}/patterns.webp', quality=92, method=6); blocks.PERIOD += [4.6] * 6
 
 def main():
-    studio(); pictures(); shots = []; import wheels; MAKE.update({k: getattr(wheels, k) for k in ('artillery', 'antiair', 'special', 'harvester', 'dozer')})
+    studio(); 'Cube' in bpy.data.objects and bpy.data.objects.remove(bpy.data.objects['Cube']); pictures(); shots = []; import wheels; MAKE.update({k: getattr(wheels, k) for k in ('artillery', 'antiair', 'special', 'harvester', 'dozer')})
     for t in only or list(MAKE):
         if t not in MAKE: continue
-        t0 = time.time(); parts.clear(); globals()['rnd'] = blocks.rnd = np.random.default_rng(len(t) * 7 + 3); g = MAKE[t](); piv = next(g, None); o = [finish(out, f'{army}-{t}', '#b1976a', 32, 1.7, 1.0)]
+        t0 = time.time(); parts.clear(); globals()['rnd'] = blocks.rnd = np.random.default_rng(len(t) * 7 + 3); g = MAKE[t](); piv = next(g, None)
+        if not parts: continue # this army walks or flies instead
+        o = [finish(out, f'{army}-{t}', '#b1976a', 32, 1.7, 1.0)]
         if piv: parts.clear(); next(g, None); q = finish(out, f'{army}-{t}-gun', None, 32, 1.7, 1.0); q.location = (piv[0], -piv[2], piv[1]); o.append(q)
         for i, (eye, look) in enumerate((((7.5, 7.2, 10.5), (0, .9, .6)), ((-8, 6, -9.5), (0, .9, -.4)))): shot(f'{out}/{t}{i}.png', eye, look, 46, 1000, 720, 40); shots.append(f'{out}/{t}{i}.png')
         [bpy.data.objects.remove(q) for q in o]; print('STEP', army, t, round(time.time() - t0), flush=True)
+    if not shots: sys.stdout.flush(); os._exit(0)
     im = [Image.open(s).convert('RGB') for s in shots]; W_ = Image.new('RGB', (2000, 720 * ((len(im) + 1) // 2))); [W_.paste(q, (1000 * (j % 2), 720 * (j // 2))) for j, q in enumerate(im)]; W_.save(f'{out}/sheet-{army}.jpg', quality=88)
     sys.stdout.flush(); os._exit(0)
 if __name__ == '__main__':

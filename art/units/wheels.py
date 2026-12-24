@@ -33,7 +33,7 @@ def truck(L=7.6, W=2.7, axles=(2.5, -1.3, -2.7), r=.62, kind=None, y=1.05, deck=
         rod((s * W / 2, gy + .45, zd + .5), (s * (W / 2 + .3), gy + .5, zd + .62), .02, GUN, 4); bx(.05, .38, .2, GUN, s * (W / 2 + .32), gy + .1, zd + .62, ch=.015); [bx(.24, .05, .5, STEEL, s * (W / 2 - .05), y - .75 + i * .32, zd, ch=.01) for i in (0, 1)]
         for i, z in enumerate(axles): wheel(r, .46, s * (W / 2 - .2), r, z, s); (guard(s * (W / 2 - .2), z, r, .5) if i == 0 or not deck else None)
         cyl(.27, 1.15, HUB, s * (W / 2 - .42), y - .28, (axles[0] + axles[-2 if len(axles) > 2 else -1]) / 2 - .4, n=14, c=.05)
-        bx(.28, .1, .06, RED, s * (W / 2 - .3), y - .1, -f + .08, ch=.01); bx(.5, .35, .03, RUB, s * (W / 2 - .25), y - .75, -f + .05, ch=0)
+        bx(.28, .1, .06, RED, s * (W / 2 - .3), y - .1, -f + .08, ch=.01); bx(.5, .72, .03, RUB, s * (W / 2 - .25), y - .7, -f + .05, ch=0)
     [cyl(.13, .02, STEEL, 0, r, z, 'x', 6) for z in axles]; [rod((-W / 2 + .3, r, z), (W / 2 - .3, r, z), .07, '#2b2c2b', 6) for z in axles]
     bx(W * .5, .1, .7, DARK, 0, t.roof, f - n + .75); [ball(.05, '#e08a2a', q * .3, t.roof + .02, f - n + 1.25, 6) for q in (-1, 0, 1)]
     rod((W / 2 - .15, y, t.back + .02), (W / 2 - .15, t.roof + .35, t.back + .02), .06, '#3b3836', 7); aerial(-W / 2 + .25, t.roof - .02, f - n + .3, 1.5)
