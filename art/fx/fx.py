@@ -5,16 +5,16 @@ from PIL import Image
 out, name = sys.argv[-2:]; os.makedirs(out, exist_ok=True); T0 = time.time()
 # size: width of the domain; rows x cols frames of px; every: simulation steps between pictures; first: first picture
 FX = dict(
-  blast=dict(size=10, tall=1, res=128, grid=8, px=192, span=4.2, dark=(.040, .034, .030), dust=(.36, .28, .20), dens=11, view=1),
-  burst=dict(size=9, tall=1, res=120, grid=7, px=160, span=2.6, dark=(.17, .13, .09), dust=(.40, .32, .23), dens=10, view=1),
+  blast=dict(size=10, tall=1, res=128, grid=8, px=192, span=4.2, dark=(.085, .074, .066), dust=(.36, .28, .20), dens=11, view=.92),
+  burst=dict(size=9, tall=1, res=120, grid=7, px=160, span=2.6, dark=(.17, .13, .09), dust=(.40, .32, .23), dens=10, view=.8),
   collapse=dict(size=14, tall=.55, res=150, grid=8, px=192, span=6.5, dark=(.30, .27, .23), dust=(.52, .46, .38), dens=6, view=1),
-  mushroom=dict(size=12, tall=1.25, res=120, grid=8, px=192, span=7, dark=(.10, .078, .062), dust=(.42, .34, .25), dens=8, view=1.2),
-  fire=dict(size=7, tall=2, res=80, grid=6, px=176, first=50, every=1.5, heat=1, dark=(.045, .042, .04), dens=9, view=1.55, loop=True),
+  mushroom=dict(size=12, tall=1.25, res=120, grid=8, px=192, span=7, dark=(.15, .12, .10), dust=(.42, .34, .25), dens=8, view=1.2),
+  fire=dict(size=5.5, tall=1.25, res=112, grid=6, px=176, span=2.4, dark=(.06, .055, .05), dust=(.3, .25, .2), dens=5, view=1.1, loop=True),
   puff=dict(size=6, tall=1.3, res=88, grid=6, px=128, first=4, every=1.8, heat=0, dark=(.62, .62, .62), dens=7, view=1.0))[name]
-QUICK = os.path.exists('art/fx/QUICK') and name != 'fire'; own = 'span' in FX  # own = thrown lobes of smoke (lobes.py); the others are fluid simulations
+QUICK = os.path.exists('art/fx/QUICK'); own = 'span' in FX  # own = thrown lobes of smoke (lobes.py); the others are fluid simulations
 if QUICK: FX['grid'] = 4
 FX.setdefault('first', 0); FX.setdefault('every', 0); FX.setdefault('heat', 1)
-N = FX['grid'] ** 2; loop = FX.get('loop'); last = math.ceil(FX['first'] + (N * (2 if loop else 1)) * FX['every']) + 1
+N = FX['grid'] ** 2; loop = FX.get('loop'); last = math.ceil(FX['first'] + (N * (2 if loop and not own else 1)) * FX['every']) + 1
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.frame_start, sc.frame_end = 1, last; sc.render.fps = 25
 S = FX['size']; H = S * FX['tall']
 if not own:
@@ -67,7 +67,7 @@ else:
     sys.path.insert(0, 'art/fx'); import lobes, openvdb
     dom = bpy.data.objects.new('v', bpy.data.volumes.new('v')); sc.collection.objects.link(dom); dom.location = (-S / 2, -S / 2, 0); h = S / FX['res']; os.makedirs('vdb', exist_ok=True)
     def show(i):
-        t = FX['span'] * ((i + .6) / N) ** 1.6; G = lobes.field(name, t, S, H, FX['res']); grids = []  # early pictures lie closer together
+        t = FX['span'] * (i / N if name == 'fire' else ((i + .6) / N) ** 1.6); G = lobes.field(name, t, S, H, FX['res']); grids = []  # early pictures lie closer together
         for k, x in G.items(): g = openvdb.FloatGrid(); g.copyFromArray(x, tolerance=1e-4); g.transform = openvdb.createLinearTransform(voxelSize=h); g.name = k; g.gridClass = openvdb.GridClass.FOG_VOLUME; grids.append(g)
         f = os.path.abspath(f'vdb/{i}.vdb'); openvdb.write(f, grids=grids); dom.data.filepath = f; dom.data.grids.load()
 # ---------- smoke that takes light, fire that gives it ----------
@@ -97,11 +97,11 @@ cam = bpy.data.objects.new('c', bpy.data.cameras.new('c')); sc.collection.object
 p = math.radians(38); up = Vector((0, math.sin(p), math.cos(p))); eye = Vector((0, -math.cos(p), math.sin(p))) * 60; cam.location = eye + up * W * .32; cam.rotation_euler = (-eye).to_track_quat('-Z', 'Y').to_euler()  # the blast stands 18% above the lower edge
 r = sc.render; r.resolution_x = r.resolution_y = FX['px']; r.film_transparent = True; r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_mode = 'RGBA'; r.image_settings.color_depth = '32'; r.use_persistent_data = False
 P = []
-for i in range(N * (2 if loop else 1)):
+for i in range(N):
     show(i) if own else sc.frame_set(int(round(FX['first'] + i * FX['every']))); r.filepath = os.path.abspath(f'f{i}.exr'); bpy.ops.render.render(write_still=True); im = bpy.data.images.load(r.filepath); q = np.array(im.pixels[:], np.float32).reshape(FX['px'], FX['px'], 4)[::-1]; bpy.data.images.remove(im); os.remove(r.filepath); P.append(q)
     if i % 8 == 0: print('GAME', i, round(time.time() - T0), 'cover', round(float(q[..., 3].mean()), 3), 'light', round(float(q[..., :3].max()), 2), flush=True)
 P = np.stack(P); np.savez_compressed(f'{out}/{name}.npz', p=P.astype(np.float16))
-if loop: k = (np.arange(N) / N)[:, None, None, None]; P = P[:N] * k + P[N:] * (1 - k)  # the end runs into the beginning
+if loop and not own: k = (np.arange(N) / N)[:, None, None, None]; P = P[:N] * k + P[N:] * (1 - k)  # the end runs into the beginning
 a = np.clip(P[..., 3:], 0, 1); c = np.maximum(P[..., :3], 0) / np.maximum(a, .02)
 if not loop: a = a * np.clip((N - 1 - np.arange(N)) / (N * .22), 0, 1)[:, None, None, None]
 e = np.clip(np.minimum(np.arange(FX['px']), np.arange(FX['px'])[::-1]) / 9, 0, 1); a = a * (e[:, None] * e[None])[None, ..., None]  # nothing is cut off at the border

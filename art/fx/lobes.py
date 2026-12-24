@@ -18,17 +18,20 @@ def way(lo, hi): a, e = U(0, 2 * pi), U(lo, hi); return np.array([np.cos(a) * np
 
 def make(name):
     if name == 'blast':
-        for i in range(44): d = way(0, 1.5); far = U(.5, 2.3); lobe(d * .25 + [0, 0, .5], d * far / .16, .16, .35, U(.65, 1.15), .16, U(0, .05), U(.8, 1.15), U(.3, .75), U(2., 4.), 1, U(0, .1), U(.35, .95))
-        for i in range(9):  # burning pieces that draw arms of smoke
-            d = way(.35, 1.25); far = U(3, 4.6)
+        for i in range(120): d = way(-.05, 1.5); far = U(0, 1) ** .6 * 3.1; lobe(d * .25 + [0, 0, .5], d * far / .16, .16, .3, U(.42, .85), .2, U(0, .06), U(.75, 1.15), U(.3, .95), U(2.2, 4.2), 1, U(0, .3) ** 2, U(.45, 1.2), amp=.75)
+        for i in range(13):  # burning pieces that draw arms of smoke
+            d = way(.35, 1.25); far = U(3.2, 4.9)
             for k in np.linspace(.3, 1, 9): lobe(d * .3 + [0, 0, .4], d * far * k / .22, .22, .13, U(.2, .34) * (1.25 - .6 * k), .3, .02 * k, .95 * k, .22, U(1., 1.9), .9, .15, .2, g=1.1 * k * k)
         for i in range(26): a = i * 2.4; far = U(1.6, 3.5); lobe((np.cos(a) * .6, np.sin(a) * .6, .12), (np.cos(a) * far / .3, np.sin(a) * far / .3, .3), .3, .3, U(.45, .85), .5, U(0, .06), 0, 1, U(1.4, 2.8), .5, 1, .1, flat=.55)
     if name == 'burst':
-        for i in range(15):  # earth thrown up in spikes that fall back
+        for i in range(22):  # earth thrown up in spikes that fall back
             d = way(.75, 1.5); far = U(2.2, 5.)
             for k in np.linspace(.12, 1, 10): lobe(d * .2, d * far * k / .3, .3, .12, U(.2, .4) * (1.3 - .75 * k), .3, .015 * k, 0, 1, U(.8, 1.6) * (1.2 - .4 * k), 1.1, U(0, .35), 0, g=2.6 * k, amp=.7)
-        for i in range(20): d = way(.1, 1.3); far = U(.4, 1.4); lobe(d * .2 + [0, 0, .2], d * far / .25, .25, .25, U(.45, .8), .3, U(0, .06), .7 if i < 5 else 0, .07, U(1.1, 2.3), .8, U(.4, .9), .25)
+        for i in range(45): d = way(.1, 1.4); far = U(.4, 2.); lobe(d * .2 + [0, 0, .2], d * far / .25, .25, .25, U(.45, .8), .3, U(0, .06), .7 if i < 5 else 0, .07, U(1.1, 2.3), .8, U(.4, .9), .25)
         for i in range(20): a = i * 2.4; far = U(1.2, 2.9); lobe((np.cos(a) * .4, np.sin(a) * .4, .1), (np.cos(a) * far / .3, np.sin(a) * far / .3, .2), .3, .22, U(.35, .65), .5, 0, 0, 1, U(1.2, 2.2), .5, 1, .1, flat=.55)
+    if name == 'fire':  # everything is born again after one round, so it burns for ever
+        for i in range(120): a, q = U(0, 6.3), U() ** .7; k = 1 - .65 * q; lobe((np.cos(a) * 1.1 * q, np.sin(a) * 1.1 * q, .1), (-np.cos(a) * .5 * q, -np.sin(a) * .5 * q, U(2.6, 4.6) * k), 1.2, U(.3, .5), U(.06, .16), .5, U(0, 2.4), U(.9, 1.2), U(.4, .8) * k, U(.6, 1.25) * k, .3, flat=1.7, amp=.8)
+        for i in range(34): a, q = U(0, 6.3), U(0, .5); lobe((np.cos(a) * q, np.sin(a) * q, U(1.3, 2.1)), (U(.1, .5), U(-.2, .2), U(1.6, 2.3)), 2., .25, U(.65, 1.05), .9, U(0, 2.4), 0, 1, U(1.4, 2.3), .42)
     if name == 'collapse':
         for i in range(95):  # rolls out along the ground from the foot of the walls
             a = i * 2.39996; u = U(); b = U(0, 1.3); far = U(.8, 4.); lobe((np.cos(a) * 1.7, np.sin(a) * 1.7, U(.1, .7)), (np.cos(a) * far / 1.1, np.sin(a) * far / 1.1, U(0, .4)), 1.1, .3, U(.65, 1.3), .9, b, 0, 1, U(3, 5.4), .75, U(.3, 1), U(.04, .2), flat=.75)
@@ -44,7 +47,7 @@ def field(name, t, S, H, res):
     if not L: make(name)
     h = S / res; n = np.array([res, res, int(round(H / h))]); D, F, M = (np.zeros(n, np.float32) for _ in range(3)); W = np.zeros(n, np.float32) + 1e-6; org = np.array([-S / 2, -S / 2, 0])
     for l in L:
-        u = t - l['born']
+        u = (t - l['born']) % 2.4 if name == 'fire' else t - l['born']
         if u <= 0 or u >= l['life']: continue
         c = l['p'] + l['v'] * l['tau'] * (1 - np.exp(-u / l['tau'])) + [0, 0, l['rise'] * u ** .85 - l['g'] * u * u]; r = l['r0'] + (l['r1'] - l['r0']) * (1 - np.exp(-u / l['grow'])) + .05 * u; f = np.array([1, 1, l['flat']]); c[2] = max(c[2], .1)
         lo = np.maximum(((c - r * f * 1.6 - org) / h).astype(int), 0); hi = np.minimum(((c + r * f * 1.6 - org) / h).astype(int) + 2, n)
