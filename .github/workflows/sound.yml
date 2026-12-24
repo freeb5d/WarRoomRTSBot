@@ -1,0 +1,38 @@
+name: sound
+on:
+  push: { branches: [sound], paths: ['art/audio/**', '.github/workflows/sound.yml'] }
+permissions: { contents: read }
+concurrency: { group: sound, cancel-in-progress: true }
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { part: [effects, music-lobby, music-iran, music-usa, music-china, music-russia, music-israel, music-ukraine] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip, cache-dependency-path: art/audio/requirements.txt }
+      - run: pip install -q imageio-ffmpeg==0.6.0 -r art/audio/requirements.txt && sudo ln -sf "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+      - uses: actions/cache@v4
+        with: { path: samples, key: "samples-${{ matrix.part }}-${{ hashFiles('art/audio/samples.txt', 'art/audio/music.py') }}", restore-keys: "samples-${{ matrix.part }}-" }
+      - run: python art/audio/build.py out report '${{ matrix.part == 'effects' && '^(?!music)' || matrix.part }}'
+        env: { SAMPLES: samples }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "audio-${{ matrix.part }}", path: out, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "report-${{ matrix.part }}", path: report, retention-days: 3 }
+  play:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'audio-*', path: public/audio, merge-multiple: true }
+      - run: npm i --no-save --ignore-scripts playwright && npx playwright install --with-deps chromium webkit
+      - run: node art/audio/check.mjs

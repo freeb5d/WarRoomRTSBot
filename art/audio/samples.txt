@@ -1,0 +1,1434 @@
+S Brass/F Horn/stac/MOHorn_stac_A#1_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A#1_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A#1_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_A#1_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A#1_v3_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_A0_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A0_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_A2_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A2_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_A2_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A2_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_A2_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_A2_v3_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_C1_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_C1_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_C1_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_C1_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_C3_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_C3_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_C3_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_C3_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_C3_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_C3_v3_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D#1_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D#1_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D#1_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D#1_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D2_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D2_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D2_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D2_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D2_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D2_v3_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D4_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D4_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D4_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D4_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_D4_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_D4_v3_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_F2_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_F2_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_F2_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_F2_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_F2_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_F2_v3_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_F4_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_F4_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_F4_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_F4_v2_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_F4_v3_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_G1_v1_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_G1_v1_rr2.wav
+S Brass/F Horn/stac/MOHorn_stac_G1_v2_rr1.wav
+S Brass/F Horn/stac/MOHorn_stac_G1_v2_rr2.wav
+S Brass/F Horn/sus/MOHorn_sus_A#1_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_A#1_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_A#1_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_A0_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_A2_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_A2_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C1_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C1_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C1_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_C3_v4_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D#1_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D#1_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D#1_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D2_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D2_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D2_v4_1.wav
+S Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_F2_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_F2_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav
+S Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_G1_v1_1.wav
+S Brass/F Horn/sus/MOHorn_sus_G1_v2_1.wav
+S Brass/F Horn/sus/MOHorn_sus_G1_v3_1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_r2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_A#2_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_D3_v4_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v1_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v1_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v2_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v2_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v3_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v3_rr2.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v4_rr1.wav
+S Brass/Tenor Trombone/stac/tenortbn_stac_F3_v4_rr2.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_A#0_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C#1_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C#3_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C3_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C3_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_C3_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D#3_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D2_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D2_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_D2_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F1_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F1_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F2_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F2_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F3_v1_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F3_v2_1.wav
+S Brass/Tenor Trombone/sus/tenortbn_sus_F3_v3_1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A#3_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A2_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_A4_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_C5_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D#3_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_D4_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F2_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F3_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_F4_v3_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v1_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v1_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v2_rr2.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr1.wav
+S Brass/Trumpet/stac/Sum_SHTrumpet_stac_G3_v3_rr2.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_A2_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_A4_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_C5_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_D#3_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_F2_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v1_rr1.wav
+S Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#0_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#1_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_A#2_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D#1_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D2_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_D3_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F1_v2_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v1_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v1_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v1_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v1_rr4_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v2_rr1_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v2_rr2_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v2_rr3_Sum.wav
+S Brass/Tuba/stac/Tuba3_stac_F2_v2_rr4_Sum.wav
+S Brass/Tuba/sus/Tuba3_sus_A#0_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#0_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#0_v3_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#1_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#1_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#1_v3_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#2_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#2_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_A#2_v3_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D#1_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D#1_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D#1_v3_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D2_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D2_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D2_v3_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_D3_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F0_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F1_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F1_v3_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F2_v1_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F2_v2_rr1_Mid.wav
+S Brass/Tuba/sus/Tuba3_sus_F2_v3_rr1_Mid.wav
+S Strings/Cello Section/spic/spic_A2_v1_RR1.wav
+S Strings/Cello Section/spic/spic_A2_v1_RR2.wav
+S Strings/Cello Section/spic/spic_A2_v2_RR1.wav
+S Strings/Cello Section/spic/spic_A2_v2_RR2.wav
+S Strings/Cello Section/spic/spic_B1_v1_RR1.wav
+S Strings/Cello Section/spic/spic_B1_v1_RR2.wav
+S Strings/Cello Section/spic/spic_B1_v2_RR1.wav
+S Strings/Cello Section/spic/spic_B1_v2_RR2.wav
+S Strings/Cello Section/spic/spic_B3_v1_RR1.wav
+S Strings/Cello Section/spic/spic_B3_v1_RR2.wav
+S Strings/Cello Section/spic/spic_B3_v2_RR1.wav
+S Strings/Cello Section/spic/spic_B3_v2_RR2.wav
+S Strings/Cello Section/spic/spic_C1_v1_RR1.wav
+S Strings/Cello Section/spic/spic_C1_v1_RR2.wav
+S Strings/Cello Section/spic/spic_C1_v2_RR1.wav
+S Strings/Cello Section/spic/spic_C1_v2_RR2.wav
+S Strings/Cello Section/spic/spic_C3_v1_RR1.wav
+S Strings/Cello Section/spic/spic_C3_v1_RR2.wav
+S Strings/Cello Section/spic/spic_C3_v2_RR1.wav
+S Strings/Cello Section/spic/spic_C3_v2_RR2.wav
+S Strings/Cello Section/spic/spic_D2_v1_RR1.wav
+S Strings/Cello Section/spic/spic_D2_v1_RR2.wav
+S Strings/Cello Section/spic/spic_D2_v2_RR1.wav
+S Strings/Cello Section/spic/spic_D2_v2_RR2.wav
+S Strings/Cello Section/spic/spic_D4_v1_RR1.wav
+S Strings/Cello Section/spic/spic_D4_v1_RR2.wav
+S Strings/Cello Section/spic/spic_D4_v2_RR1.wav
+S Strings/Cello Section/spic/spic_D4_v2_RR2.wav
+S Strings/Cello Section/spic/spic_E1_v1_RR1.wav
+S Strings/Cello Section/spic/spic_E1_v1_RR2.wav
+S Strings/Cello Section/spic/spic_E1_v2_RR1.wav
+S Strings/Cello Section/spic/spic_E1_v2_RR2.wav
+S Strings/Cello Section/spic/spic_E3_v1_RR1.wav
+S Strings/Cello Section/spic/spic_E3_v1_RR2.wav
+S Strings/Cello Section/spic/spic_E3_v2_RR1.wav
+S Strings/Cello Section/spic/spic_E3_v2_RR2.wav
+S Strings/Cello Section/spic/spic_F2_v1_RR1.wav
+S Strings/Cello Section/spic/spic_F2_v1_RR2.wav
+S Strings/Cello Section/spic/spic_F2_v2_RR1.wav
+S Strings/Cello Section/spic/spic_F2_v2_RR2.wav
+S Strings/Cello Section/spic/spic_F4_v1_RR1.wav
+S Strings/Cello Section/spic/spic_F4_v1_RR2.wav
+S Strings/Cello Section/spic/spic_F4_v2_RR1.wav
+S Strings/Cello Section/spic/spic_F4_v2_RR2.wav
+S Strings/Cello Section/spic/spic_G1_v1_RR1.wav
+S Strings/Cello Section/spic/spic_G1_v1_RR2.wav
+S Strings/Cello Section/spic/spic_G1_v2_RR1.wav
+S Strings/Cello Section/spic/spic_G1_v2_RR2.wav
+S Strings/Cello Section/spic/spic_G3_v1_RR1.wav
+S Strings/Cello Section/spic/spic_G3_v1_RR2.wav
+S Strings/Cello Section/spic/spic_G3_v2_RR1.wav
+S Strings/Cello Section/spic/spic_G3_v2_RR2.wav
+S Strings/Cello Section/susvib/susvib_A2_v1_1.wav
+S Strings/Cello Section/susvib/susvib_A2_v3_1.wav
+S Strings/Cello Section/susvib/susvib_B1_v1_1.wav
+S Strings/Cello Section/susvib/susvib_B1_v3_1.wav
+S Strings/Cello Section/susvib/susvib_B3_v1_1.wav
+S Strings/Cello Section/susvib/susvib_B3_v3_1.wav
+S Strings/Cello Section/susvib/susvib_C1_v1_1.wav
+S Strings/Cello Section/susvib/susvib_C1_v3_1.wav
+S Strings/Cello Section/susvib/susvib_C3_v1_1.wav
+S Strings/Cello Section/susvib/susvib_C3_v3_1.wav
+S Strings/Cello Section/susvib/susvib_D2_v1_1.wav
+S Strings/Cello Section/susvib/susvib_D2_v3_1.wav
+S Strings/Cello Section/susvib/susvib_D4_v1_1.wav
+S Strings/Cello Section/susvib/susvib_D4_v3_1.wav
+S Strings/Cello Section/susvib/susvib_E1_v1_1.wav
+S Strings/Cello Section/susvib/susvib_E1_v1_2.wav
+S Strings/Cello Section/susvib/susvib_E1_v3_1.wav
+S Strings/Cello Section/susvib/susvib_E3_v1_1.wav
+S Strings/Cello Section/susvib/susvib_E3_v3_1.wav
+S Strings/Cello Section/susvib/susvib_F2_v1_1.wav
+S Strings/Cello Section/susvib/susvib_F2_v3_1.wav
+S Strings/Cello Section/susvib/susvib_F4_v1_1.wav
+S Strings/Cello Section/susvib/susvib_F4_v3_1.wav
+S Strings/Cello Section/susvib/susvib_G1_v1_1.wav
+S Strings/Cello Section/susvib/susvib_G1_v3_1.wav
+S Strings/Cello Section/susvib/susvib_G3_v1_1.wav
+S Strings/Cello Section/susvib/susvib_G3_v3_1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_A#0_v3_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_A1_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_A1_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_B2_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_B2_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_C#2_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_C#2_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_C1_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_C1_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_C1_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_C1_v3_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_D1_v3_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E0_v3_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E1_v3_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E2_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_E2_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#0_v3_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#1_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_F#1_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#1_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#1_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#2_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G#2_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v1_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v1_rr2.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr1.wav
+S Strings/Solo Contrabass/Spic/BKCtbss_Spic_G0_v3_rr2.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A#0_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_A1_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_B2_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C#2_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_C1_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_D1_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E1_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_E2_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#0_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_F#1_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#1_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G#2_v3_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v1_rr1.wav
+S Strings/Solo Contrabass/SusVib/BKCtbss_SusVib_G0_v3_rr1.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A3_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A5_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A6_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C4_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C5_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C6_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_C7_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E4_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E5_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_E6_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G3_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G5_p.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_f.wav
+S Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G6_p.wav
+S Strings/Viola Section/spic/Violas_spic_A3_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_A3_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_A3_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_A3_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_B2_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_B2_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_B2_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_B2_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_B4_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_B4_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_B4_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_B4_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_C2_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_C2_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_C2_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_C2_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_C4_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_C4_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_C4_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_C4_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_D3_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_D3_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_D3_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_D3_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_D5_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_D5_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_D5_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_D5_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_E2_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_E2_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_E2_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_E2_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_E4_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_E4_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_E4_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_E4_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_F3_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_F3_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_F3_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_F3_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_G2_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_G2_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_G2_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_G2_v2_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_G4_v1_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_G4_v1_rr2.wav
+S Strings/Viola Section/spic/Violas_spic_G4_v2_rr1.wav
+S Strings/Viola Section/spic/Violas_spic_G4_v2_rr2.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_A3_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_B2_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_B4_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_B4_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_C2_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_C4_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_D2_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_D2_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_D3_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_D5_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_D5_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_E2_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_E2_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_E4_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_F3_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_G2_v2_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_G4_v1_1.wav
+S Strings/Viola Section/susvib/ViolaEns_susvib_G4_v2_1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A2_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A2_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A2_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A2_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A3_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B2_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B2_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B2_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B2_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B4_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B4_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_B4_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_C4_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D3_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D5_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D5_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_D5_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_E4_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_F#3_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G2_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G2_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G2_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G2_v2_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G4_v1_rr2.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav
+S Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_A2_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_A2_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_A3_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_A3_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_B2_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_B2_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_B4_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_B4_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_C4_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_C4_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_D3_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_D3_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_D5_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_D5_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_E4_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_E4_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_F#3_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_G2_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_G2_v2.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_G4_v1.wav
+S Strings/Violin Section/Trem/VlnEns_Trem_G4_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_A2_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_B2_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_B2_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_D3_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_D5_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_G2_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_G2_v2.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav
+S Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A#0_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A#0_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A#1_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A#1_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A1_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A1_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A3_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_A3_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C#1_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C#1_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C2_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C2_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C3_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C4_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_C4_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_D#3_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_D#3_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_D#4_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_F1_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_F1_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_G#3_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_G#3_v2_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_G2_v1_1.wav
+S Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#2_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_A#4_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D2_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_D5_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F#5_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F2_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v3_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v1_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v2_rr1_sum.wav
+S Woodwinds/Clarinet/susLong/DCClar_susLong_F4_v3_rr1_sum.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_A3_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_A5_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_C3_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_2.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_C5_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_C6_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_E3_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_2.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_1.wav
+S Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_2.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_A#2_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_A#2_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_A#3_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_A#3_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_A#4_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_A#4_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_D3_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_D3_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_D4_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_D4_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_D5_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_D5_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_F3_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_F3_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_F4_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_F4_v3_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_F5_v1_Main.wav
+S Woodwinds/Oboe/Vib/Oboe_Vib_F5_v3_Main.wav
+S Percussion/Anvil_Hit1_v1_Sum.wav
+S Percussion/Anvil_Hit1_v2_Sum.wav
+S Percussion/Anvil_Hit1_v3_Sum.wav
+S Percussion/BDrumNewhit_v5_rr1_Sum.wav
+S Percussion/BDrumNewhit_v5_rr2_Sum.wav
+S Percussion/BDrumNewhit_v6_rr1_Sum.wav
+S Percussion/BDrumNewhit_v6_rr2_Sum.wav
+S Percussion/BDrumNewhit_v7_rr1_Sum.wav
+S Percussion/BDrumNewhit_v7_rr2_Sum.wav
+S Percussion/Snare2-HitNS_v5_rr1_Sum.wav
+S Percussion/Snare2-HitNS_v5_rr2_Sum.wav
+S Percussion/Snare2-HitNS_v6_rr1_Sum.wav
+S Percussion/Snare2-HitNS_v6_rr2_Sum.wav
+S Percussion/Snare2-HitSN_v5_rr1_Sum.wav
+S Percussion/Snare2-HitSN_v5_rr2_Sum.wav
+S Percussion/Snare2-HitSN_v7_rr1_Sum.wav
+S Percussion/Snare2-HitSN_v7_rr2_Sum.wav
+S Percussion/Snare2-HitSN_v9_rr1_Sum.wav
+S Percussion/Snare2-HitSN_v9_rr2_Sum.wav
+S Percussion/Snare2-rollSN_v1_rr1_Sum.wav
+S Percussion/Snare2-rollSN_v3_rr1_Sum.wav
+S Percussion/Snare2-rollSN_v5_rr1_Sum.wav
+S Percussion/TB_hit_C4_v4_rr1.wav
+S Percussion/TB_hit_C5_v4_rr1.wav
+S Percussion/TB_hit_F5_v3_rr1.wav
+S Percussion/TB_hit_G4_v4_rr1.wav
+S Percussion/Tamb1-Hit_v1_rr1_Sum.wav
+S Percussion/Tamb1-Hit_v1_rr2_Sum.wav
+S Percussion/Tamb1-Hit_v2_rr1_Sum.wav
+S Percussion/Tamb1-Hit_v2_rr2_Sum.wav
+S Percussion/Tamb1-Shake_v1_rr1_Sum.wav
+S Percussion/Tamb1-Shake_v1_rr2_Sum.wav
+S Percussion/cymbal-crash1_ff_rr1.wav
+S Percussion/cymbal-crash1_ff_rr2.wav
+S Percussion/cymbal-crash1_mf_rr1.wav
+S Percussion/cymbal-crash1_mf_rr2.wav
+S Percussion/gongHit_f.wav
+S Percussion/gongHit_fff.wav
+S Percussion/gongHit_mf.wav
+S Percussion/gongHit_p.wav
+S Percussion/susCymb1-cresc-Long_v1.wav
+S Percussion/susCymb1-cresc-Median_v1.wav
+S Percussion/susCymb1-cresc-Short_v1.wav
+S Percussion/susCymb1-hit_f_rr1.wav
+S Percussion/susCymb1-hit_f_rr2.wav
+S Percussion/susCymb1-hit_fff_rr1.wav
+S Percussion/susCymb1-hit_fff_rr2.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_A#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_B4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_C3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_C4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_D3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_D4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_E3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_E4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_F#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_F#4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_G#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Staccato/TenRecorder_Stac_G#4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_A3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_A4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_B3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_B4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_C3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_C4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_D3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_D4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_E3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_E4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_F#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_F#4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_G3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/SusVib/TenRecorder_SusVib_G4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_A#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_A4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_C3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_C4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_C5_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_D3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_D4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_E3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_E4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_F#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_F#4_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_G#3_rr1_Main.wav
+L Aerophones/Edge-blown Aerophones/Baroque Tenor Recorder/Sustain/TenRecorder_Sus_G#4_rr1_Main.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_A4_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_A6_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_A6_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B1_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B1_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B3_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B5_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B5_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B6_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_B6_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_C3_f2.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_C3_mf3.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D2_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D2_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D4_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D6_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D6_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D7_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_D7_p1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_E1_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_E5_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F2_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F2_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F4_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F6_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F6_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F7_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_F7_p1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_G1_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_G1_mp1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_G3_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_G3_mf1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_G5_f1.wav
+L Chordophones/Composite Chordophones/Concert Harp/KSHarp_G5_mf1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#1_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#1_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#2_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#3_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#3_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C1_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C1_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C2_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C2_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C3_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C5_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D1_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D1_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D2_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D3_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D3_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D4_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D4_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_D5_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E1_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E1_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E2_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E3_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E3_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E4_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E4_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_E5_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#1_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#1_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#2_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#3_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#3_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#4_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#5_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_F#5_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#1_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#1_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#2_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#3_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#3_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#4_v3_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#5_v2_RR1.wav
+L Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_G#5_v3_RR1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_D2_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_E2_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_F#2_vl3_rr2.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str1_Main_G2_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_A2_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_B2_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_C#3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl1_rr2.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str2_Main_D3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_A4_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_B3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_C#4_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_D4_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_E4_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_F#4_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl2_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G3_vl3_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl1_rr1.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl2_rr2.wav
+L Chordophones/Composite Chordophones/Strumstick/Finger/Strumstick_Finger_Str3_Main_G4_vl3_rr1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B1_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B1_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B1_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B2_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B2_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B3_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B3_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B3_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B4_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B4_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/B4_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#2_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#2_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#2_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#3_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#3_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#3_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#4_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#4_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/C#4_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#2_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#2_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#2_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#3_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#3_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#3_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#4_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#4_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/D#4_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#2_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#2_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#2_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#3_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#3_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#3_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#4_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#4_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/F#4_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#2_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#2_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#2_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#3_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#3_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#3_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#4_f_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#4_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/G#4_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Normal/b2_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/B1_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/B2_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/B3_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/B4_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/C#2_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/C#3_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/C#4_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/D#2_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/D#3_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/D#4_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/F#2_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/F#3_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/F#4_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/G#2_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/G#3_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Tremolo/G#4_Trem_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B1_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B1_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B2_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B2_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B3_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B3_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B4_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/B4_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/C#2_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/C#2_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/C#3_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/C#3_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/C#4_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/C#4_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/D#2_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/D#2_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/D#3_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/D#3_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/D#4_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/D#4_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/F#2_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/F#2_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/F#3_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/F#3_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/F#4_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/F#4_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/G#2_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/G#2_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/G#3_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/G#3_vib_mf_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/G#4_vib_ff_1.wav
+L Chordophones/Zithers/Dan Tranh/Vibrato/G#4_vib_mf_1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#3_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_A#4_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C4_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_C5_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D4_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_D5_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E4_Main_Pluck_rr2.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_E5_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#4_Main_Pluck_rr1.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_F#5_Main_Pluck_rr3.wav
+L Chordophones/Zithers/Psaltery, Bowed and Plucked/Pluck/BowedPsaltery_G#4_Main_Pluck_rr3.wav
+L Idiophones/Struck Idiophones/Claps/Clap_rr1.wav
+L Idiophones/Struck Idiophones/Claps/Clap_rr2.wav
+L Idiophones/Struck Idiophones/Claps/Clap_rr3.wav
+L Idiophones/Struck Idiophones/Claps/Clap_rr4.wav
+L Idiophones/Struck Idiophones/Claps/Clap_rr5.wav
+L Idiophones/Struck Idiophones/Claps/Clap_rr6.wav
+L Idiophones/Struck Idiophones/Claps/SoloClap_vl1.wav
+L Idiophones/Struck Idiophones/Claps/SoloClap_vl2.wav
+L Idiophones/Struck Idiophones/Claps/SoloClap_vl3.wav
+L Idiophones/Struck Idiophones/Claps/SoloClap_vl4.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_ff2.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_ff3.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mf1.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mf2.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mp1.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_mp2.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_pp1.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_pp2.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_short1.wav
+L Idiophones/Struck Idiophones/Clash Cymbals 1/cymbal_crash1_short2.wav
+L Idiophones/Struck Idiophones/Shaker, Large/LShaker_Hit_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Shaker, Large/LShaker_Hit_rr2_Mid.wav
+L Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr2_Mid.wav
+L Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1D_rr3_Mid.wav
+L Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1U_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Shaker, Large/LShaker_Shake1U_rr4_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v1_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Hit_v2_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Roll_v1_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Roll_v2_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Roll_v3_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Shake_rr1_Mid.wav
+L Idiophones/Struck Idiophones/Tambourine 1/Tamb1_Shake_rr2_Mid.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_A#3_ff_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_A#3_pp_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_f_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C3_pp_rr2.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_ff_rr2.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_p_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_ff_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D3_pp_rr3.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D4_ff_rr2.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_D4_p_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E3_ff_rr2.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E3_pp_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E4_ff_rr2.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_E4_pp_rr3.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_F#3_fff_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_F#3_p_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_G#3_ff_rr1.wav
+L Idiophones/Struck Idiophones/Tubular Bells 1/chimes_G#3_p_rr2.wav
+L Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_f.wav
+L Membranophones/Struck Membranophones/Bass Drum 2/bassdrum_hit_ff.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl1_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl1_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl2_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_1_hit_vl2_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl1_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl1_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl2_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_2_hit_vl2_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl1_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl1_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl2_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_3_hit_vl2_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl1_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl1_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl2_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_4_hit_vl2_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl1_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl1_rr2.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl2_rr1.wav
+L Membranophones/Struck Membranophones/Darbuka/Darbuka_5_hit_vl2_rr2.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hand_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v2_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v2_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v3_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_HitMuted_v3_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v3_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hand_v1_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v2_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v2_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v3_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_HitMuted_v3_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v2_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v2_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr1_Sum.wav
+L Membranophones/Struck Membranophones/Frame Drum/HDrumS_Hit_v3_rr2_Sum.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1C_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani1D_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani2B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani3C_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani4A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani5B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6C_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6D_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6E_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6F_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6G_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6H_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6I_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani6J_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7C_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7D_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7E_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7F_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani7G_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v2_rr3_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8A_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8B_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8C_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8D_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v2_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v2_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v3_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v3_rr2_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v5_rr1_main.wav
+L Membranophones/Struck Membranophones/Timpani 2/Hit/Timpani8E_hit_v5_rr2_main.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v2_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v2_rr2_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v3_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v3_rr2_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v4_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_HitM_v4_rr2_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_RollM_v1_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 1/Mallet/TomH_RollM_v2_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v2_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v2_rr2_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v3_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v3_rr2_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v4_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_HitM_v4_rr2_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_RollM_v1_rr1_Mid.wav
+L Membranophones/Struck Membranophones/Tom 2/Mallet/TomL_RollM_v2_rr1_Mid.wav

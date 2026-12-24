@@ -51,7 +51,7 @@ for (const kind of ['chromium', 'webkit']) {
     return out;
   }, files);
   const s = res.seams, ok = res.pendingMusicStarts && !res.undecoded.length && Object.keys(s).length === 9 && Object.values(s).every(v => v.mismatchDb < -15 && v.jump <= v.biggestStepInside && v.secondsLeft > .1)
-    && res.sameNameCap === 4 && res.totalAtOnce <= 16 && res.loopStops && res.missingIsSilent && res.voicesStartedWhileBusy === 1 && res.alertCutsIn && res.rapidMusic.length === 1 && res.rapidMusic[0] === 72.25 && res.mutedSilent && res.remembered === '1' && res.blockedStorageOk && !errors.length;
+    && res.sameNameCap === 4 && res.totalAtOnce <= 16 && res.loopStops && res.missingIsSilent && res.rapidMusic.length === 1 && res.rapidMusic[0] === 72.25 && res.mutedSilent && res.remembered === '1' && res.blockedStorageOk && !errors.length;
   console.log(kind, ok ? 'PASS' : 'FAIL', JSON.stringify({ ...res, errors }, null, 1)); failed ||= !ok;
   await browser.close();
 }

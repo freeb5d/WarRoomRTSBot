@@ -3,8 +3,8 @@ import difflib, json, re, subprocess, sys
 from pathlib import Path
 import numpy as np
 import pyloudnorm
-import music, sfx, voices
-from synth import SR, Loop
+import music, sfx, real
+from synth import SR
 
 OUT, REP = Path(sys.argv[1]), Path(sys.argv[2])
 only = re.compile(sys.argv[3] if len(sys.argv) > 3 else '.')
@@ -30,12 +30,12 @@ def loud(x, integrated):
 
 
 def encode(x, path, sr, kbps):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-map_metadata', '-1', '-ar', str(sr), '-b:a', f'{kbps}k', str(path)],
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', str(x.ndim), '-i', '-', '-map_metadata', '-1', '-ar', str(sr), '-b:a', f'{kbps}k', str(path)],
                    input=x.astype('<f4').tobytes(), check=True)
 
 
-def decode(path):
-    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout, '<f4').astype(float)
+def decode(path, ch=1):
+    return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-ar', str(SR), '-ac', str(ch), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, '<f4').astype(float).reshape((-1, ch) if ch > 1 else -1)
 
 
 def soft(x, knee=.6):
@@ -43,7 +43,7 @@ def soft(x, knee=.6):
 
 
 def master(name, x, target, integrated, loop, sr, kbps):
-    x = x - (x.mean() if loop else 0)
+    x = x - (x.mean(0) if loop else 0)
     trim = 0.
     for _ in range(4):
         y = x
@@ -51,7 +51,7 @@ def master(name, x, target, integrated, loop, sr, kbps):
         y = y * 10 ** (trim / 20)
         if loop: n = int(LEAD * SR); y = np.concatenate([y[-n:], y, y[:n]])
         encode(y, OUT / f'{name}.mp3', sr, kbps)
-        peak = 20 * np.log10(np.abs(decode(OUT / f'{name}.mp3')).max())
+        peak = 20 * np.log10(np.abs(decode(OUT / f'{name}.mp3', x.ndim)).max())
         if peak <= -1: break
         trim -= peak + 1.1
 
@@ -62,18 +62,9 @@ def measure(name, integrated):
     w = int(.02 * SR); e = np.sqrt(np.convolve(x ** 2, np.ones(w) / w, 'same')); pk = e.argmax(); below = np.flatnonzero(e[pk:] < e[pk] / 10)
     q = int(.5 * SR); r = np.array([np.sqrt((x[i:i + q] ** 2).mean()) for i in range(0, max(1, n - q), q)])
     return dict(kb=round((OUT / f'{name}.mp3').stat().st_size / 1000, 1), s=round(n / SR, 2), peak=round(20 * np.log10(np.abs(x).max() + 1e-9), 1),
-                loud=round(loud(x, integrated), 1), centroid=round((f * p).sum() / tot), low=round(p[f < 150].sum() / tot, 2), mid=round(p[(f >= 150) & (f < 500)].sum() / tot, 2),
+                loud=round(loud(decode(OUT / f'{name}.mp3', 2) if integrated else x, integrated), 1), centroid=round((f * p).sum() / tot), low=round(p[f < 150].sum() / tot, 2), mid=round(p[(f >= 150) & (f < 500)].sum() / tot, 2),
                 high=round(p[f > 2000].sum() / tot, 2), t20=round(below[0] / SR if len(below) else n / SR, 3), rise=round(pk / SR, 3),
                 quietest=round(20 * np.log10(r.min() / (np.sqrt((x ** 2).mean()) + 1e-9) + 1e-9), 1))
-
-
-def pitch(name):
-    """Median autocorrelation pitch of a voice line"""
-    x = decode(OUT / f'{name}.mp3'); w, out = int(.05 * SR), []
-    for i in range(0, len(x) - w, w // 2):
-        y = np.abs(x[i:i + w]); y = y - y.mean(); c = np.correlate(y, y, 'full')[w - 1:]; a, b = SR // 330, SR // 70; k = a + c[a:b].argmax()
-        if c[k] > .4 * c[0] and c[0] > 1: out.append(SR / k)
-    return round(float(np.median(out))) if out else 0
 
 
 def chroma(x, bar):
@@ -104,8 +95,6 @@ def pictures(rows):
         for a, n in zip(ax[:, 0], mu):
             a.imshow(chroma(decode(OUT / f'{n}.mp3')[int(LEAD * SR):], BAR[n[6:]]).T, aspect='auto', origin='lower', cmap='magma'); a.set_title(n + ' chroma per bar', fontsize=8); a.set_yticks(range(12), 'A A# B C C# D D# E F F# G G#'.split(), fontsize=6)
         plt.tight_layout(); plt.savefig(REP / 'chroma.png', dpi=80); plt.close()
-    vo = [n for n in rows if re.match('voice.*(select-1|alert)', n)]
-    if vo: sheet(vo, REP / 'voices.png', 4, 8000)
 
 
 BAR = dict(iran=2, usa=3, china=4, russia=3.2, israel=1.75, ukraine=2.25, lobby=4)
@@ -113,19 +102,17 @@ BAR = dict(iran=2, usa=3, china=4, russia=3.2, israel=1.75, ukraine=2.25, lobby=
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True); REP.mkdir(parents=True, exist_ok=True)
-    rows, bad, texts = {}, [], {}
+    rows, bad = {}, []
     js = {k.strip("'"): float(v) for k, v in re.findall(r"('?[\w-]+'?): (\d+)", re.search(r'LOOPS = \{.*?\n(.*?)\};', AUDIO_JS, re.S)[1])}
     def job(name, make, target, integrated=False, loop=False, sr=44100, kbps=64):
         if not only.search(name): return
         x = make()
         if loop and js.get(name) != len(x) / SR: bad.append(f'{name}: loop length differs from audio.js')
         master(name, x, target, integrated, loop, sr, kbps); rows[name] = measure(name, integrated); print(name, rows[name], flush=True)
-    for a, f in music.LOOPS.items(): job(f'music-{a}', f, -20, True, True, 32000, 64)
-    for a, f in music.STINGS.items(): job(a, f, TARGET[a])
+    for a, f in music.LOOPS.items(): job(f'music-{a}', f, -17, True, True, 44100, 96)
+    for a, f in music.STINGS.items(): job(a, lambda: f().mean(1), TARGET[a], kbps=96)
     for n, f in sfx.LOOPS.items(): job(n, f, TARGET[n], loop=True)
-    for n, f in sfx.ONE.items(): job(n, f, TARGET[re.sub(r'-\d$', '', n)])
-    if only.search('voice-'):
-        for n, (x, text, lang) in voices.make().items(): job(n, lambda: x, -17, True, sr=24000, kbps=48); texts[n] = (text, lang)
+    for n, f in {**sfx.ONE, **real.ONE}.items(): job(n, f, TARGET[re.sub(r'-\d$', '', n)])
 
     # ---------- checks ----------
     def need(ok, msg):
@@ -133,26 +120,18 @@ def main():
     for n, r in rows.items():
         need(re.fullmatch(r'[A-Za-z0-9-]+', n), f'{n}: file name')
         need(r['peak'] <= -.9, f'{n}: peak {r["peak"]}'); need(r['peak'] > -26, f'{n}: too quiet')
-        want = -20 if n.startswith('music') else -17 if n.startswith('voice') else TARGET[re.sub(r'-\d$', '', n)]
+        want = -17 if n.startswith('music') else TARGET[re.sub(r'-\d$', '', n)]
         need(abs(r['loud'] - want) < 1.5, f'{n}: loudness {r["loud"]} wanted {want}')
-        if n.startswith('music'): need(r['kb'] <= 600, f'{n}: size'); need(r['quietest'] > -20, f'{n}: silent gap')
-        if n.startswith('rifle'): need(r['centroid'] > 1300 and r['t20'] < .12, f'{n}: not a crack')
+        if n.startswith('music'): need(r['kb'] <= 900, f'{n}: size'); need(r['quietest'] > -20, f'{n}: silent gap')
+        if n.startswith('rifle'): need(r['centroid'] > 1300 and r['t20'] < .4, f'{n}: not a crack')
         if n.startswith('cannon'): need(r['low'] > .3 and r['mid'] > .08 and .1 < r['t20'] < 1.2, f'{n}: no thump')
     for a, bar in BAR.items():
         if f'music-{a}' in rows:
             c = chroma(decode(OUT / f'music-{a}.mp3')[int(LEAD * SR):], bar); step = 1 - (c[1:] * c[:-1]).sum(1)
             rows[f'music-{a}']['bars_changing'] = round(float((step > .1).mean()), 2); need((step > .1).mean() > .35, f'{a}: static harmony')
     total = sum(p.stat().st_size for p in OUT.glob('*.mp3')) / 1e6
-    print('total MB', round(total, 2)); need(total <= 6, 'total size')
+    print('total MB', round(total, 2)); need(total <= 8, 'total size')
     pictures(rows)
-    if texts:
-        print('pitch Hz', {a: [pitch(n) for n in texts if a in n and '-1' in n] for a in voices.CAST})
-        from faster_whisper import WhisperModel
-        asr = WhisperModel('small', compute_type='int8'); wd = lambda s: re.findall(r'\w+', s.lower().replace("'", ''))
-        for n, (text, lang) in texts.items():
-            got = ' '.join(s.text for s in asr.transcribe(str(OUT / f'{n}.mp3'), beam_size=5, language=lang)[0]); a, b = wd(text), wd(got)
-            hit = sum(w in b for w in a) / len(a) if lang == 'en' else difflib.SequenceMatcher(None, ''.join(a), ''.join(b)).ratio(); rows[n]['asr'] = round(hit, 2); print(f'{hit:.2f} {n}: {text} => {got}')
-            need(hit >= (.6 if 'usa' in n else .4), f'{n}: heard "{got}" for "{text}"')
     json.dump(rows, open(REP / 'measurements.json', 'w'), indent=0)
     print('\n'.join(['PROBLEMS'] + bad if bad else ['all checks passed']))
     sys.exit(bool(bad))

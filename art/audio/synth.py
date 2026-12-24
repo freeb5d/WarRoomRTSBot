@@ -1,4 +1,4 @@
-"""Small synthesis toolkit. Everything is computed; no samples are used."""
+"""Small synthesis toolkit. Recorded instruments live in band.py."""
 import re
 from functools import lru_cache
 import numpy as np
