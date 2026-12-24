@@ -14,8 +14,8 @@ def leaves(c, r, n, cols, size=.55, squash=.8, core=True):
     if core: ball(r * .86, shade(cols[0], .55), *c, 8, squash, k=0)
     d = rnd.normal(size=(n, 3)); d[:, 1] = np.abs(d[:, 1]) * 1.1 - .35; d /= np.linalg.norm(d, axis=1, keepdims=True)
     for q in d:
-        p = c + q * r * [1, squash, 1] * rnd.uniform(.86, 1.12); nn = q + rnd.normal(0, .35, 3) + [0, .35, 0]; nn /= np.linalg.norm(nn); a = np.cross(nn, rnd.normal(size=3)); a /= np.linalg.norm(a); b = np.cross(nn, a); s = size * rnd.uniform(.7, 1.3)
-        V = [p - a * s, p + b * s * .55, p + a * s, p - b * s * .55]; N = np.tile(q * .7 + nn * .3, (4, 1)); emit(V, N / np.linalg.norm(N, axis=1, keepdims=True), [[0, 1, 2], [0, 2, 3]], shade(cols[rnd.integers(len(cols))], rnd.uniform(.8, 1.2)), 0, .06)
+        p = c + q * r * [1, squash, 1] * rnd.uniform(.86, 1.12); nn = q + rnd.normal(0, .35, 3) + [0, .35, 0]; nn /= np.linalg.norm(nn); a = np.cross(nn, rnd.normal(size=3)); a /= np.linalg.norm(a); b = np.cross(nn, a); s = 1.5 * size * rnd.uniform(.75, 1.25)
+        V = [p - a * s, p + b * s * .8, p + a * s, p - b * s * .8]; N = np.tile(q * .7 + nn * .3, (4, 1)); emit(V, N / np.linalg.norm(N, axis=1, keepdims=True), [[0, 1, 2], [0, 2, 3]], shade(cols[rnd.integers(len(cols))], rnd.uniform(.8, 1.2)), 0, .06)
 def trunk(pts, r0, r1, col, n=7, k=WOOD):
     P = [np.array(p, float) for p in pts]
     for i, (a, b) in enumerate(zip(P, P[1:])):
@@ -47,7 +47,7 @@ def palm():
     for i, (a, b) in enumerate(zip(P, P[1:])): turn([(.27 - i * .012, 0), (.33 - i * .014, .5), (.24 - i * .012, .84)], ('#8d7049', '#7d6140')[i % 2], *a, 8, k=WOOD, rz=-math.atan2(b[0] - a[0], b[1] - a[1]))
     top = P[-1] + [0, .1, 0]; ball(.34, '#7a6238', *top, 8, k=0)
     for i in range(13):
-        a = i * 2.4; lift = .9 - i * .085; L = rnd.uniform(3, 3.6); u = np.array([math.cos(a), 0, math.sin(a)]); s = np.array([-u[2], 0, u[0]]); t = np.linspace(0, 1, 8); C_ = top + u * (L * (t - .12 * t * t))[:, None] + np.array([0, 1, 0]) * (lift * 1.5 * t - 2.5 * t * t)[:, None]; col = shade(('#5f8234', '#4f7230', '#6e9040', '#55782f')[i % 4], rnd.uniform(.85, 1.15)); w = .10 * (1 - t * .8)
+        a = i * 2.4; lift = 1.15 - i * .09; L = rnd.uniform(3, 3.6); u = np.array([math.cos(a), 0, math.sin(a)]); s = np.array([-u[2], 0, u[0]]); t = np.linspace(0, 1, 8); C_ = top + u * (L * (t - .12 * t * t))[:, None] + np.array([0, 1, 0]) * (lift * 1.5 * t - 2.0 * t * t)[:, None]; col = shade(('#5f8234', '#4f7230', '#6e9040', '#55782f')[i % 4], rnd.uniform(.85, 1.15)); w = .10 * (1 - t * .8)
         V = np.r_[C_ - s * w[:, None], C_ + s * w[:, None]]; q = np.arange(7); emit(V, np.tile([0, 1., 0], (16, 1)), np.r_[np.c_[q, q + 1, q + 9], np.c_[q, q + 9, q + 8]], shade(col, 1.15), 0)
         for j in range(11):
             f = .12 + .085 * j; p = np.array([np.interp(f, t, C_[:, e]) for e in range(3)]); l = 1.05 * math.sin(pi * min(1, .25 + f * .72)) ** .8
@@ -55,7 +55,7 @@ def palm():
     for i in range(9): a = i * .7; ball(.12, '#a2602a', top[0] + math.cos(a) * .4, top[1] - .35 - (i % 3) * .14, math.sin(a) * .4, 5, k=0)
 def cactus():
     def arm(pts, r):
-        n = 14; P = [np.array(p, float) for p in pts]; prof = [(r * (1 + .13 * (-1) ** i) * math.cos(i * 2 * pi / n), r * (1 + .13 * (-1) ** i) * math.sin(i * 2 * pi / n)) for i in range(n)]; sweep(P, prof, '#5f8042', 0, up=(.1, .2, 1)); ball(r * 1.02, '#6d8f4c', *P[-1], 8, .8, k=0)
+        n = 14; P = [np.array(p, float) for p in pts]; prof = [(r * (1 + .2 * (-1) ** i) * math.cos(i * 2 * pi / n), r * (1 + .2 * (-1) ** i) * math.sin(i * 2 * pi / n)) for i in range(n)]; sweep(P, prof, '#5f8042', 0, up=(.1, .2, 1)); ball(r * 1.02, '#6d8f4c', *P[-1], 8, .8, k=0)
     arm([(0, -.3, 0), (0, 1.8, 0), (0, 3.6, 0)], .36); arm([(.2, 1.4, 0), (.8, 1.5, 0), (1, 1.9, 0), (1, 2.9, 0)], .21); arm([(-.2, 1.9, 0), (-.65, 2, 0), (-.82, 2.3, .05), (-.82, 3.1, .05)], .19)
     for i in range(5): ball(.09, '#c9577a', math.cos(i * 1.3) * .2, 3.85, math.sin(i * 1.3) * .2, 5, k=0)
 def snag():
@@ -65,8 +65,8 @@ def snag():
 def bush():
     for x, z, r in ((0, 0, .72), (.65, .3, .5), (-.4, .5, .46)): leaves((x, r * .55, z), r, 26, ['#c9c9c9', '#e8e8e8', '#a8a8a8'], .3, .8)
 def tuft():
-    for i in range(16):
-        a = i * 2.4; r = .05 + .3 * (i / 16) ** .6; p = np.array([math.cos(a) * r, -.05, math.sin(a) * r]); l = rnd.uniform(.6, 1.15); u = np.array([math.cos(a), 0, math.sin(a)]); s = np.array([-u[2], 0, u[0]]) * .06; n = u * .4 + [0, .9, 0]; m = p + u * l * .22 + [0, l * .62, 0]
+    for i in range(20):
+        a = i * 2.4; r = .05 + .34 * (i / 20) ** .6; p = np.array([math.cos(a) * r, -.05, math.sin(a) * r]); l = rnd.uniform(.6, 1.15); u = np.array([math.cos(a), 0, math.sin(a)]); s = np.array([-u[2], 0, u[0]]) * .04; n = u * .4 + [0, .9, 0]; m = p + u * l * .22 + [0, l * .62, 0]
         emit([p - s, p + s, m + s * .7, m - s * .7, p + u * l * .62 + [0, l * .85, 0]], np.tile(n, (5, 1)), [[0, 1, 2], [0, 2, 3], [3, 2, 4]], shade('#dddddd', rnd.uniform(.7, 1.15)), 0, .05)
 def reeds():
     for i in range(12):
@@ -299,8 +299,12 @@ def grounds(path, n=512):
     be = noise(1.5, 1, 120, np.exp(-(fx / 5) ** 2)); ve = noise(1.4, 2, 90, np.exp(-(fz / 5) ** 2)); ru = noise(1.25, 4); f_ = np.abs(ve + .5 * ru); cr = np.clip(f_ / .16, 0, 1); led = np.round(be * 2.2 + .25 * ru) / 2.2; h = 9 * led + 3.4 * ru + 3.5 * cr + 2 * ve; h = np.fft.ifft2(np.fft.fft2(h) * np.exp(-(F_ / 170) ** 2)).real; a = lit(h, .20) * (.74 + .26 * cr) * (1 + .11 * be); out.append(tone(a / a.mean(), .01))
     # asphalt: chippings, cracks, tar, patches
     d1, d2, k = cells(5); wa = .03 * noise(1.4, 4, 60); cr = np.clip((d2 - d1 + wa * .5) / .016, 0, 1); some = smooth(-.1, .7, noise(1.8, 1, 4)); p1, k1 = pebbles(110, .8, .55); a = lit(1.1 * p1 + .5 * fine, .42) * (1 + .10 * noise(1.7, 1, 12) + .06 * fine) * (1 - .5 * (1 - cr) * some) * (1 + .16 * (k1 - .4)); out.append(tone(a / a.mean(), 0))
-    im = np.concatenate([np.clip(np.sqrt(np.clip(o / o.mean(), 0, 2) / 2), 0, 1) for o in out]); im = Image.fromarray(np.round(im * 255).astype(np.uint8)); im.save(path, quality=80, method=6)
-    s = Image.new('RGB', (1536, 1024)); [s.paste(im.crop((0, 512 * i, 512, 512 * i + 512)), (512 * (i % 3), 512 * (i // 3))) for i in range(6)]; s.save(f'{out_}/grounds.jpg', quality=88); print('STEP ground', os.path.getsize(path) // 1024, 'kB', flush=True)
+    # leaves: a cluster seen from close by; black = a hole the game cuts out
+    LV = np.zeros((n, n)); m = 330; X, Z, A_, SZ, SH = r.uniform(0, n, m), r.uniform(0, n, m), r.uniform(0, 2 * pi, m), r.uniform(20, 31, m), np.sort(r.uniform(.42, 1, m)); yy, xx = np.mgrid[-34:35, -34:35]
+    for cx, cz, an, sz, sh in zip(X, Z, A_, SZ, SH): u = (xx * math.cos(an) + yy * math.sin(an)) / sz; v = (yy * math.cos(an) - xx * math.sin(an)) / sz; on = np.abs(v) < .46 * np.clip(1 - u * u, 0, 1) ** .8; q = sh * (.86 + .55 * v * np.sign(math.cos(an) + .01) + .10 * np.cos((u - np.abs(v)) * 22)) * np.where(np.abs(v) < .035, 1.18, 1); i, j = np.nonzero(on); LV[(i + int(cz)) % n, (j + int(cx)) % n] = np.clip(q[i, j], .3, 1)
+    print('STEP leaves cover', round((LV > 0).mean(), 2), flush=True)
+    im = np.concatenate([np.clip(np.sqrt(np.clip(o / o.mean(), 0, 2) / 2), 0, 1) for o in out] + [np.repeat(LV[..., None], 3, 2)]); im = Image.fromarray(np.round(im * 255).astype(np.uint8)); im.save(path, quality=80, method=6)
+    s = Image.new('RGB', (2048, 1024)); [s.paste(im.crop((0, 512 * i, 512, 512 * i + 512)), (512 * (i % 4), 512 * (i // 4))) for i in range(7)]; s.save(f'{out_}/grounds.jpg', quality=88); print('STEP ground', os.path.getsize(path) // 1024, 'kB', flush=True)
 
 SETS = dict(oil=['pumpjack', 'derrick', 'tank', 'pipe', 'containers', 'wreck', 'depot', 'tower'], green=['oak', 'birch', 'acacia', 'pine', 'fir', 'palm', 'cactus', 'snag', 'bush', 'tuft', 'reeds', 'wheat', 'greens'], rock=['boulder', 'stone', 'crag', 'floe', 'hay', 'fence', 'lamp'], house=['adobe', 'villa', 'ruin', 'farmhouse', 'barn', 'silo', 'windmill', 'chapel'], city=['warehouse', 'plant', 'flats', 'cooling'])
 MAKE = dict(pipe=pipeline, lamp=lamppost); DUSTY = '#94866c'; studio(); patterns(f'{out_}/patterns.webp'); shots = []

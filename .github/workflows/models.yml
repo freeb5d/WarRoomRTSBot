@@ -7,7 +7,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { include: [{ army: rock }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ army: rock }, { army: green }] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
