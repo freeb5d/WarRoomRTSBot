@@ -5,8 +5,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import numpy as np, bpy
 from mathutils import Vector
 from kit import wob, lin, smooth, ss, su, mesh_sdf
-GRAIN, BRICK, ROCK, STONE, TILE, RIB, PAVE = 1, 2, 3, 4, 5, 6, 7
-PERIOD = [1, 3, 2, 7, 4, 1.6, 2, 3]
+GRAIN, BRICK, ROCK, STONE, TILE, RIB, PAVE, WOOD, CONC, ROOF = range(1, 11)
+PERIOD = [1, 3, 2, 7, 4, 1.6, 2, 3, 2, 6, 2.4]
 rnd = np.random.default_rng(11); F32 = np.float32
 parts = []; stack = [(np.eye(3), np.zeros(3))]
 
@@ -166,13 +166,18 @@ def patterns(path, n=256):
     gl = np.minimum(np.abs(u), np.abs(v)) < .006; t = t * (1 + .10 * noise(.8, 3))[..., None] * np.where(gl, .72, 1)[..., None]; out.append(t * 1.25)
     w = (xx * 8) % 1; a = 1 + .22 * np.sin(w * 2 * np.pi) - .30 * (w < .10); st = np.repeat(noise(.9, 3)[:1], n, 0); out.append(np.clip(a * (1 + .05 * st + .05 * g), .4, 1.7)[..., None] * np.array([1, .985, .96]))
     b = blocks(3, 3, 1.2, .06, (.66, .62, .55), .05); out.append(b)
+    # planks, cast concrete with the marks of its boards, roof tiles
+    j = np.floor(xx * 9).astype(int) % 9; e = np.abs((xx * 9) % 1 - .5); st = np.fft.ifft2(np.fft.fft2(r.normal(size=(n, n))) * np.exp(-(np.fft.fftfreq(n)[:, None] * n / 5) ** 2)).real; st /= st.std(); out.append((np.clip((1 + .20 * r.uniform(-1, 1, 9)[j] + .10 * st + .04 * fine), .4, 1.8) * np.where(e > .455, .45, 1))[..., None] * np.ones(3))
+    a = 1 + .075 * noise(1.5, 1) + .035 * fine; ln = np.minimum(np.abs((xx * 2) % 1 - .5), np.abs((yy * 4 + .5) % 1 - .5) / 2); a = a * np.where(ln < .006, .66, 1); hx, hy = (xx * 4) % 1 - .5, (yy * 8) % 1 - .5; a = a * np.where(np.hypot(hx / 2, hy / 4 * 1) < .02, .6, 1); drip = noise(1.0, 3)[:1]; a = a * (1 - .07 * np.clip(np.repeat(drip, n, 0), 0, 2) * (yy * 4 % 1)); out.append(np.clip(a, .4, 1.7)[..., None] * np.ones(3))
+    u = (xx * 8) % 1; v = (yy * 6) % 1; T = 1 + .12 * r.uniform(-1, 1, (6, 8)); a = T[np.floor(yy * 6).astype(int) % 6, np.floor(xx * 8).astype(int) % 8] * (.62 + .55 * np.sin(u * np.pi)) * np.where(v < .10, .60, 1) * (1 + .06 * (v - .5)) + .04 * fine; out.append(np.clip(a, .3, 1.7)[..., None] * np.ones(3))
     im = np.concatenate([np.clip(np.sqrt(np.clip(o, 0, 2) / 2), 0, 1) for o in out]); Image.fromarray(np.round(im * 255).astype(np.uint8)).save(path, quality=92, method=6); Image.fromarray(np.round(im * 255).astype(np.uint8)).save('patterns.png')
 
 # ---------- finishing: dust, shadows in the corners, the game file, a scene for the pictures ----------
 def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
+    ground = dust is not None; dust = dust or '#8a8270'
     V, N, C, K, I = [], [], [], [], []; o = 0
     for v, n, c, k, i in parts: V.append(v); N.append(n); C.append(c); K.append(k); I.append(i + o); o += len(v)
-    V, N, C, K, I = map(np.concatenate, (V, N, C, K, I)); from mathutils.bvhtree import BVHTree; g = len(V); W = np.concatenate([V, [[-60, 0, -60], [60, 0, -60], [60, 0, 60], [-60, 0, 60]]]); tree = BVHTree.FromPolygons(W.tolist(), I.tolist() + [[g, g + 1, g + 2], [g, g + 2, g + 3]]); D = rnd.normal(size=(rays, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); ao = np.ones(g)
+    V, N, C, K, I = map(np.concatenate, (V, N, C, K, I)); from mathutils.bvhtree import BVHTree; g = len(V); low = 0 if ground else -50; W = np.concatenate([V, [[-60, low, -60], [60, low, -60], [60, low, 60], [-60, low, 60]]]); tree = BVHTree.FromPolygons(W.tolist(), I.tolist() + [[g, g + 1, g + 2], [g, g + 2, g + 3]]); D = rnd.normal(size=(rays, 3)); D /= np.linalg.norm(D, axis=1, keepdims=True); ao = np.ones(g)
     _, first, inv = np.unique(np.round(np.c_[V, N], 2), axis=0, return_index=True, return_inverse=True); val = np.empty(len(first))
     for j, k in enumerate(first):
         n = N[k]; dd = D * np.sign(D @ n)[:, None]; cs = dd @ n; p = Vector(V[k] + n * .05); hit = 0.
@@ -180,7 +185,7 @@ def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
             r = tree.ray_cast(p, d, reach)
             if r[0] is not None: hit += c * (1 - r[3] / reach)
         val[j] = 1 - hit / cs.sum()
-    ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(2.2, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * (K != TILE)[:, None]
+    ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(2.2, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * ((K != TILE) & (K != 0))[:, None] * (1 if ground else .25)
     C = np.clip(C * (1 + .05 * wob(P, .35, 7))[:, None] * (1 - m) + lin(dust) * m, 0, 1); C = np.clip(C * (.34 + .72 * ao)[:, None], 0, 1)
     def seen(t): # a face with buried corners may still show its middle
         for w in [(i + .15, j + .15, 9.15 - i - j) for i in range(10) for j in range(10 - i)]:
@@ -195,10 +200,11 @@ def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
     me = bpy.data.meshes.new(name); me.from_pydata(np.c_[V[:, 0], -V[:, 2], V[:, 1]].tolist(), [], I.tolist()); me.polygons.foreach_set('use_smooth', np.ones(len(I), bool)); me.polygons.foreach_set('material_index', K[I[:, 0]].astype(np.int32)); a = me.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.c_[C, np.ones(g)].astype(F32).ravel())
     ax = np.abs(N[I].sum(1)).argmax(1); idx = np.empty(len(I) * 3, np.int32); me.loops.foreach_get('vertex_index', idx); L = V[idx]; ax = np.repeat(ax, 3); per = np.array(PERIOD)[K[idx]]; U = np.where(ax == 0, L[:, 2], L[:, 0]) / per; W2 = np.where(ax == 1, L[:, 2], L[:, 1]) / per; uv = me.uv_layers.new(name='UV'); uv.data.foreach_set('uv', np.c_[U, W2].astype(F32).ravel())
     me.normals_split_custom_set_from_vertices(np.c_[N[:, 0], -N[:, 2], N[:, 1]].tolist()); from PIL import Image; sheet_ = Image.open('patterns.png')
-    for k in range(8):
+    for k in range(len(PERIOD)):
+        if f'k{k}' in bpy.data.materials: me.materials.append(bpy.data.materials[f'k{k}']); continue
         p = os.path.abspath(f'pat{k}.png'); sheet_.crop((0, 256 * k, 256, 256 * k + 256)).save(p); M = bpy.data.materials.new(f'k{k}'); M.use_nodes = True; nt = M.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .25 if k == TILE else .5 if k == RIB else .88; b.inputs['Specular IOR Level'].default_value = .5 if k in (TILE, RIB) else .25
         t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(p); t.image.colorspace_settings.name = 'Non-Color'; q = nt.nodes.new('ShaderNodeVectorMath'); q.operation = 'MULTIPLY'; nt.links.new(t.outputs[0], q.inputs[0]); nt.links.new(t.outputs[0], q.inputs[1]); c = nt.nodes.new('ShaderNodeVertexColor'); c.layer_name = 'Col'; z = nt.nodes.new('ShaderNodeVectorMath'); z.operation = 'MULTIPLY'; nt.links.new(q.outputs[0], z.inputs[0]); nt.links.new(c.outputs[0], z.inputs[1]); y = nt.nodes.new('ShaderNodeVectorMath'); y.operation = 'SCALE'; y.inputs['Scale'].default_value = 2; nt.links.new(z.outputs[0], y.inputs[0]); nt.links.new((y if k else c).outputs[0], b.inputs['Base Color'])
-        if k in (BRICK, ROCK, STONE, RIB, PAVE): u = nt.nodes.new('ShaderNodeBump'); u.inputs['Distance'].default_value = .05 if k != ROCK else .25; u.inputs['Strength'].default_value = .7; nt.links.new(t.outputs[0], u.inputs['Height']); nt.links.new(u.outputs[0], b.inputs['Normal'])
+        if k in (BRICK, ROCK, STONE, RIB, PAVE, WOOD, CONC, ROOF): u = nt.nodes.new('ShaderNodeBump'); u.inputs['Distance'].default_value = .05 if k != ROCK else .25; u.inputs['Strength'].default_value = .7; nt.links.new(t.outputs[0], u.inputs['Height']); nt.links.new(u.outputs[0], b.inputs['Normal'])
         me.materials.append(M)
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 def studio():

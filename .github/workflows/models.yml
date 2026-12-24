@@ -6,7 +6,8 @@ concurrency: { group: models, cancel-in-progress: true }
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { army: [iran, usa, china, russia, israel, ukraine] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -18,7 +19,7 @@ jobs:
           pip install -q -r art/commanders/requirements.txt
           npm pack flag-icons@7.2.3 >/dev/null && tar xzf flag-icons-*.tgz && mkdir -p flags
           for c in ir us cn ru il ua; do rsvg-convert -w 512 package/flags/4x3/$c.svg -o flags/$c.png; done
-      - run: python art/units/$(cat art/units/NOW) out
+      - run: python art/units/bases.py out ${{ matrix.army }} $(cat art/units/ONLY)
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: worker, path: out, retention-days: 3 }
+        with: { name: '${{ matrix.army }}', path: out, retention-days: 3 }
