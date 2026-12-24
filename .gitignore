@@ -4,3 +4,4 @@ node_modules/
 public/app.js
 public/preview.js
 shots/
+__pycache__/

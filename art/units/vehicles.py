@@ -206,8 +206,8 @@ def camouflage(n=256):
 def pictures():
     patterns(f'{out}/patterns.webp'); im = np.concatenate([np.clip(np.sqrt(o / 2), 0, 1) for o in camouflage()]); a = np.concatenate([np.asarray(Image.open('patterns.png').convert('RGB')), np.round(im * 255).astype(np.uint8)]); Image.fromarray(a).save('patterns.png'); Image.fromarray(a).save(f'{out}/patterns.webp', quality=92, method=6); blocks.PERIOD += [4.6] * 6
 
-if __name__ == '__main__':
-    studio(); pictures(); shots = []
+def main():
+    studio(); pictures(); shots = []; import wheels; MAKE.update({k: getattr(wheels, k) for k in ('artillery', 'antiair', 'special', 'harvester', 'dozer')})
     for t in only or list(MAKE):
         if t not in MAKE: continue
         t0 = time.time(); parts.clear(); globals()['rnd'] = blocks.rnd = np.random.default_rng(len(t) * 7 + 3); g = MAKE[t](); piv = next(g, None); o = [finish(out, f'{army}-{t}', '#b1976a', 32, 1.7, 1.0)]
@@ -216,3 +216,5 @@ if __name__ == '__main__':
         [bpy.data.objects.remove(q) for q in o]; print('STEP', army, t, round(time.time() - t0), flush=True)
     im = [Image.open(s).convert('RGB') for s in shots]; W_ = Image.new('RGB', (2000, 720 * ((len(im) + 1) // 2))); [W_.paste(q, (1000 * (j % 2), 720 * (j // 2))) for j, q in enumerate(im)]; W_.save(f'{out}/sheet-{army}.jpg', quality=88)
     sys.stdout.flush(); os._exit(0)
+if __name__ == '__main__':
+    sys.modules['vehicles'] = sys.modules['__main__']; main()
