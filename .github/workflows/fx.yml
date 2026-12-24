@@ -6,14 +6,14 @@ jobs:
   fx:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { name: [blast, burst, collapse, mushroom, fire, puff] } }
+    strategy: { fail-fast: false, matrix: { name: [blast, burst, collapse, mushroom, fire] } }
     steps:
       - uses: actions/checkout@v4
       - run: |
           printf 'http://archive.ubuntu.com/ubuntu/\tpriority:1\n' | sudo tee /etc/apt/apt-mirrors.txt >/dev/null
           sudo timeout 200 apt-get -o Acquire::http::Timeout=15 update -qq; sudo timeout 200 apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
-          mkdir b && curl -sL https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz | tar xJ -C b --strip-components=1
-          b/4.5/python/bin/python3.11 -m pip install -q pillow -t b/4.5/python/lib/python3.11/site-packages
+          mkdir b; curl -sfL --retry 5 --retry-all-errors -o b.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.18-linux-x64.tar.xz; tar xJf b.tar.xz -C b --strip-components=1
+          b/4.5/python/bin/python3.11 -m pip install -q pillow scipy -t b/4.5/python/lib/python3.11/site-packages
       - run: b/blender -b --python-exit-code 1 -P art/fx/fx.py -- out ${{ matrix.name }}
       - uses: actions/upload-artifact@v4
         if: always()
