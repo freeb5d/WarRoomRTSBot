@@ -173,7 +173,7 @@ def patterns(path, n=256):
     im = np.concatenate([np.clip(np.sqrt(np.clip(o, 0, 2) / 2), 0, 1) for o in out]); Image.fromarray(np.round(im * 255).astype(np.uint8)).save(path, quality=92, method=6); Image.fromarray(np.round(im * 255).astype(np.uint8)).save('patterns.png')
 
 # ---------- finishing: dust, shadows in the corners, the game file, a scene for the pictures ----------
-def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
+def finish(out, name, dust='#b1976a', rays=48, reach=3.2, rise=2.2):
     ground = dust is not None; dust = dust or '#8a8270'
     V, N, C, K, I = [], [], [], [], []; o = 0
     for v, n, c, k, i in parts: V.append(v); N.append(n); C.append(c); K.append(k); I.append(i + o); o += len(v)
@@ -185,8 +185,8 @@ def finish(out, name, dust='#b1976a', rays=48, reach=3.2):
             r = tree.ray_cast(p, d, reach)
             if r[0] is not None: hit += c * (1 - r[3] / reach)
         val[j] = 1 - hit / cs.sum()
-    ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(2.2, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * ((K != TILE) & (K != 0))[:, None] * (1 if ground else .25)
-    C = np.clip(C * (1 + .05 * wob(P, .35, 7))[:, None] * (1 - m) + lin(dust) * m, 0, 1); C = np.clip(C * (.34 + .72 * ao)[:, None], 0, 1)
+    ao = val[inv.ravel()]; P = V.astype(F32); m = np.clip(.55 * smooth(rise, 0, V[:, 1] + .5 * wob(P, .6)) + .35 * np.clip(N[:, 1], 0, 1) * smooth(.0, .8, wob(P, .5, 3) + .4), 0, .7)[:, None] * ((K != TILE) & (K != 0))[:, None] * (1 if ground else .25)
+    C = np.clip(C * (1 + .05 * wob(P, .35, 7))[:, None] * (1 - m) + np.where(K[:, None] > 10, lin('#e6d6b4'), lin(dust)) * m, 0, 1); C = np.clip(C * (.34 + .72 * ao)[:, None], 0, 1)
     def seen(t): # a face with buried corners may still show its middle
         for w in [(i + .15, j + .15, 9.15 - i - j) for i in range(10) for j in range(10 - i)]:
             w = np.array(w) / sum(w); n = N[t].sum(0); n /= np.linalg.norm(n); p = Vector(w @ V[t] + n * .03)
