@@ -35,7 +35,7 @@ def clear(x, low=.5, hi=0.): return x - low * filt(x, None, 170) + hi * filt(x, 
 def one(paths, i): p = paths if isinstance(paths, str) else paths[i % len(paths)]; s = shots(p); return s[(i // (1 if isinstance(paths, str) else len(paths))) % len(s)]
 
 
-def rifle(v): return fade(press(clear(at(1.4, (0, cut(one(AK, v), 1.3), 1.), (.012, cut(tail(one(AKFAR, v)), 1.3), .3)), .3, 1.6), 3.4), .5)
+def rifle(v): return fade(press(clear(at(1.4, (0, cut(one(AK, v), 1.3), 1.), (.012, cut(tail(one(AKFAR, v)), 1.3), .7)), .3, 1.6), (8, 5.5, 4)[v]), .5)
 def burst(d, n, step, k, seed, far=.3):
     r = np.random.default_rng(seed); parts, t = [], 0.
     for i in range(n): parts.append((t, cut(slow(one(RIFLE if i % 2 else AK, i + seed), k * r.uniform(.97, 1.04)), 1.5 if i == n - 1 else .5, .3), r.uniform(.8, 1.))); t += step * r.uniform(.95, 1.06)
