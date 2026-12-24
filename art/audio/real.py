@@ -57,9 +57,9 @@ def rounds(x, n):
 def rifle(v):
     if v < 2: x = at(1.5, (0, cut(rounds(ready(AUTO, v), 3 + v), 1.5, .6), 1.), (.01, cut(rounds(ready(AUTOMID, v), 3), 1.4, .6), .22))
     else: x = at(1.5, *[(t, cut(ready(AR, i), 1.4 if i == 2 else .3, .6 if i == 2 else .15), g) for i, (t, g) in enumerate(((0, 1.), (.088, .9), (.179, .95)))], (.19, cut(ready(ARMID, 1), 1.2, .6), .3))
-    return fade(hold(filt(x, 70)), .6)
+    return fade(hold(clear(filt(x, 70), .3, 1.1)), .6)
 def hmg(v): x = slow(rounds(ready(LONG, v), 6), (1.22, 1.34)[v]); return fade(hold(at(2., (0, cut(x, 2., .7), 1.), (.02, cut(slow(ready(PUMP[v], 0), 1.2), 1.2, .5), .35))), .7)
-def aa(): x = slow(rounds(ready(LONG, 1), 9), 1.12); y = slow(rounds(ready(LONG, 2), 9), 1.5); return fade(hold(at(2.4, (0, cut(x, 2.3, .8), .8), (.0, cut(y, 2.4, .8), .9))), .8)
+def aa(): return fade(hold(clear(at(2.4, (0, cut(slow(rounds(ready(LONG, 1), 9), 1.12), 2.3, .8), 1.), (.012, cut(slow(rounds(ready(LONG, 1), 9), 1.12 * 1.004), 2.3, .8), .3)), .2, .7)), .8)
 
 
 def blast(i, k, d, low, crack=.5, second=.0, roll=.6):
@@ -71,8 +71,8 @@ def blast(i, k, d, low, crack=.5, second=.0, roll=.6):
 def cannon(v):
     """a tank gun: the slap of a rifle on top, two shotguns slowed down as the bang, the push below and the echo of open land behind"""
     k = (1.75, 1.95, 1.6)[v]; boom = D('boom').play(1).mean(1); boom /= np.abs(boom).max(); clang = D('anvil').play(1).mean(1); clang /= np.abs(clang).max()
-    x = at(2.5, (0, cut(ready(BOLT[v % 2], v), .5, .4), .8), (0, slow(ready(PUMP[v], 0), k), 1.), (.004, slow(ready(PUMP[(v + 1) % 3], 1), k * 1.5), .75), (.03, cut(slow(ready(PUMPMID[v], 0), k * 1.2), 2.4, .8), .6), (0, filt(slow(boom, 2.6), None, 200), .4), (.26, cut(slow(clang, 1.7), .5, .4), .035))
-    return fade(hold(clear(x, .35, .35), .42), 1.)
+    x = at(2.5, (0, cut(ready(BOLT[v % 2], v), .5, .4), .8), (0, slow(ready(PUMP[v], 0), k), 1.), (.004, slow(ready(PUMP[(v + 1) % 3], 1), k * 1.5), .75), (.03, cut(filt(slow(ready(PUMPMID[v], 0), k * 1.2), 110), 2.4, .8), .7), (0, filt(slow(boom, 2.6), None, 200), .4), (.26, cut(slow(clang, 1.7), .5, .4), .035))
+    return fade(hold(clear(x, .4, .6), .42), 1.)
 def artillery(): return fade(press(clear(air(press(blast(3, 3.3, 3.7, 1.7, .35, 0, .8), 2.4), .6), .6, .5), 1.9), 1.5)
 def rumble(d, f0, dec): return gas(d, f0, dec, rough=.8) * np.minimum(1, T(d) / .05)
 def explosion_small(v):
